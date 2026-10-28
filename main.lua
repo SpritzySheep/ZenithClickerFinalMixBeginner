@@ -61,6 +61,10 @@ TEXTURE = {
     master9 = assets 'mastery/master_09.png',
     master10 = assets 'mastery/master_10.png',
     master11 = assets 'mastery/master_11.png',
+    master12 = assets 'mastery/master_12.png',
+    master13 = assets 'mastery/master_13.png',
+    master14 = assets 'mastery/master_14.png',
+    master15 = assets 'mastery/master_15.png',
     panel = {
         glass_a = assets 'panel/glass-a.png',
         glass_b = assets 'panel/glass-b.png',
@@ -307,6 +311,8 @@ TEXTURE = {
             assets 'rank/lambda_06.png', assets 'rank/lambda_07.png', assets 'rank/lambda_08.png', assets 'rank/lambda_09.png', assets 'rank/lambda_10.png',
             assets 'rank/mu_01.png', assets 'rank/mu_02.png', assets 'rank/mu_03.png', assets 'rank/mu_04.png', assets 'rank/mu_05.png',
             assets 'rank/mu_06.png', assets 'rank/mu_07.png', assets 'rank/mu_08.png', assets 'rank/mu_09.png', assets 'rank/mu_10.png',
+            assets 'rank/nu_01.png', assets 'rank/nu_02.png', assets 'rank/nu_03.png', assets 'rank/nu_04.png', assets 'rank/nu_05.png',
+            assets 'rank/nu_06.png', assets 'rank/nu_07.png', assets 'rank/nu_08.png', assets 'rank/nu_09.png', assets 'rank/nu_10.png',
         },
         badges = (function()
             local list = love.filesystem.getDirectoryItems('assets/badges')
@@ -691,6 +697,7 @@ TEXTURE = {
             powerleveling39 = aq(20, 6),
             powerleveling40 = aq(24, 6),
             powerleveling41 = aq(17, 7),
+            powerleveling42 = aq(26, 7),
 
             EXMSNH = aq(15, 8),
             EXGVNH = aq(3, 10),
@@ -780,7 +787,12 @@ TEXTURE = {
             DPMSrNH = aq(4, 14), GVVLrNH = aq(21, 6), DHGVrNH = aq(4, 15), GVINrNH = aq(13, 14), ASGVrNH = aq(7, 15),
             DPGVrNH = aq(2, 15), DHVLrNH = aq(31, 6), INVLrNH = aq(14, 14), ASVLrNH = aq(32, 6), DPVLrNH = aq(7, 14),
             DHINrNH = aq(29, 6), ASDHrNH = aq(18, 7), DHDPrNH = aq(5, 16), ASINrNH = aq(19, 7), DPINrNH = aq(1, 16),
-            ASDPrNH = aq(10, 14),
+            ASDPrNH = aq(10, 14), EXNHrMS = aq(20, 7), EXGVrMS = aq(21, 7), EXVLrMS = aq(1, 15), DHEXrMS = aq(9, 14),
+            EXINrMS = aq(22, 7), ASEXrMS = aq(15, 14), DPEXrMS = aq(9, 6), GVNHrMS = aq(23, 7), NHVLrMS = aq(1, 16),
+            DHNHrMS = aq(10, 2), INNHrMS = aq(24, 7), ASNHrMS = aq(25, 7), DPNHrMS = aq(7, 16), GVVLrMS = aq(15, 16),
+            DHGVrMS = aq(11, 16), GVINrMS = aq(32, 5), ASGVrMS = aq(11, 7), DPGVrMS = aq(1, 15), DHVLrMS = aq(27, 7),
+            INVLrMS = aq(16, 15), ASVLrMS = aq(6, 14), DPVLrMS = aq(7, 14), DHINrMS = aq(14, 7), ASDHrMS = aq(18, 6),
+            DHDPrMS = aq(9, 7), ASINrMS = aq(28, 7), DPINrMS = aq(9, 15), ASDPrMS = aq(31, 1),
         },
         frame = {
             [0] = assets 'achievements/frames/none.png',
@@ -1854,6 +1866,7 @@ function ReloadTexts()
 end
 
 VALENTINE = false
+HALLOWEEN = false
 VALENTINE_TEXT = "FLOOD THE TOWER SIDE BY SIDE WITH WHAT COULD BE"
 XMAS = false
 ZDAY = false
@@ -1916,6 +1929,12 @@ function RefreshDaily()
         ModData.desc.DP, VALENTINE_TEXT = VALENTINE_TEXT, ModData.desc.DP
         ValentineTextColor, BaseTextColor = BaseTextColor, ValentineTextColor
         ValentineShadeColor, BaseShadeColor = BaseShadeColor, ValentineShadeColor
+    end
+    local isH = os.date('!%d') == '31'
+    if HALLOWEEN ~= isH then
+        HALLOWEEN = isH
+        HalloweenTextColor, BaseTextColor = BaseTextColor, HalloweenTextColor
+        HalloweenShadeColor, BaseShadeColor = BaseShadeColor, HalloweenShadeColor
     end
     local isX = os.date('!%m%d') == '1224' or os.date('!%m%d') == '1225'
     if XMAS ~= isX then

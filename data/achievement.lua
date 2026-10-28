@@ -2804,8 +2804,13 @@ local d = {
         mod = "MISC",
     },
 
-   { title = "POWERLEVELING", desc = "ZP (Zenith Points) are a strange form of energy found throughout the Zenith Tower. Mice settled here have accumulated as many as they can.", mod = "MISC"},
+   { title = "POWERLEVELING", desc = "ZP (Zenith Points) are a strange form of energy found throughout the Zenith Tower. Mice settled here have accumulated as many as they can.", mod = "LEVEL"},
 
+   {id = '',name = "", desc = [[]],
+        quote = [[]],
+        rank = numberRank(280e3, 284e3, 288e3, 292e3, 296e3, 300e3, 320e3), type = "issued"
+        , mod = "LEVEL",
+    },
     { -- Lv0
         id = 'powerleveling',
         name = "Powerleveling",
@@ -2813,7 +2818,7 @@ local d = {
         quote = [[Nothing gained without experience.]],
         scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(100, 1000, 2000, 3000, 4000, 5000, 9999),
-        mod = "MISC",
+        mod = "LEVEL",
     },
     { -- Lv5000
         id = 'powerleveling2',
@@ -2824,7 +2829,7 @@ local d = {
         rank = numberRank(5000, 6000, 7000, 8000, 9000, 10000, 14999),
         hide = function() return STAT.level < 5000 end,
         realHide = function() return STAT.level < 5000 end,
-        mod = "MISC",
+        mod = "LEVEL",
     },
     { -- Lv10000
         id = 'powerleveling3',
@@ -2835,7 +2840,7 @@ local d = {
         rank = numberRank(10000, 11000, 12000, 13000, 14000, 15000, 19999),
         hide = function() return STAT.level < 10000 end,
         realHide = function() return STAT.level < 10000 end,
-        mod = "MISC",
+        mod = "LEVEL",
     },
     { -- Lv15000
         id = 'powerleveling4',
@@ -2846,7 +2851,7 @@ local d = {
         rank = numberRank(15000, 16000, 17000, 18000, 19000, 20000, 24999),
         hide = function() return STAT.level < 15000 end,
         realHide = function() return STAT.level < 15000 end,
-        mod = "MISC",
+        mod = "LEVEL",
     },
     { -- Lv20000
         id = 'powerleveling5',
@@ -2857,7 +2862,7 @@ local d = {
         rank = numberRank(20000, 21000, 22000, 23000, 24000, 25000, 29999),
         hide = function() return STAT.level < 20000 end,
         realHide = function() return STAT.level < 20000 end,
-        mod = "MISC",
+        mod = "LEVEL",
     },
     { -- Lv25000
         id = 'powerleveling6',
@@ -2868,182 +2873,187 @@ local d = {
         rank = numberRank(25000, 26000, 27000, 28000, 29000, 30000, 34999),
         hide = function() return STAT.level < 25000 end,
         realHide = function() return STAT.level < 25000 end,
-        mod = "MISC",
+        mod = "LEVEL",
     },
     {id = 'powerleveling7',name = "Tera Leveling", desc = [[Zenith Level (30,000-35,000)]],
         quote = [[You are the universe.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(30000, 31000, 32000, 33000, 34000, 35000, 39999), hide = function() return STAT.level < 30000 end,
-        realHide = function() return STAT.level < 30000 end, mod = "MISC",
+        realHide = function() return STAT.level < 30000 end, mod = "LEVEL",
     },
     {id = 'powerleveling8',name = "Peta Leveling", desc = [[Zenith Level (35,000-40,000)]],
         quote = [[You ate the universe.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(35000, 36000, 37000, 38000, 39000, 40000, 44999), hide = function() return STAT.level < 35000 end
-        , realHide = function() return STAT.level < 35000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 35000 end, mod = "LEVEL",
     },
     {id = 'powerleveling9',name = "Exa Leveling", desc = [[Zenith Level (40,000-45,000)]],
         quote = [[You've attained enough power to neutralize even the most supermassive black holes!]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(40000, 41000, 42000, 43000, 44000, 45000, 49999), hide = function() return STAT.level < 40000 end
-        , realHide = function() return STAT.level < 40000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 40000 end, mod = "LEVEL",
     },
     {id = 'powerleveling10',name = "Zeta Leveling", desc = [[Zenith Level (45,000-50,000)]],
         quote = [[You ARE supermassive!]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(45000, 46000, 47000, 48000, 49000, 50000, 54999), hide = function() return STAT.level < 45000 end
-        , realHide = function() return STAT.level < 45000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 45000 end, mod = "LEVEL",
     },
     {id = 'powerleveling11',name = "Yotta Leveling", desc = [[Zenith Level (50,000-55,000)]],
         quote = [[Careful... some say even sentient celestial bodies struggle to reach levels this high!]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(50000, 51000, 52000, 53000, 54000, 55000, 59999), hide = function() return STAT.level < 50000 end
-        , realHide = function() return STAT.level < 50000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 50000 end, mod = "LEVEL",
     },
     {id = 'powerleveling12',name = "Ronna Leveling", desc = [[Zenith Level (55,000-60,000)]],
         quote = [[Though others also say this isn't even the start.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(55000, 56000, 57000, 58000, 59000, 60000, 64999), hide = function() return STAT.level < 55000 end
-        , realHide = function() return STAT.level < 55000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 55000 end, mod = "LEVEL",
     },
     {id = 'powerleveling13',name = "Quetta Leveling", desc = [[Zenith Level (60,000-65,000)]],
         quote = [[You're well beyond normality now.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(60000, 61000, 62000, 63000, 64000, 65000, 69999), hide = function() return STAT.level < 60000 end
-        , realHide = function() return STAT.level < 60000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 60000 end, mod = "LEVEL",
     },
     {id = 'powerleveling14',name = "Overweight Leveling", desc = [[Zenith Level (65,000-70,000)]],
         quote = [[Wait, hold on. Stop! You're not supposed to eat ZP!]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(65000, 66000, 67000, 68000, 69000, 70000, 74999), hide = function() return STAT.level < 65000 end
-        , realHide = function() return STAT.level < 65000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 65000 end, mod = "LEVEL",
     },
     {id = 'powerleveling15',name = "Continental Leveling", desc = [[Zenith Level (70,000-75,000)]],
         quote = [[Never thought I'd see the day...]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(70000, 71000, 72000, 73000, 74000, 75000, 79999), hide = function() return STAT.level < 70000 end
-        , realHide = function() return STAT.level < 70000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 70000 end, mod = "LEVEL",
     },
     {id = 'powerleveling16',name = "Intercontinental Leveling", desc = [[Zenith Level (75,000-80,000)]],
         quote = [[You're revered in multiple countries.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(75000, 76000, 77000, 78000, 79000, 80000, 84999), hide = function() return STAT.level < 75000 end
-        , realHide = function() return STAT.level < 75000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 75000 end, mod = "LEVEL",
     },
     {id = 'powerleveling17',name = "Sub-Divine Leveling", desc = [[Zenith Level (80,000-85,000)]],
         quote = [["She could easily pass as a diety!"]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(80000, 81000, 82000, 83000, 84000, 85000, 89999), hide = function() return STAT.level < 80000 end
-        , realHide = function() return STAT.level < 80000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 80000 end, mod = "LEVEL",
     },
     {id = 'powerleveling18',name = "Revolutionary Leveling", desc = [[Zenith Level (85,000-90,000)]],
         quote = [["I've not seen such bravery."]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(85000, 86000, 87000, 88000, 89000, 90000, 94999), hide = function() return STAT.level < 85000 end
-        , realHide = function() return STAT.level < 85000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 85000 end, mod = "LEVEL",
     },
     {id = 'powerleveling19',name = "Atmospheric Leveling", desc = [[Zenith Level (90,000-95,000)]],
         quote = [["Any bigger and she'll be taller than the entire atmosphere."]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(90000, 91000, 92000, 93000, 94000, 95000, 99999), hide = function() return STAT.level < 90000 end
-        , realHide = function() return STAT.level < 90000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 90000 end, mod = "LEVEL",
     },
     {id = 'powerleveling20',name = "Finity Leveling", desc = [[Zenith Level (95,000-99,999)]],
         quote = [["Any bigger and she'll be taller than the entire atmosphere."]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(95000, 96000, 97000, 98000, 99000, 99999, 104999), hide = function() return STAT.level < 95000 end
-        , realHide = function() return STAT.level < 95000 end, mod = "MISC",
+        , realHide = function() return STAT.level < 95000 end, mod = "LEVEL",
     },
     {id = 'powerleveling21',name = "Divine Leveling", desc = [[Zenith Level (100k-105k)]],
         quote = [[You thought Level 99999 was the max? It is time to ascend to the divine.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(100e3, 101e3, 102e3, 103e3, 104e3, 105e3, 110e3), hide = function() return STAT.level < 100e3 end
-        , realHide = function() return STAT.level < 100e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 100e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling22',name = "Subliminal Leveling", desc = [[Zenith Level (105k-110k)]],
         quote = [[You're going far beyond normal mouse strength, be careful.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(105e3, 106e3, 107e3, 108e3, 109e3, 110e3, 115e3), hide = function() return STAT.level < 105e3 end
-        , realHide = function() return STAT.level < 105e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 105e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling23',name = "Superliminal Leveling", desc = [[Zenith Level (110k-115k)]],
         quote = [[You're going far beyond abnormal mouse strength, be very careful.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(110e3, 111e3, 112e3, 113e3, 114e3, 115e3, 120e3), hide = function() return STAT.level < 110e3 end
-        , realHide = function() return STAT.level < 110e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 110e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling24',name = "Planetary Leveling", desc = [[Zenith Level (115k-120k)]],
         quote = [["She's practically a planet now, the dingus!"]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(115e3, 116e3, 117e3, 118e3, 119e3, 120e3, 125e3), hide = function() return STAT.level < 115e3 end
-        , realHide = function() return STAT.level < 115e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 115e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling25',name = "Spherical Leveling", desc = [[Zenith Level (120k-125k)]],
         quote = [["My god..."]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(120e3, 121e3, 122e3, 123e3, 124e3, 125e3, 130e3), hide = function() return STAT.level < 120e3 end
-        , realHide = function() return STAT.level < 120e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 120e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling26',name = "Satelite Leveling", desc = [[Zenith Level (125k-130k)]],
         quote = [["You ever gonna stop?!"]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(125e3, 126e3, 127e3, 128e3, 129e3, 130e3, 135e3), hide = function() return STAT.level < 125e3 end
-        , realHide = function() return STAT.level < 125e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 125e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling27',name = "Colossal Leveling", desc = [[Zenith Level (130k-135k)]],
         quote = [["She's huge..."]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(130e3, 131e3, 132e3, 133e3, 134e3, 135e3, 140e3), hide = function() return STAT.level < 130e3 end
-        , realHide = function() return STAT.level < 130e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 130e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling28',name = "Orbital Leveling", desc = [[Zenith Level (135k-140k)]],
         quote = [[I ran out of ideas for powerleveling descriptions.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(135e3, 136e3, 137e3, 138e3, 139e3, 140e3, 145e3), hide = function() return STAT.level < 135e3 end
-        , realHide = function() return STAT.level < 135e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 135e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling29',name = "Trans-Orbital Leveling", desc = [[Zenith Level (140k-145k)]],
         quote = [["Ah, no! Not the floating thing again!" -Skully]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(140e3, 141e3, 142e3, 143e3, 144e3, 145e3, 150e3), hide = function() return STAT.level < 140e3 end
-        , realHide = function() return STAT.level < 140e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 140e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling30',name = "Interplanetary Leveling", desc = [[Zenith Level (145k-150k)]],
         quote = [[INTERGALCTIC PLANETARY PLANETAY INTERGALACTIC]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(145e3, 146e3, 147e3, 148e3, 149e3, 150e3, 155e3), hide = function() return STAT.level < 145e3 end
-        , realHide = function() return STAT.level < 145e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 145e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling31',name = "Superplanetary Leveling", desc = [[Zenith Level (150k-155k)]],
         quote = [[what]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(150e3, 151e3, 152e3, 153e3, 154e3, 155e3, 160e3), hide = function() return STAT.level < 150e3 end
-        , realHide = function() return STAT.level < 150e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 150e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling32',name = "Hyperplanetary Leveling", desc = [[Zenith Level (155k-160k)]],
         quote = [[It is time to reach the farlands.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(155e3, 156e3, 157e3, 158e3, 159e3, 160e3, 165e3), hide = function() return STAT.level < 155e3 end
-        , realHide = function() return STAT.level < 155e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 155e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling33',name = "Quantum Leveling", desc = [[Zenith Level (160k-165k)]],
         quote = [[Woah, hold on, don't phase out of existance please.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(160e3, 161e3, 162e3, 163e3, 164e3, 165e3, 170e3), hide = function() return STAT.level < 160e3 end
-        , realHide = function() return STAT.level < 160e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 160e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling34',name = "SuperQuantum Leveling", desc = [[Zenith Level (165k-170k)]],
         quote = [[How exactly do mice even get quantum entangled?]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(165e3, 166e3, 167e3, 168e3, 169e3, 170e3, 175e3), hide = function() return STAT.level < 165e3 end
-        , realHide = function() return STAT.level < 165e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 165e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling35',name = "HyperQuantum Leveling", desc = [[Zenith Level (170k-175k)]],
         quote = [[Does quantum entanglement hurt?]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(170e3, 171e3, 172e3, 173e3, 174e3, 175e3, 180e3), hide = function() return STAT.level < 170e3 end
-        , realHide = function() return STAT.level < 170e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 170e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling36',name = "Final Leveling", desc = [[Zenith Level (175k-180k)]],
         quote = [[The final is never the final.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(175e3, 176e3, 177e3, 178e3, 179e3, 180e3, 200e3), hide = function() return STAT.level < 175e3 end
-        , realHide = function() return STAT.level < 175e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 175e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling37',name = "Nebula Leveling", desc = [[Zenith Level (180k-200k)]],
         quote = [[No, don't eat the stardust! We need that to upkeep the universe!]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(180e3, 184e3, 188e3, 192e3, 196e3, 200e3, 220e3), hide = function() return STAT.level < 180e3 end
-        , realHide = function() return STAT.level < 180e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 180e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling38',name = "Galactic Leveling", desc = [[Zenith Level (200k-220k)]],
         quote = [[Welp, that's a mouse the size of a galaxy.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(200e3, 204e3, 208e3, 212e3, 216e3, 220e3, 240e3), hide = function() return STAT.level < 200e3 end
-        , realHide = function() return STAT.level < 200e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 200e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling39',name = "Intergalactic Leveling", desc = [[Zenith Level (220k-240k)]],
         quote = [[Welp, that's a mouse the size of multiple galaxies.]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(220e3, 224e3, 228e3, 232e3, 236e3, 240e3, 260e3), hide = function() return STAT.level < 220e3 end
-        , realHide = function() return STAT.level < 220e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 220e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling40',name = "Local Leveling", desc = [[Zenith Level (240k-260k)]],
         quote = [[WHAT DO YOU MEAN SHE ATE THE ENTIRE LOCAL GROUP?! DO YOU KNOW JUST HOW MANY GALAXIES THAT IS?!]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(240e3, 244e3, 248e3, 252e3, 256e3, 260e3, 280e3), hide = function() return STAT.level < 240e3 end
-        , realHide = function() return STAT.level < 240e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 240e3 end, mod = "LEVEL",
     },
     {id = 'powerleveling41',name = "Cluster Leveling", desc = [[Zenith Level (260k-280k)]],
         quote = [[HOW DO YOU EVEN FIT A CLUSTER OF GALAXIES INSIDE A MOUSE]], scoreSimp = function(n) return "Lv" .. n end,
         rank = numberRank(260e3, 264e3, 268e3, 272e3, 276e3, 280e3, 300e3), hide = function() return STAT.level < 260e3 end
-        , realHide = function() return STAT.level < 260e3 end, mod = "MISC",
+        , realHide = function() return STAT.level < 260e3 end, mod = "LEVEL",
+    },
+    {id = 'powerleveling42',name = "Supercluster Leveling", desc = [[Zenith Level (280k-300k)]],
+        quote = [[STOP]], scoreSimp = function(n) return "Lv" .. n end,
+        rank = numberRank(280e3, 284e3, 288e3, 292e3, 296e3, 300e3, 320e3), hide = function() return STAT.level < 280e3 end
+        , realHide = function() return STAT.level < 280e3 end, mod = "LEVEL",
     },
 
     { title = "2 Upright Mod Combos", desc = "Single Mods make things a little harder, yes, but what about TWO of them at once? Max wreath obtained at 6,200m.", mod = "2MP" },
@@ -3575,7 +3585,7 @@ local d = {
     AchieveFromCombo('DPGVMSVL', "Royale", [[HFD with MS GV VL DP]], [[Old Quickplay lives on in our memories]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
     AchieveFromCombo('DHGVINMS', "Intoxication", [[HFD with MS GV DH IN]], [["Ingredients go in the pot. Everything else, does not."]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
     AchieveFromCombo('ASDHGVMS', "The Spacial Artist", [[HFD with MS GV DH AS]], [[The puzzle of art in space is but an enigma.]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
-    AchieveFromCombo('DHDPGVMS', "Triple Down", [[HFD with MS GV DH DP]], [[What? Super Blackjack? What are you talking about?]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
+    AchieveFromCombo('DHDPGVMS', "Triple Split", [[HFD with MS GV DH DP]], [[What? Super Blackjack? What are you talking about?]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP",'ZCMM Name'),
     AchieveFromCombo('ASGVINMS', "Parmigiano Reggiano", [[HFD with MS GV IN AS]], [[Is this the cheese that caused mice to learn to walljump?]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
     AchieveFromCombo('DPGVINMS', "Lonesome Feeling", [[HFD with MS GV IN DP]], [[gone]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
     AchieveFromCombo('ASDPGVMS', "I Miss You", [[HFD with MS GV AS DP]], [[Do you miss me?]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
@@ -3587,7 +3597,7 @@ local d = {
     AchieveFromCombo('ASDPMSVL', "Entangled Cheater", [[HFD with MS VL AS DP]], [[That's not how you play, you dingus.]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
     AchieveFromCombo('ASDHINMS', "Nascent", [[HFD with MS DH IN AS]], [[Did the big bang... really happen? We can't prove it did, but we can't prove it didn't either.]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
     AchieveFromCombo('DHDPINMS', "The Unseen Depths", [[HFD with MS DH IN DP]], [[The unknowables of the abyss ofter lure many mice to try to decypher its secrets... until some guy decided to seal it up.]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
-    AchieveFromCombo('ASDHDPMS', "Partners in Crime", [[HFD with MS DH AS DP]], [[How does one steal a balloon of free balloon day?]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
+    AchieveFromCombo('ASDHDPMS', "Petty Partners", [[HFD with MS DH AS DP]], [[How does one steal a balloon of free balloon day?]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP",'ZCMM Name'),
     AchieveFromCombo('ASDPINMS', "Inception", [[HFD with MS IN AS DP]], [[*Insert loud sound effect here*]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
     AchieveFromCombo('DHGVINVL', "Nightmare", [[HFD with GV VL DH IN]], [[Oh thank god, I'm not actually in the middlerooms...]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
     AchieveFromCombo('ASDHGVVL', "Sword Box", [[HFD with GV VL DH AS]], [[It's a real death trap of a box.]], floorRank(1, 3, 5, 7, 9, 10, 4620), FALSE, "4MP"),
@@ -3643,7 +3653,7 @@ local d = {
     AchieveFromCombo('DPEXrNH', "Esports Team", [[HFD with EX rNH DP]], [[Boom, Tetris for Jeff]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", ''),
     AchieveFromCombo('GVMSrNH', "Atlas' Retribution", [[HFD with rNH MS GV]], [[The good ending]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('MSVLrNH', "Whiplash", [[HFD with rNH MS VL]], [[I was just eating three giant cakes in a cute pink bakery, how the heck did we get to the gates of hell?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", ''),
-    AchieveFromCombo('DHMSrNH', "Gridlock", [[HFD with rNH MS DH]], [[*Aggressive car horns*]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHMSrNH', "Heavy Traffic", [[HFD with rNH MS DH]], [[*Aggressive car horns*]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('INMSrNH', "The Retired Pope", [[HFD with rNH MS IN]], [[You really know the pope.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('ASMSrNH', "The Fortune Teller", [[HFD with rNH MS AS]], [[You telling me I'm gonna win $1,000,000,000,000,000,000?!]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('DPMSrNH', "Scarcity Mindmeld", [[HFD with rNH MS DP]], [[Dude, don't do artificial scarcity. No one likes that trash.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", ''),
@@ -3656,12 +3666,40 @@ local d = {
     AchieveFromCombo('INVLrNH', "Exonoration", [[HFD with rNH VL IN]], [[Nobody did it.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('ASVLrNH', "Happy Accidents", [[HFD with rNH VL AS]], [[May the god of artistry rest in peace. The joy of painting never truly ends.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", ''),
     AchieveFromCombo('DPVLrNH', "Secure Love", [[HFD with rNH VL DP]], [[Don't worry... I'm here for you.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
-    AchieveFromCombo('DHINrNH', "Blind Faith", [[HFD with rNH DH IN]], [[I don't need sight to have faith in what is right.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHINrNH', "Blind Priest", [[HFD with rNH DH IN]], [[I don't need sight to have faith in what is right.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('ASDHrNH', "Principality", [[HFD with rNH DH AS]], [[The world of fractals is said to be the true finality. Or is there something more?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('DHDPrNH', "Vows of Charity", [[HFD with rNH DH DP]], [[Strive to make the world a better place.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", ''),
     AchieveFromCombo('ASINrNH', "Picasso", [[HFD with rNH IN AS]], [[The vauge impression of a face]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('DPINrNH', "Friendzone", [[HFD with rNH IN DP]], [[EMOTIONAL DAMAGE]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('ASDPrNH', "Next Level Moves", [[HFD with rNH AS DP]], [[Clear Movies]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.NH == 0 end, "4MP", ''),
+    AchieveFromCombo('EXNHrMS', "Inspect Element", [[HFD with EX NH rMS]], [[Get off the game, dude. You know we don't condone that.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('EXGVrMS', "Fortune III", [[HFD with EX rMS GV]], [[Man, are they ever gonna add a fortune IV?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('EXVLrMS', "The Werewolf of Freemont", [[HFD with EX rMS VL]], [[Do werewolves gamble? No mouse knows.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHEXrMS', "Delayed Warning", [[HFD with EX rMS DH]], [[It'd be great if that warning came sooner.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('EXINrMS', "Erraticism", [[HFD with EX rMS IN]], [[Imaginary numbers not being imaginary does really embody the enigma of mathematics, doesn't it?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", ''),
+    AchieveFromCombo('ASEXrMS', "Master of Deception", [[HFD with EX rMS AS]], [[Don't fall for it... he only serves to entrap your soul inside a puzzle box.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", ''),
+    AchieveFromCombo('DPEXrMS', "Partners in Crime", [[HFD with EX rMS DP]], [[We're going to jail!]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", ''),
+    AchieveFromCombo('GVNHrMS', "Topographic Forgery", [[HFD with NH rMS GV]], [[You dingus, that's not how the land looks.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('NHVLrMS', "The Glass Tank", [[HFD with NH rMS VL]], [[Darn thing'l probably blow itself up.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHNHrMS', "Deadlock Extra", [[HFD with NH rMS DH]], [[The deadlockening]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('INNHrMS', "The Craftsman", [[HFD with NH rMS IN]], [[The man behind the null itself... or so it seemed.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('ASNHrMS', "Rigged Results", [[HFD with NH rMS AS]], [["Do not T-SPIN COMBO play" -Some salty Tetra League player]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", ''),
+    AchieveFromCombo('DPNHrMS', "Texas Hold'em", [[HFD with NH rMS DP]], [[Poker. A fun time, but a loss if you're in a casino.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('GVVLrMS', "Edge of Death", [[HFD with rMS GV VL]], [[Sleep and Death are similar, but also different. Strange, isn't it?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHGVrMS', "Double Seven", [[HFD with rMS GV DH]], [[Victory so close you can SMELL it...]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('GVINrMS', "Casu Marzu", [[HFD with rMS GV IN]], [[This cheese has maggots in it. I think i'll pass.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('ASGVrMS', "Drunk Roulette", [[HFD with rMS GV AS]], [[No, you can't bet three million astras on literally every posssible bet.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DPGVrMS', "Gambling Rivals", [[HFD with rMS GV DP]], [[Haha, I won triple your entire car!]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHVLrMS', "Unplayable Rubbish", [[HFD with rMS VL DH]], [[You expect me to clear 62 garbage lines at Floor 1?!]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('INVLrMS', "Starshot", [[HFD with rMS VL IN]], [[Stars aren't meant to do that...]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('ASVLrMS', "Lab Rat", [[HFD with rMS VL AS]], [[We are MICE.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DPVLrMS', "Couples Counciling", [[HFD with rMS VL DP]], [[I'm sorry, can you stop breathing so hard?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHINrMS', "Anonymous", [[HFD with rMS DH IN]], [[Combined IQ of maybe 2.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('ASDHrMS', "The Teleportation Artist", [[HFD with rMS DH AS]], [[Oop, she's just gone.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHDPrMS', "Greedy Golddigger", [[HFD with rMS DH DP]], [[No, I'm not buying you $50,000,000 worth of luxury living just because you'll be with me. What are you even on?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('ASINrMS', "SET Dice", [[HFD with rMS IN AS]], [[Empty Squiggles, stripped squiggles, filled squiggles, I'm filling my belly with dice.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DPINrMS', "Deliberate Trolling", [[HFD with rMS IN DP]], [["Did they find your brain when you were in there?"]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('ASDPrMS', "Paint Bombers", [[HFD with rMS AS DP]], [[Coloring in the buildings, the wrong way]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.MS == 0 end, "4MP", 'ZCMM Name'),
 }
 
 local compFunc = {
@@ -3673,6 +3711,7 @@ do
     local i = 1
     local zcem = 1
     local misc = 1
+    local level = 1
     local mp2 = 1
     local mp3 = 1
     local mp4 = 1
@@ -3691,6 +3730,13 @@ do
                     table.insert(d, i, {mod = 'MISC'})
                     i = i + 1
                     misc = misc + 1
+                end
+                table.insert(d, i + 1, {mod = 'MISC'})
+            elseif achv.mod == 'LEVEL' then
+                if level % 2 == 0 then
+                    table.insert(d, i, {mod = 'LEVEL'})
+                    i = i + 1
+                    level = level + 1
                 end
                 table.insert(d, i + 1, {mod = 'MISC'})
             elseif achv.mod == '2MP' then

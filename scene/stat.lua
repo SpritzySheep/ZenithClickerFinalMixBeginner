@@ -20,7 +20,7 @@ local level = 0
 local refreshed = false
 local y = 0
 local bpage = 1
-local mLvMax = 11
+local mLvMax = 15
 local crProgress = {
     f10 = 0,
     sr = 0,
@@ -124,7 +124,7 @@ local function calculateRating()
     local Mid = {[0]="","EX","NH","MS","GV","VL","DH","IN","AS","DP"}
     local crBoost = {
         [0]=0,10000,9000,8190,7534,7081,6726,6456,6262,6136,6074,
-        6019,
+        6019,5970,5928,5892,5862,
     }
     for i = 1, 9 do
         for j = 1, mLvMax do
@@ -189,8 +189,10 @@ local function calculateRating()
     if cr >= 1600e3 then IssueSecret('infinity_13', true) end
     if cr >= 1650e3 then IssueSecret('infinity_14', true) end
     if cr >= 1700e3 then IssueSecret('infinity_15', true) end
+    if cr >= 1750e3 then IssueSecret('infinity_16', true) end
+    if cr >= 1800e3 then IssueSecret('infinity_17', true) end
 
-    local levelBadgeCount = 56
+    local levelBadgeCount = 62
     for lev = 1, levelBadgeCount do
         if level >= (lev*5000) then IssueSecret('Lv'..(lev*5000), true) end
     end
@@ -423,7 +425,7 @@ function RefreshProfile()
         MATH.clamp(math.ceil(rating / 2000), 1, 75)
     local rankIcon = TEXTURE.stat.rank[rank]
     if rating >= 120000 then 
-        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 158)
+        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 168)
         rankIcon = TEXTURE.stat.upperRank[rank]
      end
     GC.setColor(1, 1, 1)
@@ -653,15 +655,15 @@ GC.setColor(COLOR.L)
     GC.setColor(lblColor)
     GC.print("MOD MASTERY (1Lv/100)", 7, 2, 0, .8)
     for _, l in next, {
-        { k = "Expert",    v = { scoreColor, STAT.heaven["EX"] }, x = 26,  y = 33, d = 160 },
-        { k = "No Hold",  v = { scoreColor, STAT.heaven["NH"] },  x = 26,  y = 58, d = 160 },
-        { k = "Messiness",    v = { scoreColor, STAT.heaven["MS"]         },  x = 26,  y = 83, d = 160 },
-        { k = "Gravity",    v = { scoreColor, STAT.heaven["GV"] },  x = 26, y = 108, d = 160 },
-        { k = "Volatile",   v = { scoreColor, STAT.heaven["VL"] },    x = 26, y = 133, d = 160 },
-        { k = "Double Hole", v = { scoreColor, STAT.heaven["DH"] }, x = 26, y = 158, d = 160 },
-        { k = "Invisible",  v = { scoreColor, STAT.heaven["IN"] }, x = 26, y = 183, d = 160 },
-        { k = "All-Spin",  v = { scoreColor, STAT.heaven["AS"] }, x = 26, y = 208, d = 160 },
-        { k = "Duo",  v = { scoreColor, STAT.heaven["DP"] }, x = 26, y = 233, d = 160 },
+        { k = "Expert",    v = { scoreColor, STAT.heaven["EX"] }, x = 26,  y = 33, d = 130 },
+        { k = "No Hold",  v = { scoreColor, STAT.heaven["NH"] },  x = 26,  y = 58, d = 130 },
+        { k = "Messiness",    v = { scoreColor, STAT.heaven["MS"]         },  x = 26,  y = 83, d = 130 },
+        { k = "Gravity",    v = { scoreColor, STAT.heaven["GV"] },  x = 26, y = 108, d = 130 },
+        { k = "Volatile",   v = { scoreColor, STAT.heaven["VL"] },    x = 26, y = 133, d = 130 },
+        { k = "Double Hole", v = { scoreColor, STAT.heaven["DH"] }, x = 26, y = 158, d = 130 },
+        { k = "Invisible",  v = { scoreColor, STAT.heaven["IN"] }, x = 26, y = 183, d = 130 },
+        { k = "All-Spin",  v = { scoreColor, STAT.heaven["AS"] }, x = 26, y = 208, d = 130 },
+        { k = "Duo",  v = { scoreColor, STAT.heaven["DP"] }, x = 26, y = 233, d = 130 },
     } do
         GC.setColor(textColor)
         GC.print(l.k, l.x, l.y, 0, .75)

@@ -794,6 +794,8 @@ XMasTextColor = { .4, .4, 1 }
 XMasShadeColor = { .2, .2, .42 }
 ValentineTextColor = { 1, .6, .8 }
 ValentineShadeColor = { .45, .3, .45 }
+HalloweenTextColor = { 1, .5, 0 }
+HalloweenShadeColor = { .35, .2, 0 }
 BaseTextColor = { .75, .25, 1 }
 BaseShadeColor = { .2, .0, .5 }
 TextColor, ShadeColor, ComboColor = {}, {}, {}
@@ -1214,10 +1216,10 @@ if not GAME.playing and STAT.maxFloor >= 10 and not GAME.badTime then
             gc_setColor(COLOR.D)
             gc_mDraw(TEXTS.endFloor, 0, 96)
         end
-        gc_setColor(1, 1, 1, .1)
-        GC.strokeDraw('full', 2.5, TEXTS.zpChange, -TEXTS.zpChange:getWidth() / 2, 193 - TEXTS.zpChange:getHeight() / 2)
-        gc_setColor(1, 1, 1, .2)
-        GC.strokeDraw('full', 1, TEXTS.zpChange, -TEXTS.zpChange:getWidth() / 2, 193 - TEXTS.zpChange:getHeight() / 2)
+        gc_setColor(COLOR.rainbow_dark(3 * t))
+        GC.strokeDraw('full', 5, TEXTS.zpChange, -TEXTS.zpChange:getWidth() / 2, 193 - TEXTS.zpChange:getHeight() / 2)
+        gc_setColor(COLOR.rainbow_light(3 * t))
+        GC.strokeDraw('full', 2, TEXTS.zpChange, -TEXTS.zpChange:getWidth() / 2, 193 - TEXTS.zpChange:getHeight() / 2)
         gc_setColor(COLOR.L)
         gc_mDraw(TEXTS.endFloor, 0, 96)
         gc_setColor(COLOR.DL)

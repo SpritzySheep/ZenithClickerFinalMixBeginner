@@ -222,6 +222,12 @@ local d = {
     {id = 'Lv270000',name = "Prestige LIV",desc = "Reached Lv270k",},
     {id = 'Lv275000',name = "Prestige LV",desc = "Reached Lv275k",},
     {id = 'Lv280000',name = "Prestige LVI",desc = "Reached Lv280k",},
+    {id = 'Lv285000',name = "Prestige LVII",desc = "Reached Lv285k",},
+    {id = 'Lv290000',name = "Prestige LVIII",desc = "Reached Lv290k",},
+    {id = 'Lv295000',name = "Prestige LIX",desc = "Reached Lv295k",},
+    {id = 'Lv300000',name = "Prestige LX",desc = "Reached Lv300k",},
+    {id = 'Lv305000',name = "Prestige LXI",desc = "Reached Lv305k",},
+    {id = 'Lv310000',name = "Prestige LXII",desc = "Reached Lv310k",},
     {
         id = 'achv',
         name = "Overachiever",
@@ -344,6 +350,8 @@ local d = {
     {id = 'infinity_13',name = "Infinity_13",desc = "Gathered 1,600k Chakra Escence",},
     {id = 'infinity_14',name = "Infinity_14",desc = "Gathered 1,650k Chakra Escence",},
     {id = 'infinity_15',name = "Infinity_15",desc = "Gathered 1,700k Chakra Escence",},
+    {id = 'infinity_16',name = "Infinity_16",desc = "Gathered 1,750k Chakra Escence",},
+    {id = 'infinity_17',name = "Infinity_17",desc = "Gathered 1,800k Chakra Escence",},
 }
 
 for i = 1, #d do

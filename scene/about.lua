@@ -274,6 +274,7 @@ addRank(400, 3450, { COLOR.HEX '0000FF' }, "IOTA", "1,300,000 CE")
 addRank(-400, 3550, { COLOR.HEX '8000FF' }, "KAPPA", "1,400,000 CE")
 addRank(0, 3550, { COLOR.HEX 'FF00FF' }, "LAMBDA", "1,500,000 CE")
 addRank(400, 3550, { COLOR.HEX 'FF0080' }, "MU", "1,600,000 CE")
+addRank(-400, 3650, { COLOR.HEX 'DFDFDF' }, "NU", "1,700,000 CE")
 local timer
 function scene.load()
     MSG.clear()

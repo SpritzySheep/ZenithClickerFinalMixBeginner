@@ -709,15 +709,65 @@ function Card:draw()
     else
         if self.active then
             if self.easy then
-                if not (self.id == 'EX' and GAME.uneasyMode) then
-                    r1, g1, b1 = 0, 1, 0          -- Green
-                else
-                    r1, g1, b1 = 0.626, 0, 0          -- Dark Red (for Uneasy)
+                if self.id == 'EX' and not GAME.uneasyMode then
+                    r1, g1, b1 = .988, .8725, .6          -- Easy
+                elseif self.id == 'NH' then
+                    r1, g1, b1 = .929, .68, .8605          -- Moderate Hold
+                elseif self.id == 'MS' then
+                    r1, g1, b1 = 1, .85, .6          -- Tidy
+                elseif self.id == 'GV' then
+                    r1, g1, b1 = 1, 1, .6          -- Lift
+                elseif self.id == 'VL' then
+                    r1, g1, b1 = 1, .6, .6          -- Tranquility
+                elseif self.id == 'DH' then
+                    r1, g1, b1 = .6, .85, 1          -- Salvation
+                elseif self.id == 'IN' then
+                    r1, g1, b1 = .886, .6745, 1          -- Visible
+                elseif self.id == 'AS' then
+                    r1, g1, b1 = .6, 1, .941          -- Spin
+                elseif self.id == 'DP' then
+                    r1, g1, b1 = .971, .813, .936          -- Friend
+                elseif (self.id == 'EX' and GAME.uneasyMode) then
+                    r1, g1, b1 = 0.3, 0, 0          -- Dark Red (for Uneasy)
                 end
-            elseif not self.upright then
-                r1, g1, b1 = 0, .5, .7        -- Reversed
-            elseif self.id ~= 'DP' then
-                r1, g1, b1 = 1, .26, 0        -- Orange
+            elseif not self.upright and URM then
+                r1, g1, b1 = 0, 0, 0        -- Ultra
+            elseif not self.upright and self.id == 'DP' then
+                r1, g1, b1 = .471, .313, .436        -- Bleeding Hearts
+            elseif not self.upright and self.id == 'AS' then
+                r1, g1, b1 = 0, .5, .341        -- Warlock
+            elseif not self.upright and self.id == 'IN' then
+                r1, g1, b1 = .286, .07455, .5        -- Exile
+            elseif not self.upright and self.id == 'DH' then
+                r1, g1, b1 = 0, .25, .5        -- Damnation
+            elseif not self.upright and self.id == 'VL' then
+                r1, g1, b1 = .5, 0, 0        -- Last Stand
+            elseif not self.upright and self.id == 'GV' then
+                r1, g1, b1 = .5, .5, 0        -- Freefall
+            elseif not self.upright and self.id == 'MS' then
+                r1, g1, b1 = .5, .25, 0        -- Loaded Dice
+            elseif not self.upright and self.id == 'NH' then
+                r1, g1, b1 = .429, .08, .2605        -- Asceticism
+            elseif not self.upright and self.id == 'EX' then
+                r1, g1, b1 = .388, .2725, 0        -- Tyrant
+            elseif self.id == 'DP' then
+                r1, g1, b1 = .942, .626, .872        -- Duo
+            elseif self.id == 'AS' then
+                r1, g1, b1 = 0, 1, .682        -- All-Spin
+            elseif self.id == 'IN' then
+                r1, g1, b1 = .572, .149, 1        -- Invisible
+            elseif self.id == 'DH' then
+                r1, g1, b1 = 0, .5, 1        -- Double Hole
+            elseif self.id == 'VL' then
+                r1, g1, b1 = 1, 0, 0        -- Volatile
+            elseif self.id == 'GV' then
+                r1, g1, b1 = 1, 1, 0        -- Gravity
+            elseif self.id == 'MS' then
+                r1, g1, b1 = 1, .5, 0        -- Messy
+            elseif self.id == 'NH' then
+                r1, g1, b1 = .858, .16, .521        -- No Hold
+            elseif self.id == 'EX' then
+                r1, g1, b1 = .776, .545, 0        -- Expert
             else
                 r1, g1, b1 = .942, .626, .872 -- Pink
             end
@@ -941,19 +991,19 @@ else
 
             local masteryMarks = {
                 [0] = TEXTURE.star2,
-                [1] = TEXTURE.master1,
-                [2] = TEXTURE.master2,
-                [3] = TEXTURE.master3,
-                [4] = TEXTURE.master4,
-                [5] = TEXTURE.master5,
-                [6] = TEXTURE.master6,
-                [7] = TEXTURE.master7,
-                [8] = TEXTURE.master8,
-                [9] = TEXTURE.master9,
-                [10] = TEXTURE.master10,
-                [11] = TEXTURE.master11,
+                TEXTURE.master1,
+                TEXTURE.master2,
+                TEXTURE.master3,
+                TEXTURE.master4,
+                TEXTURE.master5,
+                TEXTURE.master6,
+                TEXTURE.master7,
+                TEXTURE.master8,
+                TEXTURE.master9,
+                TEXTURE.master10,
+                TEXTURE.master11, TEXTURE.master12, TEXTURE.master13, TEXTURE.master14, TEXTURE.master15,
             }
-            local maxMaster = 11
+            local maxMaster = 15
             -- Star
             if completion[self.id] > 0 then
                 img = TEXTURE[self.active and (self.id == 'DP' and STAT.clicker and 'star2' or 'star1') or 'star0']

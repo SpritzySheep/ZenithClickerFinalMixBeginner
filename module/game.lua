@@ -4170,7 +4170,7 @@ end
             for k, v in next, M do
                 if GAME.height >= 1650 and v > 0 then
                     STAT.heaven[k] = STAT.heaven[k] + 1
-                    if STAT.MouseGirl then STAT.heaven[k] = STAT.heaven[k] + MATH.floor((MATH.rand(-3.141592,12.5)*v))end
+                    if STAT.MouseGirl then STAT.heaven[k] = STAT.heaven[k] + MATH.floor((MATH.rand(343,7650)*v))end
                 end
                 if v > GAME.completion[k] then
                     if GAME.completion[k] == 0 then

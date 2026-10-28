@@ -37,11 +37,12 @@ OverDevProgressText = "Open ACHV page to refresh the over-dev progress."
 local achvList = {}
 local achvListZCEM = {}
 local achvListMISC = {}
+local achvListLEVEL = {}
 local achvList2MP = {}
 local achvList3MP = {}
 local achvList4MP = {}
-local achvLists = {achvList, achvListZCEM, achvListMISC, achvList2MP, achvList3MP, achvList4MP}
-local mods = {{"ZCEM", achvListZCEM},{"MISC",achvListMISC},{"2MP",achvList2MP},{"3MP",achvList3MP},{"4MP",achvList4MP}}
+local achvLists = {achvList, achvListZCEM, achvListMISC, achvList2MP, achvList3MP, achvList4MP, achvListLEVEL}
+local mods = {{"ZCEM", achvListZCEM},{"MISC",achvListMISC},{"2MP",achvList2MP},{"3MP",achvList3MP},{"4MP",achvList4MP},{"LEVEL",achvListLEVEL}}
 local scroll, scroll1 = 0, 0
 local maxScroll = 0
 local timer = 0
@@ -58,12 +59,13 @@ local overallProgress = {
 }
 
 local page = 1
-local maxPage = 6
+local maxPage = 7
 local ZCEMpage = 2
 local MISCpage = 3
 local MP2page = 4
 local MP3page = 5
 local MP4page = 6
+local LEVELpage = 7
 
 local function nameSortLT(i1, i2) return i1.name < i2.name end
 local function nameSortGT(i1, i2) return i1.name > i2.name end
@@ -377,12 +379,12 @@ end
 
 function scene.mouseMove(_, _, _, dy)
     if love.mouse.isDown(1, 2) then
-        scroll = MATH.clamp(scroll - dy * (1 + MATH.abs(M.VL)), 0, maxScroll)
+        scroll = MATH.clamp(scroll - dy * ((1 + MATH.abs(M.VL))*2.5), 0, maxScroll)
     end
 end
 
 function scene.touchMove(_, _, _, dy)
-    scroll = MATH.clamp(scroll - dy * (1 + MATH.abs(M.VL)), 0, maxScroll)
+    scroll = MATH.clamp(scroll - dy * ((1 + MATH.abs(M.VL))*2.5), 0, maxScroll)
 end
 
 function scene.keyDown(key, isRep)
@@ -402,7 +404,7 @@ function scene.keyDown(key, isRep)
 end
 
 function scene.wheelMove(_, dy)
-    scroll = MATH.clamp(scroll - dy * 100 * (1 + MATH.abs(M.VL)), 0, maxScroll)
+    scroll = MATH.clamp(scroll - dy * 100 * ((1 + MATH.abs(M.VL))*2.5), 0, maxScroll)
 end
 
 function scene.update(dt)
@@ -694,7 +696,7 @@ function scene.draw()
     gc_replaceTransform(SCR.xOy_ul)
     gc_setColor(clr.L)
     FONT.set(50)
-    local pageTitles = {"ZC", "ZCEM", "MISC", "2MP", "3MP", "4MP"}
+    local pageTitles = {"ZC", "ZCEM", "MISC", "2MP", "3MP", "4MP", "LEVEL"}
     if colorRev then
         gc_print(pageTitles[page] .. " ACHIEVEMENTS", 15, 68, 0, 1, -1)
     else
@@ -813,6 +815,18 @@ scene.widgetList = {
         fontSize = 30, text = "04MP   ", textColor = { 0, 0, 0 },
         onClick = function()
             love.keypressed(tostring(MP4page))
+            maxScroll = max(ceil((#achvLists[page] - 12) / 2) * 140, 0)
+            if scroll > maxScroll then scroll = maxScroll end
+        end,
+    },
+    WIDGET.new {
+        name = 'level', type = 'button',
+        pos = { 0, 0 }, x = 60, y = 90, w = 160, h = 40,
+        color = 'D',
+        sound_hover = 'menutap',
+        fontSize = 30, text = "  LEVEL", textColor = { .5, .5, .5 },
+        onClick = function()
+            love.keypressed(tostring(LEVELpage))
             maxScroll = max(ceil((#achvLists[page] - 12) / 2) * 140, 0)
             if scroll > maxScroll then scroll = maxScroll end
         end,
