@@ -3,8 +3,13 @@ local scene = {}
 
 
 local scroll, scroll1 = 0, 0
-local maxScroll = 90000
-
+local maxScroll = 4660
+local gc = love.graphics
+local gc_replaceTransform, gc_translate = gc.replaceTransform, gc.translate
+local gc_setColor, gc_rectangle, gc_print = gc.setColor, gc.rectangle, gc.print
+local gc_setAlpha, gc_setLineWidth = GC.setAlpha, GC.setLineWidth
+local gc_draw, gc_mDraw = GC.draw, GC.mDraw
+local gc_line = GC.line
 local clr = {
     D = { COLOR.HEX '1F1F1FFF' },
     L = { COLOR.HEX '656565FF' },
@@ -29,8 +34,8 @@ local function addSection(y)
 end
 ABOUT = {
     CEheight = 0,
+    rating = 0,
 }
-
 for d = .5, 2.5, .5 do
     addText({ COLOR.LD, "MOUSE" }, 90 + d, 20 + d)
     addText({ COLOR.LD, "MIX" }, 130 + d, 95 + d)
@@ -275,6 +280,7 @@ addRank(-400, 3550, { COLOR.HEX '8000FF' }, "KAPPA", "1,400,000 CE")
 addRank(0, 3550, { COLOR.HEX 'FF00FF' }, "LAMBDA", "1,500,000 CE")
 addRank(400, 3550, { COLOR.HEX 'FF0080' }, "MU", "1,600,000 CE")
 addRank(-400, 3650, { COLOR.HEX 'DFDFDF' }, "NU", "1,700,000 CE")
+addRank(0, 3650, { COLOR.HEX '9F9F9F' }, "XI", "1,800,000 CE")
 local timer
 function scene.load()
     MSG.clear()
@@ -322,7 +328,7 @@ function scene.keyDown(key, isRep)
 end
 
 function scene.wheelMove(_, dy)
-    scroll = MATH.clamp(scroll - dy * 42, 0, maxScroll)
+    scroll = MATH.clamp(scroll - dy * 70, 0, maxScroll)
 end
 
 function scene.update(dt)
@@ -346,6 +352,9 @@ local gc_draw, gc_mDraw = GC.draw, GC.mDraw
 local gc_line = GC.line
 function scene.draw()
     DrawBG(26)
+    gc_replaceTransform(SCR.xOy_m)
+    gc_setColor(0,0,0,0.75)
+GC.rectangle('fill',-600,-1000,1200,2000)
 
     gc_replaceTransform(SCR.xOy_u)
     gc_translate(0, 100 - scroll1)

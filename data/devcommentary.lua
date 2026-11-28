@@ -21,6 +21,11 @@ return {
         TRY ANOTHER COMBO AND COME BACK :>
                             - THE CLICKER FUTURE IS YOURS!      —— MrZ
     ]], true),
+    noCommentTS = STRING.trimIndent([[
+        SELECTED MOD/COMBO DOESN'T HAVE DEVELOPER COMMENTARY.
+        TRY ANOTHER COMBO BY CLICKING THE RANDOM SET BUTTON!
+        WAH-BAAM!      —— Trevor Smithy
+    ]], true),
     ['EX'] = STRING.trimIndent [[
         A mod that appears simple but actually requires much skill and significantly reduces the final score.
         Like QP2, this mod is designed to punish mistakes more severely and make game less lenient.
@@ -68,9 +73,8 @@ return {
     ]],
 
     ['rEX'] = STRING.trimIndent [[
-        Exactly same with EX in QP2, even "less kill bonus", yeah, I treat "passing a quest containing DP mod" as a kill (though it's obviously much weaker)
         Until I write this, there are still only 2 players mastered rEX in QP2, way too hard for everyone to even have a try.
-        I tried to shrink cards spacing furthermore, but that turns out to be too hard, so I abandoned this idea. But you could try this challenge with...
+        I tried to shrink cards spacing furthermore, but that turns out to be too hard, so I abandoned this idea.
         Anyways, Zenith Clicker's aim is to let everyone enjoy all mods! Just practice a few weeks to beat rEX here! Or use AS to skip the challenge :>
     ]],
     ['rNH'] = STRING.trimIndent [[
@@ -87,13 +91,12 @@ return {
         20G Tetris players love pure speed. So let's go faster, just faster, and nothing else changed.
         And being lenient: pause the timer for a while on passing previous quest, and reset the timer on wrong commit & reset cards.
         You said you didn't noticed that? Good, now you know how many details I added :>
-        Btw do you wanna take a more exciting challenge? Go activating rGV + nightco... oops maybe I shouldn't give you hint about this XD
     ]],
     ['rVL'] = STRING.trimIndent [[
         Double clicks? Quadruple clicks! Due to health reasons, Left+Right click is allowed here, it's still very tiring to double double clicks for each card,
         and you could even use keyboard to further reduce the inputs, but that's also harder to coordinate. Which strat is the best? Up to you.
         Oh and don't forget that in QP2 there's only triple garbages but no triple cancelling, so you need to click 4 times to cancel a card too :>
-        Tips: EX or any reversed mod activates "hard mode", reducing your XP gain from selecting (clearing single gives 1 atk in QP2). So what if XP lea...
+        Tips: EX or any reversed mod activates "hard mode", reducing your XP gain from selecting (clearing single gives 1 atk in QP2)
     ]],
     ['rDH'] = STRING.trimIndent [[
         When I came to design this mod, QP2's rDH was still "messy garbage + no cancelling", not the current "messy garbage + dig to attack" one
@@ -104,7 +107,6 @@ return {
         Time to play real invisible! Reversed invisible should be really invisible. Let's hide quests after a few seconds...
         Wait, should we just hide all of them, which could be too hard, or only hiding current one, which could be too easy if you just pre-read one quest?
         Maybe I can take the compromise: current one first, then the latter ones. And don't forget to be lenient: show quests when player make mistake.
-        Btw can you imagine a challenge that both quests and your cards are invisible?
     ]],
     ['rAS'] = STRING.trimIndent [[
         Just like in QP2, rAS makes player stronger but also more fragile. So let's take the +1 attack on B2B x 4+,
@@ -115,7 +117,6 @@ return {
         Why rDP in QP2 is only available for a few da... oh it's permanent now, nvm
         Same as DP, except your attacks will also be sent to the other player, you have to master switching players now.
         Though the "backfire" doesn't give you garbage to send more, your max rank is still limited just like in QP2.
-        Can you FEEL the rhythm of switching between players even you...
     ]],
 
     ['uEX'] = STRING.trimIndent [[
@@ -272,9 +273,14 @@ return {
         Empurple, an original combo from ZC community.
         Main difficulty should come from "hard mode" of reverse mod, reducing XP you could get.
     ]],
+    ['rMS rGV rIN'] = STRING.trimIndent [[
+        The Masterful Juggler, an original combo from ZC community.
+        Combined with the target "Highest B2B chain reached", this makes more sense.
+    ]],
     ['rNH MS rGV AS'] = STRING.trimIndent [[
         Autoplay is Awesome, an original combo from ZC community.
         This achievement replaced "Patience is a Virtue" with mods specified, which makes it play much better.
+        Well, it does in vanilla, but here I (Trevor), kept it as is due to "But It Isn't One Of Mine"
     ]],
     ['EX NH MS VL rAS'] = STRING.trimIndent [[
         Faltered, an original combo from ZC community.
@@ -300,10 +306,6 @@ return {
         Playing "without losing a rank" with EX VL fits so well with the community combo "Icarus"'s myth story.
         It's so unbelievable that it successfully combines mod combo & rank system & texts and plays interesting.
     ]],
-    ['rMS rGV rIN'] = STRING.trimIndent [[
-        The Masterful Juggler, an original combo from ZC community.
-        Combined with the target "Highest B2B chain reached", this makes more sense.
-    ]],
     ['DH rIN AS'] = STRING.trimIndent [[
         The Oblivious Artist, an original combo from ZC community.
         This one was "doing the inverse first", but I felt it sounds too forcing, so it got changed to this.
@@ -311,6 +313,10 @@ return {
     ['NH rVL AS'] = STRING.trimIndent [[
         Zero-to-sixty, an original combo from ZC community.
         Though this combo includes AS, it's actually easier to play with mouse lol
+    ]],
+    ['VL IN AS'] = STRING.trimIndent [[
+        Under The Radar, an original combo from ZC community.
+        "What's the exact condition of entering Gigaspeed?"
     ]],
     ['rNH MS DP'] = STRING.trimIndent [[
         Scarcity Mindset, an original combo from ZC community.
@@ -324,6 +330,7 @@ return {
     ['rEX rNH rVL'] = STRING.trimIndent [[
         Hardcore Beginning, F1 speedrunning combo.
         The last combo getting added in this category! Now all 9 floors have their own speedrunning combo.
+        Wait you F10'd this??? This is not easy, Congrats!
     ]],
     ['EX VL rIN rDP'] = STRING.trimIndent [[
         Love Hotel, F2 speedrunning combo.
@@ -370,5 +377,292 @@ return {
         You achieved the impossible with your unbreakable spirit, against all logic.
         This kind of crazy challenge shouldn't exist from the start.
         Congratulations.
+    ]],
+    -- Trevor Smithy
+    --programming smithy
+    ['eEX eVL eAS'] = STRING.trimIndent [[
+        The Pro G(r)am(m)ing Smithy, because, well, I'm Trevor Smithy and I'm both a programmer and a (questionably) pro gamer. 
+        In any case, this has been fun to develop and playtest. It was the 1st named combo and achievement, added back in 0.3.0.
+        eEX is very strong, making getting high climb speed ranks significantly easier, especially if combined with eL. 
+        eVL is just a +1 buff to all XP and eAS adding B2B Chaining to boost attacks with no downsides allows for some crazy fast runs.
+        Thanks for playing my mod! WAH-BAAM! - Trevor Smithy
+    ]],
+    ['ueEX eVL eAS'] = STRING.trimIndent [[
+        The Uneasy Smithy, because, well, I'm Trevor Smithy and I'm a -- wait, what have you done?
+        Why? Why is it so hard to climb? Why are my attacks so weak? Oh no. I can hear the voices now.
+        You're going too fast.... They're coming for me. Run, climb while you still can! 
+        Whatever you do, DON'T STOP CLIMBIN' AND CLIMBIN' AND CLIMBIN' AND CLI—   
+    ]],
+    ['eEX NH MS GV eVL DH IN eAS DP'] = STRING.trimIndent [[
+        The Swamped Smithy, because, well, I'm Trevor Smithy and I'm... kinda stressed out sometimes.
+        Mistakes are easy to make and hard to fix, and it's a bit much, ya know? Add to that the pressures of work,
+        chores, and taking care of myself, and it can be quite the handful to overcome.
+        Who could've guessed that achieving a balanced lifestyle, and maintaining a healthy routine can be so hard?
+    ]],
+    ['ueEX NH MS GV eVL DH IN eAS DP'] = STRING.trimIndent [[
+        The Bogged-Down Smithy, because, well, I'm Trevor Smithy and lately I've been feeling a bit stuck.
+        This project has been my driving force, my motivation, and now it's nearly done. What will I do now?
+        I guess I'll have to just keep on going, pulling myself forward. If I wait around too long, I'll never get anything done.
+    ]],
+    ['eEX rNH rMS rGV eVL rDH rIN eAS rDP'] = STRING.trimIndent [[
+        The Overwhelmed Smithy, because, well, I'm Trevor Smithy and I feel like I get overwhelmed easily.
+        Too many things happening at once, too many conditions to handle, too many things to account for with my plans.
+        Makes it necessary to step back and determine what's truly important, what truly necessitates my attention.
+        Some things have to be discarded in order to clear a path to your goals.
+    ]],
+    ['eEX uNH uMS uGV eVL uDH uIN eAS uDP'] = STRING.trimIndent [[
+        The Paralyzed Smithy, because, well, you know how sometimes you get stuck? Like, not just lost.
+        Truly, genuinely stuck, with no idea of what you want to do next, or no idea of how you'd get to a point where you would.
+        I guess, after all this, I've come to realize that eventually you just have to accept that things won't get done if...
+        well, if you don't do them. And that's okay. Not every project has to finished, not every dream seen through.
+    ]],
+    ['rEX eNH eMS eGV rVL eDH eIN rAS eDP'] = STRING.trimIndent [[
+        The Underwhelmed Smithy... Is this even truly a "Smithy" if it doesn't have eEX eVL eAS?
+        Well, I found it funny, and it is an interesting run in my opinion, so here ya go.
+        The only reason this has dev commentary is because of the red text.
+    ]],
+    ['uEX eNH eMS eGV uVL eDH eIN uAS eDP'] = STRING.trimIndent [[
+        The Whelmed Smithy... Is this even truly a "Smithy" if it doesn't have eEX eVL eAS?
+        Now, I used to think that you could be overwhelmed or underwhelmed, but you could never just be
+        w h e l m e d
+        Turns out that "officially" whelmed is just a synonym of overwhelmed, although in more contemporary examples it has taken on a
+        definition of "content" or "satisfied." Which definition is more accurate for this, I am not sure. I leave that up to you, player.
+    ]],
+    --one of mine
+    ['eEX uGV eDH eAS'] = STRING.trimIndent [[
+        But It Isn't One Of Mine, the Easy Mode counterpart to the Patience Is A Virtue achievement.
+        Kinda like a rhythm game of sorts, which I quite enjoy.
+    ]],
+    --ggbw
+    ['eEX eNH eGV eVL eDH eIN AS eDP'] = STRING.trimIndent [[
+        One of 3 variants of Gamer Girl Bath Water, this is the one that I believe is 
+        optimal for "The Biggest Fan" because Friend doesn't punish you for having your ally dead.
+        Combine with Uneasy for a bigger challenge.
+    ]],
+    ['eEX eNH eGV eVL eDH eIN eAS DP'] = STRING.trimIndent [[
+        One of 3 variants of Gamer Girl Bath Water, this is the one that I believe is the best 
+        alternative for "The Biggest Fan", especially if you are prone to burns with AS. 
+        However, DP does hurt your ability to climb when your ally is dead.
+        Combine with Uneasy for a bigger challenge.
+    ]],
+    ['eEX eNH eGV eVL eDH eIN AS DP'] = STRING.trimIndent [[
+        One of 3 variants of Gamer Girl Bath Water, this is the one that I believe is the most 
+        challenging for "The Biggest Fan", since you are prone to burns with AS 
+        and DP hurts your ability to climb when your ally is dead.
+        Combine with Uneasy for a bigger challenge.
+    ]],
+    --uEX
+    ['uEX eNH eMS eGV eVL eDH eIN eAS'] = STRING.trimIndent [[
+        "Sir! The peasants have broken through the castle gate! They're rapidly advancing in!"
+        "Quiet, fool. Such simple people do not understand the rules that guide a ruler. They will never stand a cha-"
+        At that moment, the 'Psychotic Sovereign' collapsed to the ground, a spear lodged deep through his cold heart.
+    ]],
+    --uNH
+    ['eEX uNH eGV eDH'] = STRING.trimIndent [[
+        "GEEZ - GOD! How'd you get here so fast??" You begin to clip through the fabric of reality. "Wait WAIT WAIT!! Y-You have to save all the mortals!
+        "My servants have them! You're supposed to go to their temples first." You flip over a table before sliding backwards out of the room,
+        destroying the door as you leave. After a few short minutes, you return. "Okay okay! You can have it, I'm sorry!" God says, tossing you your prize.
+        However, you will not stand to be rewarded so flippantly, so you leap after God, who screams "NOOOOOOOO!!!" as he tries to escape 
+        and you cave his face in with a powerful backhand slap before grabbing him and tossing him into the distance where he explodes.
+    ]],
+    --uMS
+    ['eEX uMS eIN eDP'] = STRING.trimIndent [[
+        "Hey man, I know that life can be quite the mess. Especially since you're going through a rough path. But I'm here for you, alright?
+        And look, you, no, WE made it. Together. You did great. Don't ever let anyone tell you otherwise, got it? Take care man. See ya."
+    ]],
+    --uGV
+    ['eEX uGV eAS eDP'] = STRING.trimIndent [[
+        "It...it stopped. We did it! It stopped! Good... We made it in time. We stabilized the collapse... Hey! Do you realize what you've been doing to
+        everything?" "Wait...Don't be so hard on him. He was lonely." "He was trying to destroy everything around him! That's not the same as a lonely
+        man! We can't allow that!" "The power of the mask made him do it, it was too much for him to handle." "It's cause he doesn't know his place! He has
+        a weak will, and he's a fool!" "CERTAINLY, HE HAD FAR TOO MANY WEAKNESSES TO USE MY POWER." "Yeah, that's right, admit your stupidity!
+        Huh?" "A PUPPET THAT CAN NO LONGER BE USED IS MERE GARBAGE. THIS PUPPET'S ROLE HAS JUST ENDED" "It can't be! Then the galaxy?!"
+    ]],
+    --uVL
+    ['eEX eGV uVL eDH'] = STRING.trimIndent [[
+        "You cannot tell from appearances how things will go. Sometimes imagination makes things out far worse than they are; yet without imagination
+        not much can be done. Those people who are imaginative see many more dangers than perhaps exist; certainly many more than will happen;
+        but then they must also pray to be given that extra courage to carry this far-reaching imagination. ... This is the lesson: never give in,
+        never give in, never, never, never, never-in nothing, great or small, large or petty - never give in except to convictions of honour
+        and good sense. Never yield to force; never yield to the apparently overwhelming might of the enemy." - Winston Churchill, 1941
+    ]],
+    --uDH
+    ['eEX eMS uDH eIN'] = STRING.trimIndent [[
+        "See? What did I tell you. All you had to do was give up on trying to understand the hellish mess that we just went through
+        and just follow my instructions. Turns out, life can be a lot easier if you don't have to solve every problem by yourself.
+        Now, that being said, I wouldn't become TOO reliant on my help, because I won't always be there, but when I am, just trust me, okay?"
+    ]],
+    --uIN
+    ['eEX eNH uIN eAS'] = STRING.trimIndent [[
+        "Huh. Okay, so, maybe that was a bit more tricky of a paradox to decipher than I thought. I apologize for being so dismissive of
+        your thoughts earlier. But hey, how was I supposed to know that every solution would quickly vanish if we didn't keep up?
+        Like, are you kidding me? Who designed this? All our progress kept getting deleted just because I was missing a single 'e'..."
+        "This took way too long to fix." "Facts. But hey, made it work in the end."
+    ]],
+    --uAS
+    ['eEX eNH eVL uAS'] = STRING.trimIndent [[
+        You knock on the door before entering the dimly lit room. "Oh, hello! Welcome back. You're just in time for today's meeting of AA,
+        or All-Spinners Anonymous. Please, tell us about your latest progress." You sit up, looking around the room, clearing your throat.
+        "Well, I may have had a lapse. I'm sorry, I'm such a degenerate magician, I know. I just couldn't help myself. It's all so addicting...
+        The high speed climb, the flashing lights, the growing numbers, all atop the adrenaline of the threat of death at the smallest slip-up."
+        The therapist looks at you, shaking her head, "I'm sorry, but I think it's for the best if you leave. You're clearly beyond saving."
+    ]],
+    --uDP
+    ['eEX eMS eVL uDP'] = STRING.trimIndent [[
+        "Dear, can we talk for a moment? I know that lately, we've been going through a bit of a rough patch, and I haven't been helping."
+        "Uh huh." "I just wanted to apologize for making you feel uncomfortable at home here. I know you're busy with work and whatnot."
+        "Yea." "Also, I realize that me making you do a bunch of random tasks hasn't exactly been productive either."
+        "Yup." "But now I know that I need to be better, for you, me, us as a couple. Going forward, I'll try to communicate more, okay?"
+        "Okay." "Good. Now, I'm making homemade spaghetti for dinner. Would you mind setting the table?" "Sure, dear."
+    ]],
+
+    --misc
+    ['eEX eNH rMS eGV VL eDH eIN eAS'] = STRING.trimIndent [[
+        Mikamiyu: "if only goth mommy bathwater :("                  
+        Trevor Smithy: "hmm, what would that even be?"               
+        Mikamiyu: "rMS VL bath water. need. be subtle about it iykyk"
+        Trevor Smithy: "i'll consider it"                            
+        Mikamiyu: "wait fr ong crazy"                                
+    ]],
+    ['eEX eNH eMS eGV rVL rDH eAS rDP'] = STRING.trimIndent [[
+        "Ha ha, here's the problem: too many toasters! You know what they say: all toasters toast toast."
+        He unplugs the extension cord abomination powering the room full of toasters, launching toast into the ceiling.
+    ]],
+    ['eEX eNH eMS eGV uVL uDH eAS uDP'] = STRING.trimIndent [[
+        "Okay chat, run a prediction: Will this hurt me? I am wearing a helmet, so I don't get brain damage."
+        "Death wish!" *splash* *ZZZZAAAAAPPPP* 
+        "FUUUUUUUUUUUUU!— FUUUUUUUUUUU!— UUUUUUUUUGGGGGH!—"
+        *silence* 
+        - Looking for a game to capture -
+    ]],
+    -- v1.1
+    -- Easy Mods
+    ['eEX'] = STRING.trimIndent [[
+        Easy Mode, aka "Easy", originally softlocked the game in 0.2.0 if you tried to select it. 0.3.0's release made it the 4th eMod
+        implemented, alongside the first named combo and achievement: "The Prog(r)am(m)ing Smithy," combining it with eVL and eAS.
+        0.6.0 added a new fatigue after I learned that with enough eMods infinite play was possible.
+        0.6.5 (aka the MrZ update) reworked eEX to have no XP lock, but instead effectively slow the scaling xp requirement for higher ranks.
+    ]],
+    ['eNH'] = STRING.trimIndent [[
+        Moderate Hold, aka "Moderation", was originally called "Less Hold", however the name was changed in 0.5.0 alongside its original
+        implementation as the 6th eMod which only shares the "double click to deselect" with its current implementation.
+        Originally, it (unintentionally) made quests HARDER, as well as a +1 attack buff that got moved to eAS (and eventually B2B chaining)
+        0.6.2 added its more prominent "blocks faults from deselect" mechanic, and 0.6.5 added One Shot Protection
+    ]],
+    ['eMS'] = STRING.trimIndent [[
+        Tidiness, aka "Tidy", was originally called "Minor Mixup", however the name was changed in 0.6.0 and its completion in 0.6.0
+        as the final eMod marked the "functionally complete" point of ZCEM's development, although multiple reworks have happened since.
+        Due to being completed so late, eMS has had the beneif of being developed with everything else already done and as such has had
+        no significant changes since its original implementation. Also, as a typer, even eMS's simple shuffle trips me up, hence why it
+        led to one of the most cursed bits of code to recolor mod names with any AS and eIN active, and is the most excluded eMod. 
+    ]],
+    ['eGV'] = STRING.trimIndent [[
+        Lift, was originally called "Float". 0.4.0's release made it the 5th eMod implemented. The name was changed in 0.5.0.
+        It's implementation is mostly the same, other than the addition of "auto commit on correct" in 0.6.5 (aka the MrZ update).
+    ]],
+    ['eVL'] = STRING.trimIndent [[
+        Tranquility, aka "Tranquil", was originally called "Sensitivity", was the 2nd eMod implemented, having its original implementation
+        in 0.2.0 be effectively unchanged even until now, other than a few minor bug fixes. Its early completion is why it's a part of
+        "The Prog(r)am(m)ing Smithy". The name was changed in 0.3.1. (Credit to LovelyStar for that and other eMod's name changes.)
+    ]],
+    ['eDH'] = STRING.trimIndent [[
+        Salvation, aka "Saved", was originally called "Patched Hole", was the 3rd eMod implemented. Its original implementation did not
+        affect quest buffer, so it was generally weaker late game until that was added in 0.7.1, but has otherwise has remained mostly
+        unchanged since 0.2.0 when it was first implemented. The name was changed in 0.5.0 along with the addition of the 2nd achievement:
+        "But It Isn't One Of Mine" which is a notable part of.
+    ]],
+    ['eIN'] = STRING.trimIndent [[
+        Visibility, aka "Visible", was implemented in 0.5.0 as the 7th eMod and has only received one additional buff in 0.6.0,
+        which allows it to counter eMS by changing quests' colors to match the relevant mod position's color with any AS.
+        Fun fact: This was originally called "VISIBLITY" (missing the 3rd I), as it was copied from "INVISIBLITY" [sic].
+        This typo was present in EVERY VERSION OF ZENITH CLICKER until I pointed it out. It will be fixed in 1.13.27.
+    ]],
+    ['eAS'] = STRING.trimIndent [[
+        SPEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEN
+        When you're in Spain without the A
+        aka: Gamer, Degenerate
+        Spin, first eMod implemented, only after Slow Leak (eL). The only change since its original implementation in 0.2.0 was the
+        addition of B2B chaining in 0.8.6. It's also part of the first achivement/combo: "The Prog(r)am(m)ing Smithy"
+    ]],
+    ['eDP'] = STRING.trimIndent [[
+        Friend, implemented as the 8th eMod in 0.5.0. 0.6.5 enabled solo "DUO" quests. As of writing these dev commentaries,
+        it's the most recently changed mod, gaining the ability to commit the 3rd quest and have your friend select the first quest
+        for you, as well as disabling switch sickness, in 1.0.5. Fun fact, this functionality was actually in the original design document
+        for 1.0, but it wasn't done because I wasn't sure how to properly implement it at the time.
+    ]],
+    -- Uneasy Mods
+    ['ueEX'] = STRING.trimIndent [[
+        Uneasy Mode, aka "Uneasy", is meant to be the ZCEM counter to eMod spam. Essentially being an Ultra Reversed and Easy Mod in a
+        trenchcoat, it inherits a mix of easier elements (easier climb speed, more lenient fatigue) and harder elements (reduced attack and xp).
+        It's balanced around taking about as long to reach F10 for me as it does in Tetr.io. It also includes lyrics for TERASPEED,
+        which can be seen in CONF with the music player. (Hint: CTRL+T or import 'mp' with Uneasy active)
+    ]],
+    -- Profligacy ueEX, eNH+J, fastest time to floor 10
+    -- Diogenes Syndrome ueEX, eMS+eJ, fastest time to floor 10
+    ['ueEX eGV'] = STRING.trimIndent [[
+        "You're up early." "HEY, BUDDY. HOW'S IT GOING?" "Woah! Yo what?" 
+        "WHAT?" "Why is your voice so deep?" "OH IT'S JUST A LITTLE DEEPER IN THE MORNING. YOURS DOESN'T DO THAT?"
+        "You sound like you're narrating a Ford commercial." "YEAH, I GET THAT SOMETIMES." "Is that like a condition or-"
+        "I DON'T KNOW WHY IT DOES THAT. IT'S EARLY. WILL YOU LET ME ENJOY MY MORNING IN PEACE?" 
+        "Yeah. Okay." "I'M GONNA MAKE SOME TEA. YOU WANT ONE TOO?" "Uh, no sir- No... No thank you."
+    ]],
+    -- Subluxation ueEX, eVL+I, fastest time to floor 10
+    -- Limbo ueEX, eDH+Z, fastest time to floor 10
+    -- Presbyopia ueEX, eIN+O, fastest time to floor 10
+    -- Carpal Tunnel ueEX, eAS+L, fastest time to floor 10
+    -- Prosopagnosia ueEX, eDP+T, fastest time to floor 10
+    -- Rolled Smithy
+    ['eNH eMS eGV eDH eIN eDP'] = STRING.trimIndent [[
+        Thou hast deciphered thee code, thine roll was thee key, as thou shan't forgo moderation,
+        thine lift did not let thee down, thine friend didn't desert thee. 
+        Thine tidiness made thou not cry, thine visibility meant thee shan't have to say goodbye, 
+        and thine salvation was achieved because thou didn't lie or hurt thee.
+    ]],
+    -- Misc
+    --UHCBWaF
+    ['uEX eNH eMS eGV eDH eIN eAS eDP'] = STRING.trimIndent [[
+        "We're not kids anymore, there's no way we can both fit in here."
+        "Sure we can! You can just sit on my lap!"
+        "Hey, what's this ultra hard thi-"
+        — TRANSMISSION TERMINATED —
+        REASON: INAPPROPRIATE CONTENT
+    ]],
+    ['ueEX eNH eGV eVL eDH eIN eAS DP'] = STRING.trimIndent [[
+        "Gamer Girl Bath Water? Seriously? You didn't think this was actually her bath water, right?"
+        Also this combo is (in my opinion) the optimal one to get QUETTASPEED when combined with eL.
+    ]],
+    -- 1.3 update
+    ['uEX eNH eMS eGV eVL eDH eIN eAS eDP'] = STRING.trimIndent [[
+        Ultra Hard Bath With A Friend, aka Peasant Revolution with a Friend. There's no achievement for this.
+    ]],
+    ['eEX uNH eMS eGV uDH eIN'] = STRING.trimIndent [[
+        "Well I'll be damned!"
+        "You may indeed, if you get lucky."
+    ]],
+    ['eEX eNH uMS uIN eAS eDP'] = STRING.trimIndent [[
+        "What the hell is this? This makes no sense."
+        "I dunno, don't ask me. I'm just as lost as you are."
+    ]],
+    ['eEX eNH uGV eVL uAS eDP'] = STRING.trimIndent [[
+        "Get your mind outta the gutter. Why are you always so immature?"
+    ]],
+    ['eEX eMS eGV uVL eDH uDP'] = STRING.trimIndent [[
+        "Stop hitting yourself! Stop hitting youself! Stop hitting youself! Stop hitting youself!"
+    ]],
+    ['eEX uNH uMS uGV uVL uDH uIN uAS'] = STRING.trimIndent [[
+        "Congratulations on completing the Ultimate Challenge! Completing this challenge proves
+        that you have mastered Zenith Clicker Easy Mode, and I have no greater challenge for you.
+        Well, I guess if you haven't done THE PARALYZED SMITHY, that might be something else to try,
+        although in my opinion, the removal of the insta-kill of uAS and the repetitive clicking of uVL
+        is about equal to the buffs provided by the gold EASY MODE. Thanks for playing, and as always, WAH-BAAM!"
+    ]],
+    ['eEX uNH uMS uGV uVL uDH uIN uAS eDP'] = STRING.trimIndent [[
+        "Congratulations on completing the Friendly Challenge!
+        Now just to stop relying on your friend and do it by yourself!"
+    ]],
+    ['uEX eNH eMS uGV uVL eDH eIN uAS'] = STRING.trimIndent [[
+        "I swear I am not doing anything more after this update...
+        I say that, but chances are that I'm eventually going to find something else I want to do with ZCEM.
+        In any case, this is just a new beginning for my role in this community. Big things coming soon..."
     ]],
 }

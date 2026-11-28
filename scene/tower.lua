@@ -27,6 +27,7 @@ local startMin = os.date('%M')
 local startSec = os.date('%S')
 local comboTimer = 0
 local combo = 0
+local quickPickDisabled = false
 
 ---@type Zenitha.Scene
 local scene = {}
@@ -97,6 +98,7 @@ local function mouseTrigger(x, y, k)
     local C = Cards[FloatOnCard]
     if C then
         if GAME.playing or not C.lock then
+            quickPickDisabled = false
             C:setActive(false, k)
         else
             C:flick()
@@ -143,9 +145,11 @@ local function keyTrigger(key)
             if GAME.playing or not C.lock then
                 GAME.nixPrompt('keep_no_keyboard')
                 GAME.noKeyboardOrReset = false
+                GAME.inputStat[2] = GAME.inputStat[2] + 1
                 FloatOnCard = bindID
                 SetMouseVisible(false)
                 MX, MY = C.x + math.random(-126, 126), C.y + math.random(-260, 260)
+                quickPickDisabled = false
                 C:setActive()
                 GAME.refreshLayout()
             else
@@ -170,34 +174,41 @@ local function keyTrigger(key)
                     SCN.back()
                 end
             end
-        elseif bindID == 20 then
-            GAME.nixPrompt('keep_no_keyboard')
-            local W = scene.widgetList.reset
-            W._pressTime = W._pressTimeMax * 2
-            W._hoverTime = W._hoverTimeMax
-            SFX.play('menuclick')
-            if M.AS == 0 then GAME.nixPrompt('keep_no_reset') end
-            GAME.noMouseOrSpin = false
-            GAME.noKeyboardOrReset = false
-            GAME.cancelAll()
-            if not GAME.achv_noKeyboardH then GAME.achv_noKeyboardH = GAME.roundHeight end
-        elseif bindID == 21 or bindID == 22 then
-            GAME.nixPrompt('keep_no_keyboard')
-            GAME.noKeyboardOrReset = false
-            scene.mouseDown(MX, MY, bindID == 21 and 1 or 2)
-            scene.mouseUp(MX, MY, bindID == 21 and 1 or 2)
-            if not GAME.achv_noKeyboardH then GAME.achv_noKeyboardH = GAME.roundHeight end
-        elseif bindID == 19 then
-            GAME.nixPrompt('keep_no_keyboard')
-            GAME.noKeyboardOrReset = false
-            local W = scene.widgetList.start
-            W._pressTime = W._pressTimeMax * 2
-            W._hoverTime = W._hoverTimeMax
-            if GAME.playing then
-                GAME.commit()
+        elseif bindID then
+            if bindID == 19 then
+                GAME.nixPrompt('keep_no_keyboard')
+                GAME.inputStat[2] = GAME.inputStat[2] + 1
+                GAME.noKeyboardOrReset = false
+                local W = scene.widgetList.start
+                W._pressTime = W._pressTimeMax * 2
+                W._hoverTime = W._hoverTimeMax
+                if GAME.playing then
+                    GAME.commit()
+                    if not GAME.achv_noKeyboardH then GAME.achv_noKeyboardH = GAME.roundHeight end
+                else
+                    GAME.start()
+                    quickPickDisabled = false
+                end
+            elseif bindID == 20 then
+                GAME.nixPrompt('keep_no_keyboard')
+                GAME.inputStat[2] = GAME.inputStat[2] + 1
+                local W = scene.widgetList.reset
+                W._pressTime = W._pressTimeMax * 2
+                W._hoverTime = W._hoverTimeMax
+                SFX.play('menuclick')
+                if M.AS == 0 then GAME.nixPrompt('keep_no_reset') end
+                GAME.noMouseOrSpin = false
+                GAME.noKeyboardOrReset = false
+                quickPickDisabled = false
+                GAME.cancelAll()
                 if not GAME.achv_noKeyboardH then GAME.achv_noKeyboardH = GAME.roundHeight end
-            else
-                GAME.start()
+            elseif bindID == 21 or bindID == 22 then
+                GAME.nixPrompt('keep_no_keyboard')
+                GAME.inputStat[2] = GAME.inputStat[2] + 1
+                GAME.noKeyboardOrReset = false
+                scene.mouseDown(MX, MY, bindID == 21 and 1 or 2)
+                scene.mouseUp(MX, MY, bindID == 21 and 1 or 2)
+                if not GAME.achv_noKeyboardH then GAME.achv_noKeyboardH = GAME.roundHeight end
             end
         elseif key == '`' then
             if GAME.playing or GAME.badTime then
@@ -254,11 +265,12 @@ local function keyTrigger(key)
                 return
             end
             GAME.anyChange = false
+            local ultimateChallenge = GAME.ultimateChallenge and M.DP == 0
             GAME.toggleEasy()
             if GAME.anyChange then
                 if not GAME.playing then
                     local hand = GAME.getHand(true)
-                    local revCount = table.concat(hand):count('r')
+                    local revCount = ultimateChallenge and 0 or table.concat(hand):count('r')
                     local pitch = M.GV < 0 and -6 or M.GV > 0 and (URM and M.GV == 2 and 3 or M.GV) or 0
                     if GAME.uneasyMode then pitch = pitch + 0.25 end
                     if GAME.slowmo then pitch = pitch - 12 end
@@ -281,6 +293,7 @@ local function keyTrigger(key)
                     end
                     if M.NH == -1 and (GAME.life > 0 or GAME.life2 > 0) then
                         IssueAchv('cheat_death')
+                        GAME.achv_cheatDeathSlowmo = true
                         MSG("dark", "OH NO YOU DON'T!!!",10)
                         TEXT:add {
                             text = 'WHAT ARE YOU DOING???',
@@ -302,69 +315,7 @@ local function keyTrigger(key)
                     SFX.play('combo_16' .. (power and '_power' or ''), 1, 0, Tone((power and (combo-1)/5 or 0)))
                     scene.widgetList.easy.x = 60
                     scene.widgetList.easy:resetPos()
-                    if power then
-                        GAME.fallout = true
-                        scene.widgetList.stat.x = -100
-                        scene.widgetList.stat:resetPos()
-                        scene.widgetList.chnl.x = -100
-                        scene.widgetList.chnl:resetPos()
-                        scene.widgetList.about.x = 100
-                        scene.widgetList.about:resetPos()
-                        scene.widgetList.conf.x = 100
-                        scene.widgetList.conf:resetPos()
-                        GAME.multiplePiecesActive = false
-                        GAME.enightcore = true
-                        GAME.eslowmo = true
-                        GAME.eglassCard = true
-                        GAME.efastLeak = true
-                        GAME.einvisUI = true
-                        GAME.einvisCard = true
-                        GAME.ecloseCard = true
-                        GAME.nightcore = false
-                        GAME.slowmo = false
-                        GAME.glassCard = false
-                        GAME.fastLeak = false
-                        GAME.invisUI = false
-                        GAME.invisCard = false
-                        GAME.closeCard = false
-                        STAT.unlockAll = true
-                        local set = {}
-                        applyCombo(set)
-                        set.ultra = true
-                        TABLE.insert(set, 'rEX')
-                        TABLE.insert(set, 'rNH')
-                        TABLE.insert(set, 'rMS')
-                        TABLE.insert(set, 'rGV')
-                        TABLE.insert(set, 'rVL')
-                        TABLE.insert(set, 'rDH')
-                        TABLE.insert(set, 'rIN')
-                        TABLE.insert(set, 'rAS')
-                        if ACHV.intended_glitch then TABLE.insert(set, 'rDP') end
-                        applyCombo(set)
-                        GAME.badTime = true
-                        GAME.badTimeStarted = false
-                        GAME.refreshCurrentCombo()
-                        TASK.new(function()
-                            TASK.yieldT(0.62)
-                            SFX.play('bombdetonate')
-                            end
-                        )
-                        if not ACHV.could_you_not then IssueAchv('could_you_not', true) end
-                        MSG.clear()
-                        if ACHV.what_have_you_done then
-                            MSG("dark", "WHAT HAVE YOU DONE!?", 0.26)
-                        else
-                            IssueAchv('what_have_you_done', true)
-                            local A = Achievements['what_have_you_done']
-                            local msg = { 'achv_badTime', {
-                                COLOR.L, A.name .. "\n",
-                                COLOR.dL, "You feel like you're going to have a-",
-                            }, 1 }
-                            MSG { msg[1], msg[2], time = .26, last = true, alpha = .75 }
-                            SFX.play('hyperalert')
-                            SaveAchv()
-                        end
-                    elseif ACHV.could_you_not then
+                    if ACHV.could_you_not then
                         MSG("dark", "COULD YOU NOT?",10)
                     else
                         IssueAchv('could_you_not')
@@ -497,7 +448,7 @@ function scene.load()
 
     GAME.refreshDailyChallengeText()
     TASK.unlock('sure_quit')
-    ZENITHA.setAppInfo("Zenith Clicker")
+    ZENITHA.setAppInfo("Zenith Clicker Mouse Mix")
 
     if PendingComboFromRecord then
         applyCombo(PendingComboFromRecord)
@@ -531,8 +482,10 @@ function scene.mouseMove(x, y, _, dy)
             STAT.maxHeight
         )
     else
-        GAME.nixPrompt('keep_no_mouse')
-        GAME.noMouseOrSpin = false
+        if TASK.lock('mouse_trigger_cooldown', .26) then
+            GAME.nixPrompt('keep_no_mouse')
+            GAME.noMouseOrSpin = false
+        end
         mouseMove(x, y)
     end
 end
@@ -564,10 +517,12 @@ function scene.mouseDown(x, y, k)
     if k == 3 then return true end
     HoldingButtons['mouse' .. k] = true
     GAME.nixPrompt('keep_no_mouse')
+    GAME.inputStat[1] = GAME.inputStat[1] + 1
 GAME.noMouseOrSpin = false
     -- Trevor Smithy
     if getBtnPressed() > 1 + (URM and M.VL == 2 and 0 or M.VL == -1 and 0 or floor(M.VL / 2)) then return true end
     if M.EX <= 0 then
+        GAME.inputStat[3] = GAME.inputStat[3] + 1
         SFX.play('move')
         mouseTrigger(x, y, k)
     else
@@ -587,6 +542,7 @@ function scene.mouseUp(x, y, k)
     --if getBtnPressed() > 1 + (URM and M.VL == 2 and 0 or floor(M.VL / 2)) then return end
     if getBtnPressed() > (URM and M.VL == 2 and 0 or M.VL == -1 and 0 or floor(M.VL / 2)) then return end
     if M.EX > 0 then
+        GAME.inputStat[3] = GAME.inputStat[3] + 1
         mouseTrigger(x, y, k)
     end
 end
@@ -689,6 +645,7 @@ end
 
 local KBIsDown, MSIsDown = love.keyboard.isDown, love.mouse.isDown
 local expApproach = MATH.expApproach
+local qp_timer, qp_delta = 0, 2 ^ -5
 local y, level, achvTime = 0, 0, 0
 function scene.update(dt)
     if dt > .26 then dt = .26 end
@@ -716,6 +673,7 @@ function scene.update(dt)
         SubmitAchv('Multiva', STAT.totalMultiva,true,true)
         SubmitAchv('Exista', STAT.totalExista,true,true)
         SubmitAchv('Chroma', STAT.totalChroma,true,true)
+        ABOUT.rating=STAT.rating
         achvTime = 0
     end
     comboTimer = comboTimer - dt
@@ -731,7 +689,7 @@ function scene.update(dt)
         ZENITHA.setCursorPos(MX, MY)
     end
     if GAME.nightcore then dt = dt * 2.6 end
-    if GAME.zenithTraveler and M.EX == 2 then
+    if GAME.zenithTraveler and M.EX == 4 then
         --local f = GAME.calculateFloor(GAME.bgH)
         --GAME.height = max(GAME.height - dt * (f * (f + 1) + 10) * (M.VL >= 0 and M.VL + 1 or 1), 0)
     end
@@ -892,7 +850,7 @@ function DrawBG(brightness, showRuler)
                 gc_setColor(1, 1, 1)
                 local bottom = Floors[bgFloor - 1].top
                 local top = Floors[bgFloor].top
-                local bg = TEXTURE.towerBG[bgFloor]
+                local bg = GAME.crit and TEXTURE.towerBGrev[bgFloor] or TEXTURE.towerBG[bgFloor]
                 local w, h = bg:getDimensions()
                 local quadStartH = interpolate(bottom, h, top, 0, GAME.bgH) - 640
                 bgQuad:setViewport(GAME.bgX, quadStartH, 1024, 640, w, h)
@@ -903,7 +861,7 @@ function DrawBG(brightness, showRuler)
                         gc_rectangle('fill', 0, 0, SCR.w, SCR.h)
                     end
                 elseif quadStartH < 0 then
-                    bg = TEXTURE.towerBG[bgFloor + 1]
+                    bg = GAME.crit and TEXTURE.towerBGrev[bgFloor + 1] or TEXTURE.towerBG[bgFloor + 1]
                     w, h = bg:getDimensions()
                     bgQuad:setViewport(GAME.bgX, h - 640, 1024, 640, w, h)
                     gc_mDrawQ(bg, bgQuad, SCR.w / 2, SCR.h * interpolate(0, -.5, -640, .5, quadStartH), 0, BgScale)
@@ -945,7 +903,7 @@ function DrawBG(brightness, showRuler)
                 -- Tower
                 if GAME.bgH < 1700 then
                     gc_setColor(1, 1, 1)
-                    local bg = TEXTURE.towerBG[10]
+                    local bg = GAME.crit and TEXTURE.towerBGrev[10] or TEXTURE.towerBG[10]
                     local w, h = bg:getDimensions()
                     local quadStartH = interpolate(1650, h, 1700, 0, GAME.bgH) - 640
                     bgQuad:setViewport(0, quadStartH, 1024, 640, w, h)
@@ -1267,6 +1225,7 @@ local hyperText = {
 function scene.overDraw()
     local t = love.timer.getTime()
     local eTAlpha = GAME.einvisUI and 5 or 1
+    local xShift = 0
     if GAME.zenithTraveler then return end
 
     gc_translate(0, DeckPress)
@@ -1274,8 +1233,9 @@ function scene.overDraw()
     if not GAME.invisUI then
         -- Current combo
         if not GAME.playing or M.IN < 2 then
-            if GAME.customUltraCombo then
-                local speedMod = ((GAME.enightcore or GAME.nightcore) and 2 or 1) * (GAME.eslowmo and 0.75 or 1) * (GAME.slowmo and 0.5 or 1)
+            local speedMod = ((GAME.enightcore and GAME.nightcore) and 4 or (GAME.enightcore or GAME.nightcore) and 2 or 1) * (GAME.eslowmo and 0.75 or 1) * (GAME.slowmo and 0.5 or 1)
+            if GAME.customUltraCombo and not GAME.playing then
+                --local speedMod = ((GAME.enightcore or GAME.nightcore) and 2 or 1) * (GAME.eslowmo and 0.75 or 1) * (GAME.slowmo and 0.5 or 1)
                 local prMod = 1.08422
                 if not (GAME.peasantRevolution and floor(t * speedMod * prMod) % 2 == 1) then
                     TEXTS.mod:setFont(FONT.get(GAME.badTime and 90 or 60))
@@ -1295,7 +1255,17 @@ function scene.overDraw()
                 gc_setColor(TextColor)
             end
             if M.IN == 2 then gc_setAlpha(.42 + .26 * sin(t * 2.6)) end
-            gc_mDraw(TEXTS.mod, 800, GAME.badTime and 390 or 396, 0, min(1, 760 / TEXTS.mod:getWidth()))
+            if GAME.ultimateChallenge then
+                
+                local text = GC.newText(FONT.get(70), M.DP == -1 and '"FRIENDLY CHALLENGE"' or '"ULTIMATE CHALLENGE"')
+                if M.DP ~= -1 then gc_setColor(COLOR.rainbow_dark(2.6 * t * speedMod)) end
+                gc_setAlpha(1)
+                GC.strokeDraw('full', 3, text, 800-(text:getWidth()/2)+(M.DP == -1 and 56.5 or 54.5), 403-(text:getHeight()/2), 0, min(1, (M.DP == -1 and 691 or 696) / text:getWidth()))
+                setFont(70)
+                gc_setColor(COLOR.rainbow_light(2.6 * t * speedMod))
+                if M.DP == -1 then xShift = 2 end
+            end
+            gc_mDraw(TEXTS.mod, 800 + xShift, GAME.badTime and not GAME.playing and 330 or 396, 0, min(1, 760 / TEXTS.mod:getWidth()))
         end
 
         -- Glow

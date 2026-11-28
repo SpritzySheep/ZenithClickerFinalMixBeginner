@@ -140,6 +140,7 @@ local ins, rem = table.insert, table.remove
 ---@field noMouseOrSpin boolean
 ---@field noKeyboardOrReset boolean
 ---@field peasantRevolution boolean
+---@field ultimateChallenge boolean
 
 ---@field achv_bestFriendQuest number
 ---@field achv_shamelessCashgrabQuest number
@@ -148,6 +149,14 @@ local ins, rem = table.insert, table.remove
 ---@field achv_cleanBreakQuest number
 ---@field achv_professionalCleanerQuest number
 ---@field achv_roldSmythyQuest number
+---@field achv_postF1CommittedQuests number
+---@field achv_postF1StackedQuests number
+---@field achv_postF5ActivatedCards number
+---@field achv_cheatDeathSlowmo boolean
+---@field achv_cheatDeathUAS boolean
+---@field achv_cheatDeathUDP boolean
+---@field achv_cheatDeathEEX boolean
+---@field hasSubmittedTimedAchievements boo
 ---@field hasSubmittedTimedAchievements boolean
 ---@field comboSFX number
 ---@field comboBounceTime number
@@ -157,27 +166,9 @@ local ins, rem = table.insert, table.remove
 ---@field fallout boolean? for card effect
 ---@field lifeLeakMessage number?
 local GAME = {
-    forfeitTimer = 0,
-    exTimer = 0,
-    anyRev = false,
-    revTimer = 0,
-    revDeckSkin = false,
-    uiHide = 0,
-    bgX = 0,
-    bgXdir = 0,
-    bgH = 0,
-    bgLastH = 0,
-    lifeShow = 0,
-    lifeShow2 = 0,
-    prevPB = -2600,
-    modIB = GC.newSpriteBatch(TEXTURE.modIcon),
-    resIB = GC.newSpriteBatch(TEXTURE.modIcon),
-    comboMP = 0,
-    comboZP = 1,
-    isUltraRun = false,
-    endFloorFstr = {},
-    pieceFstr = {},
-    pieceFstrObj = GC.newText(FONT.get(70, 'symbol')),
+
+    cursorProg = 0,
+    cursorHide = true,
 
     completion = { -- 0=not mastered, 1=mastered, 2=rev mastered
         EX = 0,
@@ -191,29 +182,89 @@ local GAME = {
         DP = 0,
     },
 
-    mod = {
-        EX = 0,
-        NH = 0,
-        MS = 0,
-        GV = 0,
-        VL = 0,
-        DH = 0,
-        IN = 0,
-        AS = 0,
-        DP = 0,
-    },
+    -- Flags
+    zenithTraveler = false,
+    speedrunning = false,
+    clr_board = { 1, 1, 1 },
+    bgX = 0,
+    bgXdir = 0,
+    bgH = 0,
+    bgLastH = 0,
+    bgK = 1,
+
+    -- Giga anim
+    giga_r = 0,
+    giga_g = 0,
+    giga_b = 0,
+    giga_a = 0,
+
+    -- UI Anim
+    revTimer = 0,
+    uiHide = 0,
+
+    prevPB = -2600,
+    modIB = GC.newSpriteBatch(TEXTURE.modIcon),
+    resIB = GC.newSpriteBatch(TEXTURE.modIcon),
+    endFloorFstr = {},
+    pieceFstr = {},
+    pieceFstrObj = GC.newText(FONT.get(70, 'symbol')),
+    exTimer = 0,
+    forfeitTimer = 0,
+
+    -- Mod active state
+    mod = { EX = 0, NH = 0, MS = 0, GV = 0, VL = 0, DH = 0, IN = 0, AS = 0, DP = 0 },
+    comboMP = 0,
+    comboZP = 1,
     hardMode = false,
+    anyRev = false,
+    revDeckSkin = false,
     numberRev = false,
 
-    quests = {},
+    pieceEffectID = 0,
+    nightcore = false,
+    slowmo = false,
+    glassCard = false,
+    closeCard = false,
+    fastLeak = false,
+    invisCard = false,
+    invisUI = false,
+    -- Mouse Mix 
+    big = false,
+    crit = false,
+    rando = false,
+    noLeak = STAT.MouseGirl and true or false,
     -- Trevor Smithy
-    questStack = {},
+    enightcore = false,
+    eslowmo = false,
+    eglassCard = false,
+    ecloseCard = false,
+    efastLeak = false,
+    einvisCard = false,
+    einvisUI = false,
     --
+     lifeShow = 0,
+    lifeShow2 = 0,
+    shakeTimer = 0,
+    boardAnim = 0,
+    boardDim = { 1, 1, 1 },
+    boardColorPatch = {
+        timer = 0,
+        color = COLOR.L,
+    },
+
+    --------------------------------------------------------------
+    -- Game
+
+    -- Basic states
+    playing = false,
+    isUltraRun = false,
     reviveTasks = {},
     currentTask = false,
     lastFlip = false,
     switch_sickness = 0,
     hasseenDPnerf = false,
+    inputStat = { 0, 0, 0 },     -- Mouse / Keyboard / Touch
+    inputStatNorm = { 0, 0, 0 }, -- normalized inputStat
     gigaspeedFloor = {},
     teraspeedFloor = {},
     petaspeedFloor = {},
@@ -230,34 +281,15 @@ local GAME = {
     multivaspeedFloor = {},
     existaspeedFloor = {},
     chromaspeedFloor = {},
-    windupAnim = {}, ---@type Windup[]
     koCharge = 0,
     koBuffer = {}, ---@type {uid:string, timer:number, valid:boolean}[]
     koAnim = {}, ---@type {id1:love.Text, id2:love.Text, a:number, timer:number, pos:number, showP1:boolean, toOppo:boolean}[]
 
-    zenithTraveler = false,
-    pieceEffectID = 0,
-    nightcore = false,
-    slowmo = false,
-    glassCard = false,
-    closeCard = false,
-    fastLeak = false,
-    invisCard = false,
-    invisUI = false,
-
-    big = false,
-    crit = false,
-    rando = false,
-    noLeak = false,
-    -- Trevor Smithy
-    enightcore = false,
-    eslowmo = false,
-    eglassCard = false,
-    ecloseCard = false,
-    efastLeak = false,
-    einvisCard = false,
-    einvisUI = false,
+    -- Other singletons
+    quests = {}, ---@type Question[]
+    questStack = {},
     --
+    windupAnim = {}, ---@type Windup[]
 
     achv_perfectH = nil,
     achv_demoteH = nil,
@@ -285,10 +317,12 @@ local GAME = {
     achv_level19capH = nil,
     achv_totalResetCount = nil,
     achv_altFromSurge = nil,
+    achv_postF5ActivatedCards = 0,
+    achv_postF1CommittedQuests = 0,
     uneasyMode = false,
+    rating = 0,
 }
 
-GAME.playing = false
 GAME.finishTime = -2600
 GAME.fullHealth = 20
 GAME.startingHealth = 20
@@ -350,7 +384,7 @@ function GAME.getHand(real)
         -- end
     else
         -- FASTER
-        for i = 1, #MD.deck do
+        for i = 1, #CD do
             if CD[i].active then
                 ins(list, CD[i].id)
             end
@@ -380,7 +414,17 @@ function GAME.getComboZP(list)
     zp = 1 + (STAT.totalQuest/1000)
     end
     if GAME.crit then zp = zp * 2 end
-    if STAT.MouseGirl then zp = zp * 10 end
+    if STAT.MouseGirl then zp = zp * 10 * (1+((MATH.floor(STAT.achv/50))/100))
+    if m.EX then zp = zp * 1.9 elseif m.rEX then zp = zp * 4.1 end
+    if m.NH then zp = zp * 1.3 elseif m.rNH then zp = zp * (2.0 + .1 * (#list - 1)) end
+    if m.MS then zp = zp * 1.5 elseif m.rMS then zp = zp * 2.6 end
+    if m.GV then zp = zp * 1.3 elseif m.rGV then zp = zp * 1.6 end
+    if m.VL then zp = zp * 1.3 elseif m.rVL then zp = zp * (1.6 + .05 * (#list - 1)) end
+    if m.DH then zp = zp * 1.5 elseif m.rDH then zp = zp * 2.4 end
+    if m.IN then zp = zp * 1.5 elseif m.rIN then zp = zp * 2.4 end
+    if m.AS then zp = zp * 1.025 elseif m.rAS then zp = zp * 1.2 end
+    if m.DP then zp = zp * 1.075 elseif m.rDP then zp = zp * 1.8 end
+    else
     if m.EX then zp = zp * 1.8 elseif m.rEX then zp = zp * 3.9 end
     if m.NH then zp = zp * 1.2 elseif m.rNH then zp = zp * (1.8 + .075 * (#list - 1)) end
     if m.MS then zp = zp * 1.4 elseif m.rMS then zp = zp * 2.4 end
@@ -390,6 +434,7 @@ function GAME.getComboZP(list)
     if m.IN then zp = zp * 1.4 elseif m.rIN then zp = zp * 2.2 end
     if m.AS then zp = zp * 0.925 elseif m.rAS then zp = zp * 1.1 end
     if m.DP then zp = zp * 0.975 elseif m.rDP then zp = zp * 1.6 end
+    end
     if m.rMS and m.rGV then zp = zp * 1.2 end
     if m.rEX and m.rVL then zp = zp * 1.4 end
     if m.rDH and m.rIN then zp = zp * 1.8 end
@@ -408,6 +453,7 @@ function GAME.getComboZP(list)
 
     if m.eMS and (m.eAS or m.AS or m.rAS) and not m.eIN then zp = zp * 1.06875 end
     if m.eDP and m.eDH then zp = zp * 12/18 end
+    if m.rGV and m.rAS then zp = zp * 1.25 end
 
     if GAME.enightcore then zp = zp * .7 end
     if GAME.eslowmo then zp = zp * .6 end
@@ -473,16 +519,44 @@ function GAME.getComboName(list, mode)
         if combo then
             fstr = combo.name:atomize()
             if URM and M.DH == 2 then
-                -- Shuffle letters except first and last
-                rem(fstr, #fstr)
-                local e = rem(fstr)
-                rem(fstr, 1)
-                local s = rem(fstr, 1)
-                TABLE.shuffle(fstr)
-                ins(fstr, 1, s)
-                ins(fstr, 1, "\"")
-                ins(fstr, e)
-                ins(fstr, "\"")
+                if CONF.easyName then
+                    -- Shuffle worlds
+                    if TABLE.find(fstr, ' ') then -- if more than one word, otherwise don't bother
+                        rem(fstr, #fstr) -- remove " at end
+                        rem(fstr, 1) -- remove " at start
+                        local wordCount = TABLE.countAll(fstr, ' ') + 1 -- count the number of spaces + 1 to get number of words
+                        local commaCount = TABLE.countAll(fstr, ',')
+                        fstr = table.concat(fstr) -- recombine the combo (minus the "")
+                        local wordList = {}
+                        for word in string.gmatch(fstr, "([^,%s]+)") do -- match every non-space/comma character
+                            table.insert(wordList, word) -- create new table of words
+                        end
+                        TABLE.shuffle(wordList) -- shuffle words
+                        for i = 1, wordCount do
+                            if commaCount > 0 then
+                                ins(wordList, i*2, ', ') -- if there's a comma, put it in too
+                                commaCount = commaCount - 1
+                            else
+                                ins(wordList, i*2, ' ') -- put a space between each word
+                            end
+                        end
+                        rem(wordList, #wordList) -- remove trailing space
+                        ins(wordList, 1, "\"") -- readd " at start
+                        ins(wordList, "\"") -- readd " at end
+                        fstr = wordList -- fstr is reassigned to be wordList
+                    end
+                else
+                    -- Shuffle letters except first and last
+                    rem(fstr, #fstr)
+                    local e = rem(fstr)
+                    rem(fstr, 1)
+                    local s = rem(fstr, 1)
+                    TABLE.shuffle(fstr)
+                    ins(fstr, 1, s)
+                    ins(fstr, 1, "\"")
+                    ins(fstr, e)
+                    ins(fstr, "\"")
+                end
             end
             -- Random gray
             for i = #fstr, 1, -1 do
@@ -754,6 +828,7 @@ end
 function GAME.shuffleCards(messiness)
     local order = {}
     for i = 1, #CD do order[i] = i end
+    local attemptCnt = 0
 
     repeat
         for _ = 1, 3 do
@@ -766,7 +841,8 @@ function GAME.shuffleCards(messiness)
             CD[i].tempOrder = order[i]
             totalDist = totalDist + abs(order[i] - CD[i].initOrder) ^ 1.6
         end
-    until totalDist >= messiness
+    attemptCnt = attemptCnt + 1
+    until totalDist >= messiness or attemptCnt >= 26
     table.sort(CD, function(a, b) return a.tempOrder < b.tempOrder end)
 
     GAME.refreshLayout()
@@ -904,7 +980,7 @@ function GAME.genQuest()
         ins(GAME.quests, {
             combo = combo,
             name = GC.newText(FONT.get(70), GAME.getComboName(TABLE.copy(combo), 'ingame')),
-            y = -100,
+            y = -260,
             k = .5,
             a = 0,
         })
@@ -946,7 +1022,7 @@ function GAME.testWindup()
     if windupTest == 9 and not ACHV.the_windup then 
         TASK.new(function()
             TASK.yieldT(2.6)
-            IssueAchv("the_windup")
+            if SCN.cur == 'tower' then IssueAchv("the_windup") end
         end)
     end
     GAME.showWindup(windupTest)
@@ -1014,6 +1090,7 @@ function GAME.startRevive()
 end
 
 function GAME.incrementPrompt(prompt, value)
+    if not GAME.playing then return end
     local t = GAME.currentTask
     if t and prompt == t.prompt then
         local oldProg = t.progress
@@ -1044,6 +1121,7 @@ function GAME.incrementPrompt(prompt, value)
 end
 
 function GAME.nixPrompt(prompt)
+    if not GAME.playing then return end
     local t = GAME.currentTask
     if t and prompt == t.prompt then
         if t.progress >= 1 then
@@ -1073,6 +1151,7 @@ end
 ---@param reason 'wrong' | 'time'
 ---@param toAlly? boolean
 function GAME.takeDamage(dmg, reason, toAlly)
+    dmg = GAME.ultimateChallenge and not GAME.einvisUI and dmg/(1 + (M.DP == 0 and ((GAME.startingHealth-GAME.life)/GAME.startingHealth * 2) or ((GAME.startingHealth*2-(GAME.life+GAME.life2))/GAME.startingHealth))) or dmg
     if GAME.currentTask then
         GAME.incrementPrompt('dmg_time')
         if not GAME.crit then
@@ -1179,6 +1258,9 @@ function GAME.easyXPModifiers(xp)
         xp = xp * (1 + (GAME.rank - 1)/(xpRankModifier*3))
     elseif M.EX == -1 and GAME.rank > 1 and (GAME.dunk or GAME.bigDunk) then
         xp = xp * (1 + (GAME.rank - 1)/xpRankModifier)
+        if GAME.ultimateChallenge and not GAME.ecloseCard then
+            xp = xp * (1 + (M.DP == 0 and ((GAME.startingHealth-GAME.life)/GAME.startingHealth * 2) or ((GAME.startingHealth*2-(GAME.life+GAME.life2))/GAME.startingHealth)))
+        end
     end
     if GAME.ecloseCard then
         xp = roundUnit(xp * max((1-(GAME.height/1000000)), 0), 0.01)
@@ -1669,17 +1751,17 @@ function GAME.showFloorText(f, name, duration)
     if GAME.einvisUI then
         TEXT:add {
             text = "Floor",
-            x = 160, y = 290, k = 1.6, fontSize = 30,
+            x = 160, y = 305, k = 1, fontSize = 50,
             color = {.96, .92, .74, .2}, duration = duration,
         }
         TEXT:add {
             text = tostring(f),
-            x = 240, y = 280, k = 2.6, fontSize = 30,
+            x = 240, y = 295, k = 1.1, fontSize = 70,
             color = {.96, .92, .74, .2}, duration = duration, align = 'left',
         }
         TEXT:add {
             text = name,
-            x = 200, y = 350, k = 1.2, fontSize = 30,
+            x = 200, y = 360, k = 1, fontSize = 30,
             color = {.96, .92, .74, .2}, duration = duration,
         }
         return
@@ -1687,17 +1769,17 @@ function GAME.showFloorText(f, name, duration)
     --
     TEXT:add {
         text = "Floor",
-        x = 160, y = 290, k = 1.6, fontSize = 30,
+        x = 160, y = 305, k = 1, fontSize = 50,
         color = 'LY', duration = duration,
     }
     TEXT:add {
         text = tostring(f),
-        x = 240, y = 280, k = 2.6, fontSize = 30,
+        x = 240, y = 295, k = 1.1, fontSize = 70,
         color = 'LY', duration = duration, align = 'left',
     }
     TEXT:add {
         text = name,
-        x = 200, y = 350, k = 1.2, fontSize = 30,
+        x = 200, y = 360, k = 1, fontSize = 30,
         color = 'LY', duration = duration,
     }
 end
@@ -2122,13 +2204,17 @@ end
 function GAME.nextFatigue()
     local stage = GAME.fatigueSet[GAME.fatigue]
     local e = stage.event
-    for i = 1, #e, 2 do
-        GAME[e[i]] = GAME[e[i]] + e[i + 1]
+    if type(e) == 'function' then
+        e()
+    else
+        for i = 1, #e, 2 do
+            GAME[e[i]] = GAME[e[i]] + e[i + 1]
+        end
     end
     if stage.text then
         TEXT:add {
             text = stage.text,
-            x = 800, y = 265, fontSize = 30, k = 1.5,
+            x = 800, y = 285, fontSize = 30, k = 1.5,
             style = 'score', duration = stage.duration or 5,
             inPoint = .1, outPoint = .26,
             color = stage.color or 'lM',
@@ -2136,7 +2222,7 @@ function GAME.nextFatigue()
         if stage.desc then
             TEXT:add {
                 text = stage.desc,
-                x = 800, y = 300, fontSize = 30,
+                x = 800, y = 320, fontSize = 30,
                 style = 'score', duration = stage.duration or 5,
                 inPoint = .26, outPoint = .1,
                 color = stage.color or 'lM',
@@ -2222,12 +2308,20 @@ function GAME.nextNegEvent()
 end
 
 local revLetter = setmetatable({
-    P = "Ь", R = "ᖉ", T = "ꓕ", Q = "Ơ", U = "Ո", A = "Ɐ", L = "Γ", S = "Ƨ", Y = "⅄"
+    P = "Ь", R = "ᖉ", T = "ꓕ", Q = "Ơ", U = "Ո", A = "Ɐ", L = "Γ", S = "Ƨ", Y = "⅄", M = "W"
 }, { __index = function(_, k) return k end })
 function GAME.refreshRPC()
     local detailStr = "QUICK PICK"
     if M.EX > 0 then detailStr = "EXPERT " .. detailStr end
-    if M.EX == -1 then detailStr = "EASY " .. detailStr end
+    if M.EX == -1 then 
+        if URM and not GAME.anyRev then
+            detailStr = "UNEASY " .. detailStr
+        elseif GAME.ultimateChallenge then
+            detailStr = "ULTIMATE " .. detailStr
+        else
+            detailStr = "EASY " .. detailStr
+        end
+    end
     if M.DP ~= 0 then detailStr = detailStr:gsub("QUICK", "DUAL") end
     if TestMode then detailStr = detailStr:gsub("PICK", "TEST") end
     if GAME.anyRev then detailStr = detailStr:gsub(".", revLetter) end
@@ -2239,7 +2333,7 @@ function GAME.refreshRPC()
         else
             stateStr = GAME.teramusic and "SPEEDRUN: " or GAME.gigaspeed and "Speedrun: " or "In game: "
         end
-        if GAME.negFloor > 1 then
+        if GAME.negFloor > 1 and not GAME.einvisUI then
             stateStr = stateStr .. "B" .. GAME.negFloor
         else
             stateStr = stateStr .. "F" .. (GAME.floor == 10 and GAME.omega and "Ω" or GAME.floor)
@@ -2247,10 +2341,27 @@ function GAME.refreshRPC()
         local hand = GAME.getHand(true)
         if #hand > 0 then
             local comboName = GAME.getComboName(hand, 'rpc')
-            stateStr = stateStr .. " - "
+           if not GAME.einvisUI then stateStr = stateStr .. " - " end
             if GAME.anyUltra then
                 comboName = GAME.ultrafyComboName(comboName)
             end
+            local secretComboName = GAME.secretComboName(table.concat(TABLE.sort(hand)))
+            if secretComboName then comboName = secretComboName end
+            if GAME.uneasyMode then
+                if comboName:count('BATH') == 1 and comboName:count('HARD') == 0 then
+                    if M.DP == 0 or comboName == '"GAMER GIRL BATH WATER"' then
+                        comboName = comboName:gsub("WATER", "WATER?", 1)
+                    else
+                        comboName = comboName:gsub("FRIEND", "FRIEND?", 1)
+                    end
+                elseif comboName:count('EASY') == 1 and comboName:count('UNEASY') == 0 then
+                    comboName = comboName:gsub('EASY', 'UNEASY', 1)
+                elseif comboName:count('"') == 2 and not secretComboName then
+                    comboName = comboName:gsub("([^\"])", "UNEASY %1", 1)
+                end
+            end
+            if GAME.badTime then comboName = '"BAD TIME"' end
+            if GAME.peasantRevolution then comboName = '"PEASANT REVOLUTION"' end
             stateStr = stateStr .. comboName
         end
     else
@@ -2264,6 +2375,8 @@ function GAME.refreshRPC()
         -- Trevor Smithy
         if GAME.enightcore then pitch = pitch + 12 end
         if GAME.eslowmo then pitch = pitch - 6 end
+        if GAME.uneasyMode then pitch = pitch + 0.25 end
+        if GAME.ultimateChallenge then pitch = pitch - 12 end
         --
         if pitch ~= 0 then stateStr = stateStr .. (pitch > 0 and " (+" or " (") .. pitch .. ")" end
         if M.IN ~= 0 then stateStr = stateStr:gsub(".", { j = "r", s = "z", p = "b", c = "g", t = "d" }) end
@@ -2407,10 +2520,17 @@ end
 
 --------------------------------------------------------------
 function GAME.secretComboName(comboStr)
+    GAME.ultimateChallenge = false
+    GAME.ultimateChallengeComboName = nil
+    GAME.customUltraCombo = false
+    GAME.forceRev = false
+    GAME.peasantRevolution = false
+    GAME.canBeRandomlySelected = false
+    SCN.scenes.tower.widgetList.easy.textColor = COLOR.DG
     for _, c in next, (GAME.anyUltra and Secret.combos.ultra or GAME.uneasyMode and Secret.combos.uneasy or Secret.combos.other) do
         if GAME.uneasyMode then IssueAchv('uneasy') end
         local failed = false
-        if comboStr == c.set then
+        if comboStr == c.set:gsub(" ", "") then
             if c.checks then
                 for i = 1, #c.checks, 2 do
                     if GAME[c.checks[i]] ~= c.checks[i+1] then failed = true end
@@ -2419,12 +2539,14 @@ function GAME.secretComboName(comboStr)
             if not failed then
                 if c.customUltraCombo then GAME.customUltraCombo = true end
                 if c.peasantRevolution then GAME.peasantRevolution = true end
+                if c.ultimateChallenge then 
+                    GAME.ultimateChallenge = true 
+                    GAME.ultimateChallengeComboName = c.name:atomize()
+                    local len = #GAME.ultimateChallengeComboName
+                    for i = len, 1, -1 do TABLE.insert(GAME.ultimateChallengeComboName, i, {PSL(i / len, 2/3, 0.7, 1)}) end
+                end
                 if c.forceRev and GAME.pieceCount() < 2 then GAME.forceRev = true end
                 if c.name == '"BAD TIME"' then
-                    SCN.scenes.tower.widgetList.reset:setVisible(false)
-                    SCN.scenes.tower.widgetList.help:setVisible(false)
-                    SCN.scenes.tower.widgetList.help2:setVisible(false)
-                    SCN.scenes.tower.widgetList.daily:setVisible(false)
                 end
                 return c.name
             end
@@ -2433,45 +2555,49 @@ function GAME.secretComboName(comboStr)
 end
 
 function GAME.refreshCurrentCombo()
-        GAME.forceRev = false
     local hand = GAME.getHand(not GAME.playing)
     local comboName = GAME.getComboName(hand, 'button')
+    local bathWater
     if not GAME.playing and GAME.anyUltra and #hand > 0 then
         comboName = GAME.ultrafyComboName(comboName)
     end
-    local uneasyMode = (M.EX == -1 and URM and M.NH < 2 and M.MS < 2 and M.GV < 2 and M.VL < 2 and M.DH < 2 and M.IN < 2 and M.AS < 2 and M.DP < 2)
-    GAME.peasantRevolution = false
+    -- Trevor Smithy
     local secretComboName
-    if not GAME.playing then secretComboName = GAME.secretComboName(table.concat(TABLE.sort(hand))) end
-    if secretComboName then comboName = secretComboName end
-    if GAME.uneasyMode and comboName:count('BATH') == 1 and comboName:count('HARD') == 0 then
-        if M.DP == 0 or comboName == '"GAMER GIRL BATH WATER"' then
-            comboName = comboName:gsub("WATER", "WATER?", 1)
-        else
-           comboName = comboName:gsub("FRIEND", "FRIEND?", 1)
+    if not GAME.playing then 
+        bathWater = GAME.getBathWater(hand)
+        secretComboName = GAME.secretComboName(table.concat(TABLE.sort(hand)))
+        if bathWater and comboName:count('"') ~= 2 then 
+            comboName = GAME.anyUltra and #hand > 0 and M.DP ~= 2 and M.EX ~= 2 and GAME.ultrafyComboName(bathWater) or bathWater 
+        end
+        if secretComboName then comboName = secretComboName end
+        GAME.smithyMode = (table.concat(TABLE.sort(hand)) == 'eASeEXeVL') 
+        if GAME.uneasyMode and not bathWater then
+            if comboName:count('EASY') == 1 and comboName:count('UNEASY') == 0 then
+                comboName = comboName:gsub('EASY', 'UNEASY', 1)
+            elseif comboName:count('"') == 2 and not secretComboName then
+                comboName = comboName:gsub("([^\"])", "UNEASY %1", 1)
+            end
         end
     end
+    --
     TEXTS.mod:set(comboName)
     if not GAME.playing then
         GAME.comboMP = GAME.getComboMP(hand)
         GAME.comboZP = GAME.getComboZP(hand)
         TEXTS.mpPreview:set(GAME.comboMP .. " MP")
-        if GAME.comboZP < 10e3 then
-        TEXTS.zpPreview:set(("%.2fx ZP"):format(GAME.comboZP))
-        else
-            TEXTS.zpPreview:set(("%.1fkx ZP"):format(GAME.comboZP/1000))
-        end
-        DailyActived =
-            #GAME.getHand(true) == #DAILY and
-            TABLE.equal(TABLE.sort(GAME.getHand(true)), TABLE.sort(TABLE.copy(DAILY)))
-
+        if GAME.comboZP < 1.2 and GAME.forceRev then GAME.comboZP = 1.2 end
+        TEXTS.zpPreview:set(GAME.comboZP>999999.99 and (("%.2fMx ZP"):format(GAME.comboZP/1000000)) or GAME.comboZP>9999.99 and (("%.2fkx ZP"):format(GAME.comboZP/1000)) or (("%.2fx ZP"):format(GAME.comboZP)))
+        --[[Daily.actived =
+            #GAME.getHand(true) == #Daily.combo and
+            TABLE.equal(TABLE.sort(GAME.getHand(true)), TABLE.sort(TABLE.copy(Daily.combo)))
+        ]]
         RefreshHelpText()
     end
 end
 
 function GAME.refreshLayout()
     -- Trevor Smithy
-    local baseDist = 110 + (M.EX > 0 and (URM and M.EX == 2 and -30 or -10) or 0) + abs(M.VL) * 20 + (GAME.closeCard and -30 or 0) + (GAME.ecloseCard and -50 or 0)
+    local baseDist = 110 + (M.EX > 20 and (URM and M.EX == 2 and -30 or -10) or 0) + abs(M.VL) * 20 + (GAME.closeCard and -30 or 0) + (GAME.ecloseCard and -50 or 0)
     if GAME.rando then baseDist = baseDist + MATH.rand(-50,50) end
     local baseL, baseR = 800 - 4 * baseDist - 70, 800 + 4 * baseDist + 70
     local baseY = 726 + (URM and M.GV == 2 and 50 or 15 * M.GV)
@@ -2483,27 +2609,27 @@ function GAME.refreshLayout()
             local C = CD[i]
             if i < FloatOnCard then
                 if not GAME.ecloseCard then 
-                    C.tx = MATH.interpolate(1, baseL, FloatOnCard - 1, selX - dodge, i) 
+                    C.x = MATH.interpolate(1, baseL, FloatOnCard - 1, selX - dodge, i) 
                 else
-                    C.tx = MATH.interpolate(1, baseL, FloatOnCard, selX, i) 
+                    C.x = MATH.interpolate(1, baseL, FloatOnCard, selX, i) 
                 end
-                if C.tx ~= C.tx then C.tx = baseL end
+                if C.x ~= C.x then C.x = baseL end
             elseif i > FloatOnCard then
                 if not GAME.ecloseCard then 
-                    C.tx = MATH.interpolate(#CD, baseR, FloatOnCard + 1, selX + dodge, i)
+                    C.x = MATH.interpolate(#CD, baseR, FloatOnCard + 1, selX + dodge, i)
                 else
-                    C.tx = MATH.interpolate(#CD, baseR, FloatOnCard, selX, i)
+                    C.x = MATH.interpolate(#CD, baseR, FloatOnCard, selX, i)
                 end
-                if C.tx ~= C.tx then C.tx = baseR end
+                if C.x ~= C.x then C.x = baseR end
             else
-                C.tx = selX
+                C.x = selX
             end
-            C.ty = baseY - ((C.active and 45 or 0) + (i == FloatOnCard and 55 or 0))
+            C.y = baseY - ((C.active and 45 or 0) + (i == FloatOnCard and 55 or 0))
         end
     else
         for i, C in ipairs(CD) do
-            C.tx = 800 + (i - 5) * baseDist
-            C.ty = baseY - ((C.active and 45 or 0) + (i == FloatOnCard and 55 or 0))
+            C.x = 800 + (i - 5) * baseDist
+            C.y = baseY - ((C.active and 45 or 0) + (i == FloatOnCard and 55 or 0))
         end
     end
 end
@@ -2609,6 +2735,7 @@ function GAME.refreshRev()
 
         local s, e = GAME.revTimer, hasRev and 1 or 0
         local x = (GAME.bgX + 1024) % 2048 - 1024
+        --x = GAME.bgX
         TWEEN.new(function(t)
             GAME.bgX = lerp(x, 0, t)
             t = lerp(s, e, t)
@@ -2786,8 +2913,7 @@ function GAME.task_toggleEasy()
     local mnh = 0 -- mod no hold
     if M.NH == -1 then mnh = 1.5 else mnh = M.NH end --if easy, don't be negative because then negative interval
     local pitch = M.GV < 0 and 2^(-1/2) or M.GV > 0 and 2 ^ ((URM and M.GV == 2 and 3 or M.GV) / 12) or 1
-    local uneasy = (URM and M.EX == -1 and M.NH < 2 and M.MS < 2 and M.GV < 2 and M.VL < 2 and M.DH < 2 and M.IN < 2 and M.AS < 2 and M.DP < 2) and not GAME.anyRev
-    if uneasy then
+    if GAME.uneasyMode then
         pitch = pitch * 1.0145
     end
     if GAME.slowmo then pitch = pitch / 2 end
@@ -2797,22 +2923,38 @@ function GAME.task_toggleEasy()
     if GAME.enightcore then pitch = pitch * 2 end
     --
     local interval = 0.2 / pitch
-    for i = 1, #list do
-        if needFlip[i] then
-            GAME.anyChange = true
-            local isEasy = false
-            if list[i].easy then
-                isEasy = true
-            end
+    if GAME.peasantRevolution then
+        GAME.anyChange = true
+        for i = 1, #list do
             list[i]:setActive(true)
-            if isEasy then
+            if list[i].id == 'EX' then list[i]:setActive(true, 3) elseif list[i].id ~= 'DP' then list[i]:setActive(true, 2) else list[i]:setActive(true) end
+            if interval then TASK.yieldT(interval) end
+        end
+    elseif GAME.ultimateChallenge and M.DP == 0 then
+        GAME.anyChange = true
+        for i = 1, #list do
+            list[i]:setActive(true)
+            if list[i].id == 'EX' then list[i]:setActive(true, 2) elseif list[i].id ~= 'DP' then list[i]:setActive(true, 3) else list[i]:setActive(true) end
+            if interval then TASK.yieldT(interval) end
+        end
+    else
+        for i = 1, #list do
+            if needFlip[i] then
+                GAME.anyChange = true
+                local isEasy = false
+                if list[i].easy then
+                    isEasy = true
+                end
                 list[i]:setActive(true)
-            else
-                list[i]:setActive(true, 3)
-            end
-            if interval then
-                SFX.play('card_slide_' .. rnd(4), .62)
-                TASK.yieldT(interval)
+                if isEasy then
+                    list[i]:setActive(true)
+                else
+                    list[i]:setActive(true, 3)
+                end
+                if interval then
+                    SFX.play('card_slide_' .. rnd(4), .62)
+                    TASK.yieldT(interval)
+                end
             end
         end
     end
@@ -3081,6 +3223,7 @@ function GAME.commit(auto, falseCommit)
 if #hand == 7 and not TABLE.find(hand, 'DP') and M.EX == -1 and M.GV == -1 and M.IN == -1 then
                 IssueAchv('trip_to_hell')
             end        
+            if GAME.height >= 50 then GAME.achv_postF1CommittedQuests = GAME.achv_postF1CommittedQuests + 1 end
             if GAME.lifeState == 'danger' then
             GAME.achv_clutchQuest = GAME.achv_clutchQuest + 1
             SFX.play('clutch')
@@ -3416,7 +3559,7 @@ if #hand == 7 and not TABLE.find(hand, 'DP') and M.EX == -1 and M.GV == -1 and M
             end 
         end
 
-        local roundedAttack = MATH.roundRnd(attack * GAME.attackMul * comboAttackMul / (1 + (#GAME.questStack)/4) / (GAME.badTime and 3 or 1))
+        local roundedAttack = MATH.round(attack * GAME.attackMul * comboAttackMul / (1 + (#GAME.questStack)/4) / (GAME.badTime and 3 or 1))
         if not falseCommit then
             GAME.spikeCounter = GAME.spikeCounter + roundedAttack + surge
             GAME.maxSpike = max(GAME.maxSpike, GAME.spikeCounter)
@@ -3455,6 +3598,7 @@ if #hand == 7 and not TABLE.find(hand, 'DP') and M.EX == -1 and M.GV == -1 and M
                         color = 'lM',
                     }
                     IssueAchv('cheat_death')
+                    GAME.achv_cheatDeathUDP = true
                 else
                     GAME.takeDamage(URM and attack / 2.6 or attack / 4, 'wrong', oldAllyHP > 0)
                 end
@@ -3645,11 +3789,13 @@ if #hand == 7 and not TABLE.find(hand, 'DP') and M.EX == -1 and M.GV == -1 and M
         if #hand == 0 and CONF.stacker and not auto then
             ins(GAME.questStack, 1, {combo = GAME.quests[1].combo, name = GC.newText(FONT.get(70), GAME.getComboName(TABLE.copy(GAME.quests[1].combo), 'ingame')), y = 330, k = 1, a = 1,})
             rem(GAME.quests, 1)
+            if GAME.fault and GAME.chain >= 4 and not ACHV.its_a_feature then IssueAchv('its_a_feature') end
+            if GAME.height >= 50 then GAME.achv_postF1StackedQuests = GAME.achv_postF1StackedQuests + 1 end
             GAME.genQuest()
             SFX.play("hold")
             if #GAME.questStack >= 20 then
                 if #GAME.questStack > 20 then 
-                    GAME.takeDamage((M.MS == -1 and (GAME.dmgWrong + 1)/2 or GAME.dmgWrong) * (#GAME.questStack-20)/(M.MS == -1 and 20 or 10)) 
+                    GAME.takeDamage((M.MS == -1 and (GAME.dmgWrong + 1)/2 or GAME.dmgWrong) * (#GAME.questStack-20)/(M.MS == -1 and 20 or 10),'wrong')  
                 end
                 if TASK.lock('hyperalert', 2) then
                     if not CONF.noAlert then SFX.play("hyperalert", 1, 0, Tone(0)) end
@@ -3746,6 +3892,13 @@ function GAME.start()
     GAME.achv_cleanBreakQuest = 0
     GAME.achv_professionalCleanerQuest = 0
     GAME.achv_roldSmythyQuest = 0
+    GAME.achv_postF1CommittedQuests = 0
+    GAME.achv_postF1StackedQuests = 0
+    GAME.achv_postF5ActivatedCards = 0
+    GAME.achv_cheatDeathEEX = false
+    GAME.achv_cheatDeathSlowmo = false
+    GAME.achv_cheatDeathUAS = false
+    GAME.achv_cheatDeathUDP = false
     GAME.hasSubmittedTimedAchievements = false
     GAME.noManualActivate = true
     GAME.noMouseOrSpin = true
@@ -3762,6 +3915,10 @@ function GAME.start()
     if GAME.badTime then
         GAME.badTimeStarted = true
         GAME.fallout = false
+        if not CONF.stacker then
+            SCN.scenes.tower.widgetList.start.text = CONF.easyName and 'BEGIN' or 'COMMENCE'
+            SCN.scenes.tower.widgetList.start:reset()
+        end
     end
     if CONF.stacker then
         SCN.scenes.tower.widgetList.start.text = ''
@@ -3806,6 +3963,7 @@ function GAME.start()
     GAME.heightBonus = 0
     GAME.peakRank = 1
     GAME.rankTimer = TABLE.new(0, 62)
+    for k in next, GAME.inputStat do GAME.inputStat[k] = 0 end
 
     -- Time
     GAME.time = 0
@@ -3831,13 +3989,15 @@ function GAME.start()
     GAME.fatigueSet = Fatigue[M.EX == 2 and 'rEX' or M.EX == -1 and 'eEX' or M.DP == 2 and 'rDP' or 'normal']
     GAME.fatigue = 1
     GAME.animDuration = GAME.slowmo and 26 or 1
-    GAME.lastCommit = {}
 
     -- Params
     GAME.maxQuestCount = M.NH == 2 and 2 or 3
     -- Trevor Smithy
     -- 3 if no rNH but rDH, 4 if no rNH but eDH, 1+1 = 2 if rNH AND eDH, 4 for anything else
     GAME.maxQuestSize = (M.NH == -1 and M.DH == 2) and 2 or (M.NH < 2 and M.DH == 2) and 3 or 4
+    if CONF.easyName and URM and GAME.maxQuestSize < 4 then -- Use Easy Names + uDH disables all NH leniency
+        GAME.maxQuestSize = GAME.maxQuestSize + 1
+    end
     -- 1+(1.26)=2.26 if rNH and no DH, 1+(1+2.42-1)=3.42 if rNH and DH, 1+(1+2.42-2)=2.42 if rNH and rDH, 1+0.26=1.26 if DH, 0 if no DH
     GAME.extraQuestBase = M.NH == 2 and (M.DH > 0 and 2.42 - M.DH or 1.26) or M.DH == 1 and 0.26 or 0
     -- 1.626 if DH, 0.374 if eDH, 1 if no DH (or rDH)
@@ -3852,7 +4012,7 @@ function GAME.start()
     GAME.lifeLeak = 0
 
     -- Player
-    GAME.fullHealth = M.DP > 0 and 15 or 20
+    GAME.fullHealth = M.DP ~= 0 and 15 or 20
     GAME.startingHealth = GAME.fullHealth
     GAME.life = GAME.fullHealth
     GAME.dmgTimer = GAME.dmgDelay
@@ -3896,6 +4056,7 @@ function GAME.start()
     GAME.atkBuffer = 0
     GAME.atkBufferCap = 8 + (M.DH == 1 and M.NH < 2 and 2 or 0)
     GAME.shuffleMessiness = false
+    GAME.lastCommit = {}
 
     -- Spike
     GAME.spikeTimer = 0
@@ -3930,6 +4091,26 @@ function GAME.start()
     end
 
     GAME.refreshLifeState()
+
+        -- Bump floor from 0 to 1 & initialize some variables related to floor
+    GAME.upFloor()
+
+    -- Generate quests
+    TABLE.clear(GAME.quests)
+    GAME.genQuest()
+
+    -- Reset Stack & Combo
+    TABLE.clear(GAME.questStack)
+    GAME.comboSFX = 0
+    GAME.comboBounceTime = 0
+
+    -- Start a new starting animation
+    TASK.removeTask_code(task_startSpin)
+    TASK.new(task_startSpin)
+
+    -- Start UI animation
+    TWEEN.new(GAME.anim_setMenuHide):setOnFinish(GAME.anim_setMenuHide_finish):setDuration(GAME.slowmo and 2.6 or .26):setUnique('uiHide'):run()
+    TWEEN.new(GAME.anim_setBoardAnim):setEase('OutQuad'):setDuration(GAME.slowmo and 4.2 or .42):setUnique('boardAnim'):run()
 
     GAME.refreshModIcon()
     TABLE.clear(ComboColor)
@@ -4022,6 +4203,7 @@ function GAME.finish(reason)
     SCN.scenes.tower.widgetList.help:setVisible(not GAME.zenithTraveler)
     SCN.scenes.tower.widgetList.help2:setVisible(not GAME.zenithTraveler)
     SCN.scenes.tower.widgetList.daily:setVisible(not GAME.zenithTraveler)
+    SCN.scenes.tower.widgetList.easy:setVisible(not GAME.zenithTraveler)
     TABLE.clear(HoldingButtons)
     MSG.clear()
 
@@ -4060,7 +4242,7 @@ function GAME.finish(reason)
     
     if CONF.stacker then
         local W = SCN.scenes.tower.widgetList.start
-        W.text = M.DH ~= 0 and "COMMENCE" or "START"
+        W.text = CONF.easyName and "BEGIN" or M.DH ~= 0 and "COMMENCE" or "START"
         W:reset()
     end
 
@@ -4070,6 +4252,12 @@ end
 if GAME.gspeedlv > 2 and URM and GAME.comboStr == "eASeDHeEXrGV" and GAME.enightcore then
     SubmitAchv('one_of_mine', GAME.achv_noManualCommitH or GAME.roundHeight) 
 end
+if GAME.gspeedlv > 2 and URM and GAME.comboStr == "eASeEXeVLrDHrDPrGVrINrMSrNH" then
+        SubmitAchv('ultimate_smithy', GAME.teraLostHeight > 0 and GAME.teraLostHeight or GAME.roundHeight)
+    end
+    if GAME.gspeedlv > 2 and URM and GAME.comboStr == "eDHeINeMSeNHrASrEXrGVrVL" and GAME.enightcore then
+        SubmitAchv('when_its_ready', GAME.achv_noManualCommitH or GAME.roundHeight)
+    end
 if GAME.comboStr == 'rEX' and URM then
     SubmitAchv('uEX', GAME.roundHeight)
 end
@@ -4151,6 +4339,10 @@ end
 
     if GAME.height >= 825000 and CONF.imperial then
         IssueAchv('im_gonna_be')
+    end
+
+    if GAME.achv_cheatDeathEEX and GAME.achv_cheatDeathSlowmo and GAME.achv_cheatDeathUAS and GAME.achv_cheatDeathUDP then
+        IssueAchv('adrenaline_junkie')
     end
 
     GAME.playing = false
@@ -4377,10 +4569,10 @@ end
         --for i = 1, 7 do
         -- Trevor Smithy
         if CONF.stacker then
-            TABLE.append(resStr, {COLOR.dI, "S"})
+            TABLE.append(resStr, {COLOR.I, "S"})
         end
         if GAME.uneasyMode or GAME.badTime then
-            TABLE.append(resStr, {COLOR.DR, "U"})
+            TABLE.append(resStr, {COLOR.dR, "U"})
         end
         if not GAME.crit then
             if STAT.ExtraSpeed  then
@@ -4651,6 +4843,19 @@ end
             if ACHV['ggbw'] >= (GAME.achv_carriedH or GAME.roundHeight) then
                 MSG("dark", "The Biggest Fan Score: " .. (GAME.achv_carriedH or GAME.roundHeight) .. " meters", 60)
             end
+        elseif URM then
+            if     GAME.comboStr == 'eEXeGVeINeMSrDHrNH'          then SubmitAchv('blasphemous_ascension', GAME.roundHeight)
+            elseif GAME.comboStr == 'eASeDPeEXeNHrINrMS'          then SubmitAchv('paradoxical_entropy', GAME.roundHeight)
+            elseif GAME.comboStr == 'eDPeEXeNHeVLrASrGV'          then SubmitAchv('depraved_galaxy', GAME.roundHeight)
+            elseif GAME.comboStr == 'eDHeEXeGVeMSrDPrVL'          then SubmitAchv('severed_volition', GAME.roundHeight)
+            elseif GAME.comboStr == 'eDHeDPeGVeINeMSeNHrASrEXrVL' then SubmitAchv('whelmed_smithy', GAME.roundHeight)
+            elseif GAME.comboStr == 'eASeDPeEXeGVeINeVLrDHrMSrNH' then SubmitAchv('dead_on_arrival', GAME.roundHeight)
+            elseif GAME.comboStr == 'eASeDHeEXeMSeNHeVLrDPrGVrIN' then SubmitAchv('epic_grandmaster_duel', GAME.roundHeight)
+            elseif GAME.comboStr == 'eASeEXeGVeVLrDHrINrMSrNH'    then SubmitAchv('guessing_game', GAME.roundHeight)
+            elseif GAME.comboStr == 'eDHeINeMSeNHrASrEXrGVrVL'    then SubmitAchv('final_development', GAME.roundHeight)
+            elseif GAME.comboStr == 'eEXrASrDHrGVrINrMSrNHrVL'    then SubmitAchv('ultimate_challenge', GAME.roundHeight)
+            elseif GAME.comboStr == 'eDPeEXrASrDHrGVrINrMSrNHrVL' then SubmitAchv('friendly_challenge', GAME.roundHeight)
+            end
         end
         if M.GV ~= -1 then SubmitAchv('patience_is_a_virtue', GAME.achv_noManualCommitH or GAME.roundHeight) end
         if M.EX < 2 and M.DP < 2 then
@@ -4812,14 +5017,14 @@ end
 end
 
 local questStyle = {
-    { k = 1.4, y = 175, a = 1 },
-    { k = 1.1, y = 95,  a = .8 },
-    { k = 0.9, y = 30,  a = .5 },
+    { k = 2.0, y = 170,  a = 1.0 },
+    { k = 1.0, y = 90, a = 0.8 },
+    { k = 0.5, y = 50, a = 0.5 },
 }
 local questStyleDP = {
-    { k = 1.4,  y = 175, a = 1 },
-    { k = 1.3,  y = 95,  a = 1 },
-    { k = 0.85, y = 30,  a = .7 },
+    { k = 2.0, y = 170,  a = 1.0 },
+    { k = 1.5, y = 70, a = 1.0 },
+    { k = 0.5, y = 20, a = 0.7 },
 }
 
 ---Submits timed achievements if its combo is active
@@ -4974,6 +5179,7 @@ function GAME.update(dt)
     -- Timers
     --STAT.srTimer_game = STAT.srTimer_game + dt
     local timerMulMod = 1 * (GAME.eslowmo and not GAME.badTime and 0.75 or 1) * (GAME.ecloseCard and not GAME.badTime and 2 or 1)
+    local ultimateChallengeMod = GAME.ultimateChallenge and (1 + (M.DP == 0 and ((GAME.startingHealth-GAME.life)/GAME.startingHealth * 2) or ((GAME.startingHealth*2-(GAME.life+GAME.life2))/GAME.startingHealth))) or 1
     -- STAT.srTimer_game = STAT.srTimer_game + dt
     GAME.time = GAME.time + dt * (GAME.timerMul * timerMulMod)
     local r = min(GAME.rank, 62)
@@ -4989,7 +5195,7 @@ function GAME.update(dt)
     end
     if GAME.reviveTime then
         GAME.reviveTime = GAME.reviveTime + dt
-        if M.DP == 2 and GAME.reviveTime > 60 then
+        if M.DP == 2 and M.NH ~= -1 and GAME.reviveTime > 60 then
             GAME.dmgHeal = GAME.dmgHeal - 0.05 * dt
         end
     end
@@ -5028,6 +5234,7 @@ function GAME.update(dt)
                     color = 'lB',
                 }
                 IssueAchv('cheat_death')
+                GAME.achv_cheatDeathEEX = true
             end
         elseif M.EX == -1 and M.NH == -1 and GAME.time >= finalFatigueTime and GAME.time < finalFatigueTimePostOSP then
             GAME.dmgHeal = 0
@@ -5134,8 +5341,8 @@ function GAME.update(dt)
 
     if not GAME.DPlock then
         if M.EX == 2 then
-            if GAME.eglassCard then
-                GAME.height = GAME.height + GAME.rank / 4 * (passiveClimbSpeedMod * 0.6) * dt * (GAME.einvisUI and 1 or icLerp(0.5, 3, Floors[GAME.floor].top - GAME.height))
+            if GAME.eglassCard or GAME.enightcore then
+                GAME.height = GAME.height + GAME.rank / 4 * (passiveClimbSpeedMod * 0.6) * (GAME.eglassCard and 1 or ultimateChallengeMod) * dt * (GAME.einvisUI and 1 or icLerp(0.5, 3, Floors[GAME.floor].top - GAME.height))
             end
             if not URM then
                 if not STAT.MouseGirl then
@@ -5223,7 +5430,7 @@ function GAME.update(dt)
         GAME.xpLockTimer = GAME.xpLockTimer - dt
     else
         local closerCardLeakSpeedMod = (GAME.ecloseCard and GAME.height > 0) and min((1+(GAME.height/1000000)), 2) or 1
-        GAME.xp = GAME.xp - dt * GAME.leakSpeed * closerCardLeakSpeedMod * GAME.rank / 10
+        GAME.xp = GAME.xp - dt * GAME.leakSpeed * closerCardLeakSpeedMod * GAME.rank * (GAME.rank + 1) / ((GAME.rank + 1) * 10 * (GAME.efastLeak and 1.2 or ultimateChallengeMod))
         if GAME.xp <= 0 then
             GAME.xp = 0
             if GAME.rank > 1 then
@@ -5255,7 +5462,7 @@ function GAME.update(dt)
     -- Trevor Smithy
     local gravTimerMod = 1 * (GAME.eslowmo and 1.5 or 1) * (GAME.enightcore and 0.5 or 1)
     if M.GV ~= 0 and GAME.gravTimer then
-        GAME.gravTimer = GAME.gravTimer - dt / gravTimerMod
+        GAME.gravTimer = GAME.gravTimer - dt / (gravTimerMod * (GAME.eslowmo and 1 or ultimateChallengeMod))
         if GAME.gravTimer <= 0 then
             GAME.faultWrong = false
             GAME.commit(true)
@@ -5327,7 +5534,7 @@ function GAME.update(dt)
             GAME.showFloorText("ι", "Heaven", 6.2)
             SFX.play('zenith_levelup_a', 1, 0, Tone(1))
         end
-
+        if GAME.achv_postF1CommittedQuests <= 1 and GAME.achv_postF1StackedQuests == 0 and GAME.achv_postF5ActivatedCards == 0 and GAME.pieceCount() == 0 then IssueAchv('modifier_stacking') end
         -- KM line text
         if TASK.lock('kmTimer', 1) then
             TEXTS.lineKM:set(tostring(MATH.roundUnit(GAME.bgH, 1000)))
@@ -5353,12 +5560,72 @@ function GAME.update(dt)
     -- Damage
     -- Trevor Smithy
     local dmgTimerMulMod = 1 + (M.GV == -1 and 0.25 or 0) + (GAME.eslowmo and 0.25 or 0)
-    GAME.dmgTimer = GAME.dmgTimer - dt / (GAME.dmgTimerMul * dmgTimerMulMod)
+    GAME.dmgTimer = GAME.dmgTimer - dt / (GAME.dmgTimerMul * dmgTimerMulMod * (GAME.eslowmo and 1 or ultimateChallengeMod))
     if GAME.crit then GAME.dmgTimer = (GAME.dmgTimer - dt / (GAME.dmgTimerMul * dmgTimerMulMod)*3) end
     if GAME.dmgTimer <= 0 then
         GAME.dmgTimer = GAME.dmgCycle
         GAME.takeDamage((GAME.dmgTime * 2), 'time')
     end
+end
+
+function GAME.getBathWater(list)
+    local anyDP = TABLE.find(list, 'eDP') or TABLE.find(list, 'DP') or TABLE.find(list, 'rDP')
+    local comboStr = table.concat(GAME.getHand(true))
+    local easyCount = comboStr:count('e') - (TABLE.find(list, 'eDP') and 1 or 0)
+    local revCount = comboStr:count('r') - (TABLE.find(list, 'rDP') and 1 or 0)
+    local uprightCount = #list - (easyCount + revCount + (anyDP and 1 or 0))
+    if #list < 8 and anyDP or #list < 7 or easyCount < 6 or revCount > 1 or uprightCount > 1 then return end
+    local comboName = "BATH"
+    -- Prefix
+    if easyCount < 8 then --i.e. if not all non duo mods
+        -- Missing
+        if comboStr:count('EX') == 0 then comboName = "NORMAL " .. comboName
+        elseif comboStr:count('NH') == 0 then comboName = "WARM " .. comboName
+        elseif comboStr:count('MS') == 0 then comboName = "CLEAN " .. comboName
+        elseif comboStr:count('GV') == 0 then comboName = "JACUZZI " .. comboName
+        elseif comboStr:count('VL') == 0 then comboName = "STILL " .. comboName
+        elseif comboStr:count('DH') == 0 then comboName = "HOLY " .. comboName
+        elseif comboStr:count('IN') == 0 then comboName = "CLOUDY " .. comboName
+        elseif comboStr:count('AS') == 0 then comboName = "PLAIN " .. comboName
+        end
+        -- Upright
+        if TABLE.find(list, 'EX') then comboName = "VERY HARD " .. comboName
+        elseif TABLE.find(list, 'NH') then comboName = "HOT " .. comboName
+        elseif TABLE.find(list, 'MS') then comboName = "DIRTY " .. comboName
+        elseif TABLE.find(list, 'GV') then comboName = "FLAT " .. comboName
+        elseif TABLE.find(list, 'VL') then comboName = "TURBULENT " .. comboName
+        elseif TABLE.find(list, 'DH') then comboName = "UNHOLY " .. comboName
+        elseif TABLE.find(list, 'IN') then comboName = "MURKY " .. comboName
+        elseif TABLE.find(list, 'AS') then comboName = "MAGICAL " .. comboName
+        end
+        -- Reverse
+        if TABLE.find(list, 'rEX') then comboName = (URM and "ULTRA HARD " or "SUPER HARD ") .. comboName
+        elseif TABLE.find(list, 'rNH') then comboName = "SCALDING " .. comboName
+        elseif TABLE.find(list, 'rMS') then comboName = "DISGUSTING " .. comboName
+        elseif TABLE.find(list, 'rGV') then comboName = "DEPRESSING " .. comboName
+        elseif TABLE.find(list, 'rVL') then comboName = "CHAOTIC " .. comboName
+        elseif TABLE.find(list, 'rDH') then comboName = "CURSED " .. comboName
+        elseif TABLE.find(list, 'rIN') then comboName = "OPAQUE " .. comboName
+        elseif TABLE.find(list, 'rAS') then comboName = "EXOTIC " .. comboName
+        end
+    elseif GAME.uneasyMode then -- Uneasy
+        comboName = "HARD " .. comboName
+    end
+    -- Suffix
+    if not anyDP then
+        comboName = comboName .. " WATER"
+    else
+        if TABLE.find(list, 'eDP') then comboName = comboName .. " WITH A FRIEND"
+        elseif TABLE.find(list, 'DP') then comboName = comboName .. " WITH A LOVER"
+        elseif not URM then comboName = comboName .. " WITH AN EX"
+        else comboName = comboName .. " WITH A STALKER"
+        end
+    end
+    -- Uneasy
+    if GAME.uneasyMode and comboName:count('HARD') == 0 then 
+        comboName = comboName .. '?'
+    end
+    return '"' .. comboName .. '"'
 end
 
 return GAME

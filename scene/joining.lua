@@ -80,9 +80,14 @@ function scene.update(dt)
 
                 ---@diagnostic disable-next-line
                 local _, _, _, _ = TEXTURE.panel.glass_a, TEXTURE.panel.glass_b, TEXTURE.panel.throb_a, TEXTURE.panel.throb_b
-                for i = 2, 9 do TEXTURE.towerBG[i]:setWrap('mirroredrepeat', 'mirroredrepeat') end
+                for i = 2, 9 do
+                    TEXTURE.towerBG[i]:setWrap('mirroredrepeat', 'mirroredrepeat')
+                TEXTURE.towerBGrev[i]:setWrap('mirroredrepeat', 'mirroredrepeat')
+                end
                 TEXTURE.towerBG[1]:setWrap('mirroredrepeat', 'clampzero')
                 TEXTURE.towerBG[10]:setWrap('mirroredrepeat', 'clampzero')
+                TEXTURE.towerBGrev[1]:setWrap('mirroredrepeat', 'clampzero')
+                TEXTURE.towerBGrev[10]:setWrap('mirroredrepeat', 'clampzero')
                 _, _ = TEXTURE.moon, TEXTURE.stars
                 initialized = true
             end

@@ -707,10 +707,10 @@ function scene.draw()
     if STAT.maxFloor >= 10 and not whenItsReady and not TestMode then
         gc_replaceTransform(SCR.xOy_ur)
         if overallProgress.ptGet < overallProgress.ptAll then
-            for i = overallProgress.countStart, 5 do gc_print(overallProgress.rank[i], -1150 + 150 * i + 37, 5, 0, .9) end
+            for i = overallProgress.countStart+1, 5 do gc_print(overallProgress.rank[i], -1150 + 150 * i + 37, 5, 0, .9) end
             gc_printf(overallProgress.ptText, -360, 0, 350, 'right')
             gc_setColor(1, 1, 1)
-            for i = overallProgress.countStart, 5 do
+            for i = overallProgress.countStart+1, 5 do
                 gc_mDraw(TEXTURE.achievement.frame[i], -1150 + 150 * i, 35, 0, .26)
             end
         elseif overallProgress.countStart then
@@ -784,8 +784,20 @@ scene.widgetList = {
         end,
     },
     WIDGET.new {
-        name = 'mp2', type = 'button',
+        name = 'level', type = 'button',
         pos = { 1, 0 }, x = -60, y = 210, w = 160, h = 40,
+        color = 'D',
+        sound_hover = 'menutap',
+        fontSize = 30, text = "LEVEL  ", textColor = { .5, .5, .5 },
+        onClick = function()
+            love.keypressed(tostring(LEVELpage))
+            maxScroll = max(ceil((#achvLists[page] - 12) / 2) * 140, 0)
+            if scroll > maxScroll then scroll = maxScroll end
+        end,
+    },
+    WIDGET.new {
+        name = 'mp2', type = 'button',
+        pos = { 1, 0 }, x = -60, y = 250, w = 160, h = 40,
         color = 'A',
         sound_hover = 'menutap',
         fontSize = 30, text = "02MP   ", textColor = { 0, 0, 0 },
@@ -797,7 +809,7 @@ scene.widgetList = {
     },
     WIDGET.new {
         name = 'mp3', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 250, w = 160, h = 40,
+        pos = { 1, 0 }, x = -60, y = 290, w = 160, h = 40,
         color = 'Y',
         sound_hover = 'menutap',
         fontSize = 30, text = "03MP   ", textColor = { 0, 0, 0 },
@@ -809,24 +821,12 @@ scene.widgetList = {
     },
     WIDGET.new {
         name = 'mp4', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 290, w = 160, h = 40,
+        pos = { 1, 0 }, x = -60, y = 330, w = 160, h = 40,
         color = 'O',
         sound_hover = 'menutap',
         fontSize = 30, text = "04MP   ", textColor = { 0, 0, 0 },
         onClick = function()
             love.keypressed(tostring(MP4page))
-            maxScroll = max(ceil((#achvLists[page] - 12) / 2) * 140, 0)
-            if scroll > maxScroll then scroll = maxScroll end
-        end,
-    },
-    WIDGET.new {
-        name = 'level', type = 'button',
-        pos = { 0, 0 }, x = 60, y = 90, w = 160, h = 40,
-        color = 'D',
-        sound_hover = 'menutap',
-        fontSize = 30, text = "  LEVEL", textColor = { .5, .5, .5 },
-        onClick = function()
-            love.keypressed(tostring(LEVELpage))
             maxScroll = max(ceil((#achvLists[page] - 12) / 2) * 140, 0)
             if scroll > maxScroll then scroll = maxScroll end
         end,

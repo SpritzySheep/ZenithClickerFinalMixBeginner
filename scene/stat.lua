@@ -2,7 +2,7 @@
 local scene = {}
 
 local maskAlpha, cardShow
-local card = GC.newCanvas(2250, 1440)
+local card = GC.newCanvas(7250, 6440)
 local totalBadges = 50
 local wreaths = 0
 local aCR = 0
@@ -13,6 +13,7 @@ local areaColor = { .1, .0, .3 }
 local titleColor = { COLOR.HEX("808080") }
 local textColor = { COLOR.HEX("8080FF") }
 local scoreColor = { COLOR.HEX("C080FF") }
+local transColor = { COLOR.HEX("000000A0") }
 local setup = { stencil = true, card }
 local scroll, scroll1 = 0, 0
 local maxScroll = 90000
@@ -20,7 +21,7 @@ local level = 0
 local refreshed = false
 local y = 0
 local bpage = 1
-local mLvMax = 15
+local mLvMax = 16
 local crProgress = {
     f10 = 0,
     sr = 0,
@@ -124,7 +125,7 @@ local function calculateRating()
     local Mid = {[0]="","EX","NH","MS","GV","VL","DH","IN","AS","DP"}
     local crBoost = {
         [0]=0,10000,9000,8190,7534,7081,6726,6456,6262,6136,6074,
-        6019,5970,5928,5892,5862,
+        6019,5970,5928,5892,5862,5838,
     }
     for i = 1, 9 do
         for j = 1, mLvMax do
@@ -191,8 +192,10 @@ local function calculateRating()
     if cr >= 1700e3 then IssueSecret('infinity_15', true) end
     if cr >= 1750e3 then IssueSecret('infinity_16', true) end
     if cr >= 1800e3 then IssueSecret('infinity_17', true) end
+    if cr >= 1850e3 then IssueSecret('infinity_18', true) end
+    if cr >= 1900e3 then IssueSecret('infinity_19', true) end
 
-    local levelBadgeCount = 62
+    local levelBadgeCount = 80
     for lev = 1, levelBadgeCount do
         if level >= (lev*5000) then IssueSecret('Lv'..(lev*5000), true) end
     end
@@ -242,7 +245,7 @@ function RefreshProfile()
 
     ---@diagnostic disable
     local pnlColor = TABLE.copy(baseColor)
-    local boxColor = TABLE.copy(areaColor)
+    local boxColor = STAT.MouseGirl and TABLE.copy(transColor) or TABLE.copy(areaColor)
     local lblColor = TABLE.copy(titleColor)
     local textColor = TABLE.copy(textColor)
     local scoreColor = TABLE.copy(scoreColor)
@@ -259,20 +262,21 @@ function RefreshProfile()
     GC.setCanvas(setup)
     GC.origin()
     GC.clear(pnlColor[1], pnlColor[2], pnlColor[3], 0)
+    GC.ucs_move(2500, 2500)
 
     -- Banner
     GC.setColor(.42, .42, .42)
-    GC.draw(TEXTURE.logo, bannerQuad, 0, 10, 0, 2800 / 512, 150 / 256)
+    --GC.draw(TEXTURE.logo, bannerQuad, 0, 10, 0, 2800 / 512, 150 / 256)
 
     -- Main panel & frame
     GC.setColor(pnlColor)
     -- base
-    GC.rectangle('fill', 0, 0, 2400, 1440)
+    GC.rectangle('fill', 0, 0, 2250, 1440)
     -- deco
     GC.draw(saw, sawQuad, 0, 1440 - 560, 0, 7.2, 7.2, 0, 3)
     -- top ribbon (badges)
     GC.setColor(boxColor)
-    GC.rectangle('fill', 00, 210, 2400, 60)
+    GC.rectangle('fill', 00, 210, 2250, 60)
     -- bottom ribbon
     GC.rectangle('fill', 0, 1440, 1800, -90)
     -- github link
@@ -300,8 +304,13 @@ function RefreshProfile()
     local avatar = AVATAR or TEXTURE.stat.avatar
     GC.setColor(1, 1, 1)
     GC.stc_setComp()
-    GC.stc_rect(2650-1440, 300, 1640, 1640, 0)
+    if not STAT.MouseGirl then
+    GC.stc_rect(2650-1440, 300, 164000, 164000, 0)
     GC.draw(avatar, 2650-1440, 300, 0, 1040 / math.min(avatar:getDimensions()))
+    else
+        GC.stc_rect(-50000, -50000, 164000, 164000, 0)
+        GC.draw(avatar, 0, 0, 0, 0.5)
+    end
     GC.stc_stop()
 
     -- ID
@@ -425,7 +434,7 @@ function RefreshProfile()
         MATH.clamp(math.ceil(rating / 2000), 1, 75)
     local rankIcon = TEXTURE.stat.rank[rank]
     if rating >= 120000 then 
-        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 168)
+        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 178)
         rankIcon = TEXTURE.stat.upperRank[rank]
      end
     GC.setColor(1, 1, 1)
@@ -441,6 +450,7 @@ function RefreshProfile()
                 MATH.iLerp(999999999, cap, rating)),
             bh - 30
         )
+    STAT.rating=rating
     end
     GC.ucs_back()
 

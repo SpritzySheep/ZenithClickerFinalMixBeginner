@@ -228,6 +228,24 @@ local d = {
     {id = 'Lv300000',name = "Prestige LX",desc = "Reached Lv300k",},
     {id = 'Lv305000',name = "Prestige LXI",desc = "Reached Lv305k",},
     {id = 'Lv310000',name = "Prestige LXII",desc = "Reached Lv310k",},
+    {id = 'Lv315000',name = "Prestige LXIII",desc = "Reached Lv315k",},
+    {id = 'Lv320000',name = "Prestige LXIV",desc = "Reached Lv320k",},
+    {id = 'Lv325000',name = "Prestige LXV",desc = "Reached Lv325k",},
+    {id = 'Lv330000',name = "Prestige LXVI",desc = "Reached Lv330k",},
+    {id = 'Lv335000',name = "Prestige LXVII",desc = "Reached Lv335k",},
+    {id = 'Lv340000',name = "Prestige LXVII",desc = "Reached Lv340k",},
+    {id = 'Lv345000',name = "Prestige LXIX",desc = "Reached Lv345k",},
+    {id = 'Lv350000',name = "Prestige LXX",desc = "Reached Lv350k",},
+    {id = 'Lv355000',name = "Prestige LXXI",desc = "Reached Lv355k",},
+    {id = 'Lv360000',name = "Prestige LXXII",desc = "Reached Lv360k",},
+    {id = 'Lv365000',name = "Prestige LXXIII",desc = "Reached Lv365k",},
+    {id = 'Lv370000',name = "Prestige LXXIV",desc = "Reached Lv370k",},
+    {id = 'Lv375000',name = "Prestige LXXV",desc = "Reached Lv375k",},
+    {id = 'Lv380000',name = "Prestige LXXVI",desc = "Reached Lv380k",},
+    {id = 'Lv385000',name = "Prestige LXXVII",desc = "Reached Lv385k",},
+    {id = 'Lv390000',name = "Prestige LXXVIII",desc = "Reached Lv390k",},
+    {id = 'Lv395000',name = "Prestige LXXIX",desc = "Reached Lv395k",},
+    {id = 'Lv400000',name = "Prestige LXXX",desc = "Reached Lv400k",},
     {
         id = 'achv',
         name = "Overachiever",
@@ -352,6 +370,8 @@ local d = {
     {id = 'infinity_15',name = "Infinity_15",desc = "Gathered 1,700k Chakra Escence",},
     {id = 'infinity_16',name = "Infinity_16",desc = "Gathered 1,750k Chakra Escence",},
     {id = 'infinity_17',name = "Infinity_17",desc = "Gathered 1,800k Chakra Escence",},
+    {id = 'infinity_18',name = "Infinity_18",desc = "Gathered 1,850k Chakra Escence",},
+    {id = 'infinity_19',name = "Infinity_19",desc = "Gathered 1,900k Chakra Escence",},
 }
 
 for i = 1, #d do

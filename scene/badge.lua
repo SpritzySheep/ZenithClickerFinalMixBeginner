@@ -11,7 +11,7 @@ local gc_setAlpha, gc_setLineWidth = GC.setAlpha, GC.setLineWidth
 local gc_draw, gc_mDraw = GC.draw, GC.mDraw
 local gc_line = GC.line
 local spin = 0
-local allBadge = 171
+local allBadge = 188
 local clr = {
     D = { COLOR.HEX '1F1F1FFF' },
     L = { COLOR.HEX '656565FF' },
@@ -194,9 +194,9 @@ function scene.draw()
     gc_setColor(clr.L)
     FONT.set(50)
      if GAME.anyRev then
-        gc_print(#badges .. "/".. allBadge .." BADGES ("..MATH.floor((#badges/allBadge)*100).."%)", 15, 68, 0, 1, -1)
+        gc_print(#badges  .. " BADGES", 15, 68, 0, 1, -1)
      else
-        gc_print(#badges .. "/".. allBadge .." BADGES ("..MATH.floor((#badges/allBadge)*100).."%)", 15, 0)
+        gc_print(#badges  .. " BADGES", 15, 0)
      end
 
     -- Bottom bar & thanks

@@ -1,4 +1,5 @@
-love.window.setIcon(love.image.newImageData('assets/icon.png'))
+love.window.setIcon(love.image.newImageData('assets/iconZCEM.png'))
+love.mouse.setVisible(false)
 
 require 'Zenitha'
 
@@ -6,6 +7,7 @@ ZENITHA.setMainLoopSpeed(240)
 ZENITHA.setRenderRate(50)
 ZENITHA.setAppInfo("Zenith Clicker", SYSTEM .. " " .. (require 'version'.appVer))
 ZENITHA.setClickDist(62)
+ZENITHA.setFirstScene('joining')
 ZENITHA._cursor.speed = 1600
 
 STRING.install()
@@ -24,6 +26,13 @@ FILE.createDirectory({
     'customAssets/stat',
     'customAssets/tower',
 })
+
+local gc = love.graphics
+local gc_replaceTransform, gc_translate = gc.replaceTransform, gc.translate
+local gc_setColor, gc_rectangle, gc_print = gc.setColor, gc.rectangle, gc.print
+local gc_setAlpha, gc_setLineWidth = GC.setAlpha, GC.setLineWidth
+local gc_draw, gc_mDraw = GC.draw, GC.mDraw
+local gc_line = GC.line
 
 
 ---@return love.Texture
@@ -50,6 +59,7 @@ TEXTURE = {
     star3 = assets 'double_crystal-dark.png',
     star4 = assets 'double_crystal.png',
     star5 = assets 'double_crystal-fire.png',
+    cursor = assets 'cursor.png',
     master1 = assets 'mastery/master_01.png',
     master2 = assets 'mastery/master_02.png',
     master3 = assets 'mastery/master_03.png',
@@ -65,6 +75,7 @@ TEXTURE = {
     master13 = assets 'mastery/master_13.png',
     master14 = assets 'mastery/master_14.png',
     master15 = assets 'mastery/master_15.png',
+    master16 = assets 'mastery/master_16.png',
     panel = {
         glass_a = assets 'panel/glass-a.png',
         glass_b = assets 'panel/glass-b.png',
@@ -184,6 +195,7 @@ TEXTURE = {
     lockfull = assets 'card/lockfull.png',
     lockover = assets 'card/lockover.png',
     towerBG = { assets 'tower/f1.jpg', assets 'tower/f2.jpg', assets 'tower/f3.jpg', assets 'tower/f4.jpg', assets 'tower/f5.jpg', assets 'tower/f6.jpg', assets 'tower/f7.jpg', assets 'tower/f8.jpg', assets 'tower/f9.jpg', assets 'tower/f10.png' },
+    towerBGrev = { assets 'tower/r1.jpg', assets 'tower/r2.jpg', assets 'tower/r3.jpg', assets 'tower/r4.jpg', assets 'tower/r5.jpg', assets 'tower/r6.jpg', assets 'tower/r7.jpg', assets 'tower/r8.jpg', assets 'tower/r9.jpg', assets 'tower/r10.png' },
     moon = assets 'tower/moon.png',
     mars = assets 'tower/mars.png',
     jupiter = assets 'tower/jupiter.png',
@@ -313,6 +325,8 @@ TEXTURE = {
             assets 'rank/mu_06.png', assets 'rank/mu_07.png', assets 'rank/mu_08.png', assets 'rank/mu_09.png', assets 'rank/mu_10.png',
             assets 'rank/nu_01.png', assets 'rank/nu_02.png', assets 'rank/nu_03.png', assets 'rank/nu_04.png', assets 'rank/nu_05.png',
             assets 'rank/nu_06.png', assets 'rank/nu_07.png', assets 'rank/nu_08.png', assets 'rank/nu_09.png', assets 'rank/nu_10.png',
+            assets 'rank/xi_01.png', assets 'rank/xi_02.png', assets 'rank/xi_03.png', assets 'rank/xi_04.png', assets 'rank/xi_05.png',
+            assets 'rank/xi_06.png', assets 'rank/xi_07.png', assets 'rank/xi_08.png', assets 'rank/xi_09.png', assets 'rank/xi_10.png',
         },
         badges = (function()
             local list = love.filesystem.getDirectoryItems('assets/badges')
@@ -576,6 +590,38 @@ TEXTURE = {
             lazy_bastard = aq(13, 11),
             easy_name = aq(16, 1),
             biased = aq(2, 12),
+            quick_pick = aq(2, 3),
+            -- Misc
+            adrenaline_junkie = aq(5, 5),
+            -- Easy Mode - Stacker
+            modifier_stacking = aq(7, 6),
+            glissando = aq(15, 8),
+            secret_grade = aq(8, 6),
+            garbage_in_garbage_out = aq(4, 7),
+            its_a_feature = aq(6, 5),
+            -- Easy Mode - Smithy
+                --special
+                programming_smithy = aq(10, 8),
+                uneasy_smithy = aq(10, 8),
+                swamped_smithy = aq(10, 8),
+                bogged_smithy = aq(10, 8),
+                overwhelmed_smithy = aq(10, 8),
+                paralyzed_smithy = aq(10, 8),
+                speedrunning_smithy = aq(10, 8),
+                ultimate_smithy = aq(10, 8),
+            -- Ultras
+            blasphemous_ascension = aq(11, 1),
+            paradoxical_entropy = aq(13, 1),
+            depraved_galaxy = aq(10, 1),
+            severed_volition = aq(9, 1),
+            whelmed_smithy = aq(10, 8),
+            dead_on_arrival = aq(16, 1),
+            epic_grandmaster_duel = aq(9, 3),
+            guessing_game = aq(12, 1),
+            final_development = aq(15, 6),
+            when_its_ready = aq(10, 6),
+            ultimate_challenge = aq(16, 6),
+            friendly_challenge = aq(1, 6),
 
             EXNH = aq(3, 5),
             EXMS = aq(2, 7),
@@ -696,9 +742,8 @@ TEXTURE = {
             powerleveling38 = aq(27, 5),
             powerleveling39 = aq(20, 6),
             powerleveling40 = aq(24, 6),
-            powerleveling41 = aq(17, 7),
-            powerleveling42 = aq(26, 7),
-
+            powerleveling41 = aq(17, 7), powerleveling42 = aq(26, 7), powerleveling43 = aq(29, 7), powerleveling44 = aq(30, 7), powerleveling45 = aq(31, 7),
+            powerleveling46 = aq(32, 7), powerleveling47 = aq(17, 8),
             EXMSNH = aq(15, 8),
             EXGVNH = aq(3, 10),
             EXNHVL = aq(3, 6),
@@ -792,7 +837,13 @@ TEXTURE = {
             DHNHrMS = aq(10, 2), INNHrMS = aq(24, 7), ASNHrMS = aq(25, 7), DPNHrMS = aq(7, 16), GVVLrMS = aq(15, 16),
             DHGVrMS = aq(11, 16), GVINrMS = aq(32, 5), ASGVrMS = aq(11, 7), DPGVrMS = aq(1, 15), DHVLrMS = aq(27, 7),
             INVLrMS = aq(16, 15), ASVLrMS = aq(6, 14), DPVLrMS = aq(7, 14), DHINrMS = aq(14, 7), ASDHrMS = aq(18, 6),
-            DHDPrMS = aq(9, 7), ASINrMS = aq(28, 7), DPINrMS = aq(9, 15), ASDPrMS = aq(31, 1),
+            DHDPrMS = aq(9, 7), ASINrMS = aq(28, 7), DPINrMS = aq(9, 15), ASDPrMS = aq(31, 1), EXNHrGV = aq(12, 2),
+            EXMSrGV = aq(18, 8), EXVLrGV = aq(2, 15), EXINrGV = aq(21, 6), ASEXrGV = aq(12, 14), DPEXrGV = aq(11, 15),
+            MSNHrGV = aq(30, 6), NHVLrGV = aq(15, 2), DHNHrGV = aq(19, 8), INNHrGV = aq(20, 8), ASNHrGV = aq(7, 15),
+            DPNHrGV = aq(26, 5), MSVLrGV = aq(4, 13), DHMSrGV = aq(21, 8), INMSrGV = aq(32, 5), ASMSrGV = aq(3, 14),
+            DPMSrGV = aq(22, 8), DHVLrGV = aq(25, 7), INVLrGV = aq(23, 8), ASVLrGV = aq(24, 8), DPVLrGV = aq(9, 6),
+            DHINrGV = aq(25, 8), ASDHrGV = aq(25, 8), DHDPrGV = aq(31, 5), ASINrGV = aq(7, 15), DPINrGV = aq(26, 8),
+            ASDPrGV = aq(29, 5),
         },
         frame = {
             [0] = assets 'achievements/frames/none.png',
@@ -984,7 +1035,14 @@ TEXTURE.recEasyLight = GC.initCanvas(165, 120, function()
     GC.blurCircle(-.6, 105, 60, 60)
 end)
 
-
+function PSL(p,s,l,a)
+    if s==0 then return l,l,l,a end
+    local r=math.sin(p*6.283185307179586)
+    local g=math.sin((p+1/3)*6.283185307179586)
+    local b=-r-g
+    local k=s*(.5-math.abs(l-.5))
+    return l+k*r,l+k*g,l+k*b,a
+end
 
 FONT.load {
     serif = "assets/AbhayaLibre-Regular.ttf",
@@ -1165,6 +1223,10 @@ CONF = {
     bgm = 100,
     autoMute = false,
     oldHitbox = false,
+    cursorSize = 90,
+    rot3D = false,
+    rot3D_focal = 0,
+    rot3D_tilt = 50,
     -- Trevor Smithy
     easyName = false,
     imperial = false,
@@ -1250,6 +1312,7 @@ STAT = {
     rold = false,
     unlockAll = false,
     greenClicker = false,
+    rating = 0,
     heaven = {["EX"]=0,["NH"]=0,["MS"]=0,["GV"]=0,["VL"]=0,["DH"]=0,["IN"]=0,["AS"]=0,["DP"]=0};
 }
 
@@ -1450,7 +1513,7 @@ GAME = require 'module/game'
 for i = 1, #ModData.deck do table.insert(Cards, require 'module/card'.new(ModData.deck[i])) end
 GAME.refreshLayout()
 for i, C in ipairs(Cards) do
-    Cards[C.id], C.x, C.y = C, C.tx, C.ty + 260 + 26 * 1.6 ^ i
+    Cards[C.id], C.x, C.y = C, C.x, C.y + 260 + 26 * 1.6 ^ i
 end
 
 MSG.setSafeY(75)
@@ -1481,27 +1544,9 @@ CursorProgress = 0
 CursorHide = true
 local function starCursor(x, y)
     if CursorHide or GAME.zenithTraveler then return end
-    GC.translate(x, y)
-    GC.scale(1.42)
-    GC.rotate(MATH.lerp(-.626, -1.2, pressValue))
-    GC.scale(.8 + .2 * pressValue, 1)
-    local l = .626 + .374 * pressValue
-    GC.setColor(l, l, l)
-    GC.draw(TEXTURE.star0, 0, -6, 0, .14, .3, TEXTURE.star1:getWidth() * .5, 0)
-    GC.scale(.12, .26)
-    GC.setShader(SHADER.coloring)
-    GC.setColor(1, .626, .5)
-    GC.draw(TEXTURE.star0, -150, 0)
-    if CursorProgress <= .384626 then
-        local t = MATH.interpolate(0, 1, .384626, 0, CursorProgress)
-        GC.setColor(.9, .9, .9, t)
-        GC.draw(TEXTURE.star0, -150, 0)
-        GC.setShader()
-    else
-        GC.setShader()
-        GC.setColor(1, 1, 1, MATH.iLerp(.384626, 1, CursorProgress))
-        GC.draw(TEXTURE.star1, -150, 0)
-    end
+        gc_setColor(1, 1, 1)
+        local k = .0026 * CONF.cursorSize
+        gc_draw(TEXTURE.cursor, x, y, -.574 * pressValue * 0.1, k, k, 12, 18)
 end
 
 local M = GAME.mod
@@ -1635,29 +1680,49 @@ local ultraHelp = {
     COLOR.LL, "The higher you go in the tower, the more likely you are to ", COLOR.R, "die.\n",
     COLOR.R, "Give Up: ", COLOR.LL, "ESC    ", COLOR.R, "Forfeit: ", COLOR.LL, "ESC    ", COLOR.R, "Quit: ", COLOR.LL, "ESC"
 }
+local uneasyHelp = {
+    COLOR.LL, "Welcome to ", COLOR.LR, "Zenith Clicker: ", COLOR.R, "Uneasy Mode", COLOR.LL, ". Activate an upright mod to start ", COLOR.lR, "struggling.\n",
+    COLOR.LL, "The higher you go in the tower, the more likely you are to ", COLOR.R, "falter.\n",
+    COLOR.LL, "Height gain is reduced to a third, so ", COLOR.lR, "you are not expected to go very high up.\n", COLOR.LL,
+    "[DYNAMIC TEXT]",
+}
+local stackerHelp = {
+    COLOR.LL, "Welcome to ", COLOR.LF, "Zenith Clicker: ", COLOR.I, "Stacker Mode", COLOR.LL, ". Commit with no cards selected to stack. \n",
+    COLOR.LL, "Succesfully clearing the combo will apply a multiplier to the next quest, up to a 16 combo!\n",
+    COLOR.LL, "Stacking beyond 16 quests will cause you to", COLOR.lR, " take damage with each additional quest stacked.\n", COLOR.LL,
+    "[DYNAMIC TEXT]",
+}
 function RefreshHelpText()
     local s = SCN.scenes.tower.widgetList
     ---@cast s Map<Zenitha.Widget.base | Zenitha.WidgetArg>
     if URM then
         s.help.text = "U"
-        s.help.floatText = ultraHelp
+        uneasyHelp[#uneasyHelp] = ("Commit: $1    Reset: $2    Forfeit/Quit: ESC"):repD(CONF.keybind[19]:upper(), CONF.keybind[20]:upper())
+        s.help.floatText = GAME.uneasyMode and uneasyHelp or ultraHelp
         if GAME.height >= 0 then
             s.help2.text = "!"
-            s.help2.floatText = "The final ULTRA REVERSE challenge.\n\"Because it is there.\""
+            s.help2.floatText = 
+            GAME.ultimateChallenge and GAME.mod.DP == 0 and "The ULTIMATE challenge of Zenith Clicker Easy Mode. \nLower HP grants weaker versions of unused piece effects."
+            or GAME.ultimateChallenge and "The FRIENDLY challenge. Killing one is recommended since \nlower HP grants weaker versions of unused piece effects."
+            or GAME.uneasyMode and TABLE.equal(GAME.getHand(true),{'eEX','eVL','eAS'}) and "All climbing is reduced to a third. ZP is multiplied by 3x.\nUneasy Smithy Mode Activated! Aim for TERASPEED!"
+            or GAME.uneasyMode and "The Uneasy challenge. All climbing is reduced to a third. \nZP is multiplied by 3x. Incompatible with Ultra Reverses."
+            or GAME.forceRev and "Special ULTRA REVERSE challenge active. ZP is multiplied \nby a minimum of 1.20x unless MULTIPLE PIECES are used."
+            or "The final ULTRA REVERSE challenge.\n\"Because it is there.\""
         else
             s.help2.text = "B"
             s.help2.floatText = "B" .. GAME.negFloor .. ": " .. NegFloors[GAME.negFloor].name .. "\n" .. NegTexts['b' .. GAME.negFloor].desc
         end
     else
-        s.help.text = "?"
+        s.help.text = CONF.stacker and "S" or "?"
         normalHelp[#normalHelp] = ("Commit: $1    Reset: $2    Forfeit/Quit: ESC"):repD(CONF.keybind[19]:upper(), CONF.keybind[20]:upper())
-        s.help.floatText = normalHelp
+        stackerHelp[#stackerHelp] = ("Stack: (no cards selected) $1    Commit: $1    Reset: $2    Forfeit/Quit: ESC"):repD(CONF.keybind[19]:upper(), CONF.keybind[20]:upper())
+        s.help.floatText = CONF.stacker and stackerHelp or normalHelp
         s.help2.text = "?"
         local hand = GAME.getHand(true)
-        local lastLine = (
-            #hand == 0 and "" or
-            #hand == 1 and "" or
-            ""
+        local lastLine = TABLE.equal(hand,{'eEX','eVL','eAS'}) and "Smithy Mode Activated! Aim for TERASPEED!" or (
+            #hand == 0 and "Without any mods, " or
+            #hand == 1 and "With this mod, " or
+            "With this combo, "
         ) .. "%.0fm, %.0fm"
         s.help2.floatText = "Each mod will multiply ZP gain with a certain rate.\nRegardless of height, ZP earn is 100%.\nGain more ZP to reach higher Zenith Levels!\nHere's some fun numbers: " .. lastLine:format(STAT.zp / 26 / GAME.comboZP, STAT.zp / 16 / GAME.comboZP)
     end
@@ -1675,6 +1740,9 @@ function RefreshBGM(mode)
     if uneasy then
         pitch = pitch * 1.0145
     end
+    if GAME.ultimateChallenge and not GAME.playing then
+        pitch = pitch / 2
+    end
     if not GAME.manualBGMPitch or GAME.height >= 1650 or not GAME.playing or not GAME.uneasyModIconSelected or not GAME.teramusic then
         if GAME.slowmo then pitch = pitch / 2 end
         if GAME.nightcore then pitch = pitch * 2 end
@@ -1686,19 +1754,20 @@ function RefreshBGM(mode)
         pitch = GAME.nightcore and GAME.manualBGMPitch or GAME.slowmo and 1/GAME.manualBGMPitch or pitch
     end
     local justBegin = BGM.tell() < 1
-    BGM.set('all', 'pitch', pitch, justBegin and 0 or .26)
-    BGM.set('all', 'highgain', (M.IN == 0 or GAME.fallout) and 1 or (M.IN == 1 or M.IN == -1) and .8 or not URM and .626 or .55, justBegin and 0 or .626)
+    BGM.set('all', 'pitch', pitch, GAME.ultimateChallenge and not GAME.playing and .62 or justBegin and 0 or .26)
+    BGM.set('all', 'highgain', (M.IN <= 0 or GAME.fallout or GAME.ultimateChallenge and not GAME.playing) and 1 or M.IN == 1 and .8 or not URM and .626 or .55, justBegin and 0 or .626)
+    BGM.set('all', 'lowgain', (M.IN ~= -1 or GAME.forceRev) and 1 or (mode == 'f0r' or RevMusicMode()) and .95 or BgmPlaying ~= 'f0' and not GAME.uneasyMode and .9 or .8, justBegin and 0 or .626)
     if BgmPlaying == 'f0' then
         local revMode = mode == 'f0r' or RevMusicMode() or GAME.forceRev
-        BGM.set('all', 'volume', revMode and 0 or uneasyMusic and MATH.max(MATH.min((1-(modifiedZP/0.7)), 1),0) or 1, 2.6)
-        -- Trevor Smithy > to ~=
+        BGM.set('all', 'volume', revMode and not GAME.ultimateChallenge and 0 or uneasyMusic and MATH.max(MATH.min((1-(modifiedZP/0.7)), 1),0) or 1, 2.6)-- Trevor Smithy > to ~=
+        
         BGM.set('expert', 'volume', M.EX > 0 and 1 or uneasyMusic and MATH.max(MATH.min(modifiedZP/0.7, 1),0) or 0, .26)
-        BGM.set('piano', 'volume', (M.NH == 0 or GAME.fallout) and 1 or (M.NH == 1 or M.NH == -1) and .26 or 0)
+        BGM.set('piano', 'volume', (M.NH == 0 or GAME.fallout or GAME.ultimateChallenge) and 1 or M.NH == -1 and (GAME.uneasyMode and .4 or .62) or M.NH == 1 and .26 or 0)
         BGM.set('piano2', 'pitch', 2 * pitch, 0)
         BGM.set('piano2', 'volume', (M.DP ~= 0 or VALENTINE and not revMode) and .626 or 0, .26)
-        BGM.set('violin', 'volume', M.DP == 2 and 1 or 0, .26)
-        BGM.set('violin2', 'volume', M.DP == 2 and 1 or 0, .26)
-        BGM.set('rev', 'volume', revMode and (M.DP ~= 0 and .5 or .7) or uneasyMusic and MATH.max(MATH.min(modifiedZP, 1),0) or 0, revMode and 1.6 or 2.6)
+        BGM.set('violin', 'volume', (M.DP == -1 and GAME.ultimateChallenge or M.DP == 2) and 1 or 0, .26)
+        BGM.set('violin2', 'volume', (M.DP == -1 and GAME.ultimateChallenge or M.DP == 2) and 1 or 0, .26)
+        BGM.set('rev', 'volume', GAME.ultimateChallenge and 1 or revMode and (M.DP ~= 0 and .5 or .7) or uneasyMusic and MATH.max(MATH.min(modifiedZP, 1),0) or 0, revMode and 1.6 or 2.6)
     elseif BgmPlaying == 'f1' then
         local revMode = mode == 'f1r' or RevMusicMode() or GAME.forceRev
         BGM.set('f1', 'volume', 1)
@@ -2249,20 +2318,21 @@ end
 local uVLpool = {}
 function UltraVlCheck(id, auto)
     uVLpool[id] = (uVLpool[id] or 0) + (auto and 3.55 or 1)
+    local ultimateChallengeMod = GAME.ultimateChallenge and (1 + (M.DP == 0 and ((GAME.startingHealth-GAME.life)/GAME.startingHealth * 2) or ((GAME.startingHealth*2-(GAME.life+GAME.life2))/GAME.startingHealth))) or 1
     if uVLpool[id] < 3.1 then
         SFX.play('clearline', .3)
         if uVLpool[id] < 1.3 then
-            SFX.play('combo_1', .626, 0, Tone(0))
+            SFX.play('combo_1', .626, 0, Tone(0 + (GAME.enightcore and 1 or -6*ultimateChallengeMod+6)))
         elseif uVLpool[id] < 2.2 then
-            SFX.play('combo_3', .626, 0, Tone(-2))
+            SFX.play('combo_3', .626, 0, Tone(-2 + (GAME.enightcore and 1 or -6*ultimateChallengeMod+6)))
         else
-            SFX.play('combo_2', .626, 0, Tone(1))
+            SFX.play('combo_2', .626, 0, Tone(1 + (GAME.enightcore and 1 or -6*ultimateChallengeMod+6)))
         end
         return false
     end
     if not auto then
         SFX.play('clearquad', .3)
-        SFX.play('combo_4', .626, 0, Tone(0))
+        SFX.play('combo_4', .626, 0, Tone(0 + (GAME.enightcore and 1 or -6*ultimateChallengeMod+6)))
     end
     uVLpool[id] = 0
     return true
@@ -2303,6 +2373,51 @@ function Daemon_Slow()
         TASK.yieldT(.6)
     end
 end
+RAINBOWFLASH = false
+
+function ModifiedBPM()
+    if BGM.tell() < 0.1 then MusicBPM = 1 end
+    local bpm = BgmData[BgmPlaying].bpm
+    bpmModifier = 1
+    if GAME.nightcore then 
+        bpm = bpm * 2
+        bpmModifier = bpmModifier * 2
+    end
+    if GAME.enightcore then 
+        bpm = bpm * 2
+        bpmModifier = bpmModifier * 2
+    end
+    if GAME.slowmo then 
+        bpm = bpm / 2
+        bpmModifier = bpmModifier / 2
+    end
+    if GAME.eslowmo then
+        bpm = bpm * 0.70711
+        bpmModifier = bpmModifier * 0.70711
+    end
+    if GAME.mod.GV == -1 then
+        bpm = bpm * 0.70711
+        bpmModifier = bpmModifier * 0.70711
+    elseif GAME.mod.GV == 1 then
+        bpm = bpm * 1.05946
+        bpmModifier = bpmModifier * 0.70711
+    elseif GAME.mod.GV == 2 then
+        local mult = URM and 1.18921 or 1.12246
+        bpm = bpm * mult
+        bpmModifier = bpmModifier * mult
+    end
+    if GAME.uneasyMode then 
+        bpm = bpm * 1.01455 
+        bpmModifier = bpmModifier * 1.01455
+    end
+    if GAME.ultimateChallenge then
+        bpm = bpm / 2
+        bpmModifier = bpmModifier / 2
+    end
+    return bpm, bpmModifier
+end
+
+
 
 function Daemon_Fast()
     local max = math.max
@@ -2319,6 +2434,7 @@ function Daemon_Fast()
 
     local t1 = -.1
     local t = 0
+    local beatS, beatE = 0, 0
     while true do
         if BgmPlaying then
             local bar = 2 * 60 / BgmData[BgmPlaying].bpm * 4
@@ -2339,13 +2455,28 @@ function Daemon_Fast()
             if T > t1 + 2 * 60 / BgmData[BgmPlaying].bpm then
                 t1 = T
                 if M.MS == 0 then
-                    for i = 1, deckSize do Cards[i].visY = 0 end
+                    for i = 1, deckSize do Cards[i].dy_ms = 0 end
                 elseif URM and M.MS == 2 then
-                    for i = 1, deckSize do Cards[i].visY = math.random(-42, 42) end
+                    for i = 1, deckSize do Cards[i].dy_ms = math.random(-42, 42) end
                 else
-                    for i = 1, deckSize do Cards[i].visY = M.MS * math.random(-4, 4) end
+                    for i = 1, deckSize do Cards[i].dy_ms = M.MS * math.random(-4, 4) end
                 end
                 GAME.refreshLayout()
+            end
+            if BGM.tell() < beatS then
+                beatS, beatE = 0, 0
+            end
+            local newBeat
+            while BGM.tell() > beatE do
+                beatS = beatE
+                beatE = beatS + 60 / BgmData[BgmPlaying].bpm
+                newBeat = true
+            end
+             -- Ultimate Challenge spinning
+            if newBeat and (GAME.ultimateChallenge or GAME.peasantRevolution) and not GAME.playing then
+                if GAME.ultimateChallenge then
+                    if (2 * T / bar % 1) < 0.1 then Cards[1]:spin() end
+                end
             end
 
             -- BGM time control
@@ -2451,8 +2582,19 @@ function Daemon_Fast()
             l[1] = lastColor
             TEXTS.endFloor:set(l)
         end
+            -- Ultimate Challenge rainbow text
+        if GAME.ultimateChallenge and TASK.lock('ultimateChallengeScroll', .05) then
+            local l = GAME.ultimateChallengeComboName
+            local lastColor = l[#l - 1]
+            for i = #l - 1, 1, -2 do
+                l[i] = l[i - 2]
+            end
+            l[1] = lastColor
+            TEXTS.mod:set(l)
+        end
     end
 end
+
 
 require 'module/initialize'
 
@@ -2484,3 +2626,5 @@ TASK.new(function()
         SFX.play(s)
     end
 end)
+-- If Easy Names active, set START button to BEGIN
+if CONF.easyName then SCN.scenes.tower.widgetList.start.text = 'BEGIN' end

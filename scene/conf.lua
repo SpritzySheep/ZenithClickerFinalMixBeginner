@@ -7,7 +7,7 @@ local scene = {}
 -- 3. Album
 -- 4. ZCEM
 local page = 1
-local maxPage = 5
+local maxPage = 6
 local uidList = {} ---@type ({uid: string, modTime?: string} | false)[]
 
 local anonUser
@@ -513,12 +513,12 @@ function scene.draw()
     -- Panel
     gc_replaceTransform(SCR.xOy)
     gc.translate(baseX, baseY)
-    if bpmMode and (page == 3 or page == 4) then
+    if bpmMode and (page == 7 or page == 8) then
         local dy = MATH.clamp(6 * math.sin(playTime / beatLen * 3.1416), -2.6, 2.6)
         gc.translate(0, dy)
         SCN.curScroll = -dy
     end
-    gc_setColor(page == 4 and ZCEMclr.D or clr.D)
+    gc_setColor(page == 5 and ZCEMclr.D or page == 6 and FMixclr.D or clr.D)
     if GAME.eglassCard then
         local speedMod = ((GAME.enightcore or GAME.nightcore) and 2 or 1) * (GAME.eslowmo and 0.75 or 1) * (GAME.slowmo and 0.5 or 1)
         gc_setColor(bgmColors[BgmPlaying] or clr.LT)
@@ -854,36 +854,40 @@ function scene.draw()
             gc_mRect('fill', len * BgmNeedSkip[2] / playingBgmLength, 48, 2, 9)
         end
         gc_ucs_back()
+        elseif page == 4 then
+            drawSliderComponents(180, "CURSOR SIZE", "SMALL", "LARGE", CONF.cursorSize)
+            drawSliderComponents(580, "3D  ROTATION  TILT", "PLAIN", "TILT", CONF.rot3D_tilt)
+            drawSliderComponents(660, "3D  ROTATION  FOCAL", "FAR", "CLOSE", CONF.rot3D_focal)
     end
 
     -- Top bar & title
     gc_replaceTransform(SCR.xOy_u)
-    gc_setColor(page == 4 and ZCEMclr.D or clr.D)
+    gc_setColor(page == 5 and ZCEMclr.D or page==6 and FMixclr.D or clr.D)
     gc_setAlpha(GAME.einvisUI and 0.626 or 1)
     gc_rectangle('fill', -1300, 0, 2600, 70)
-    gc_setColor(page == 4 and ZCEMclr.L or clr.L)
+    gc_setColor(page == 5 and ZCEMclr.L or page==6 and FMixclr.L  or clr.L)
     gc_setAlpha(GAME.einvisUI and 0.262 or .626)
     gc_rectangle('fill', -1300, 70, 2600, 3)
     gc_replaceTransform(SCR.xOy_ul)
-    gc_setColor(page == 4 and ZCEMclr.L or clr.L)
+    gc_setColor(page == 5 and ZCEMclr.L or page == 6 and FMixclr.L or clr.L)
     gc_setAlpha(GAME.einvisUI and 0.626 or 1)
     FONT.set(50)
     if GAME.anyRev then
-        gc_print(page == 4 and "ZCEM SETTINGS" or page == 5 and "MOUSE MIX CONFIGURATION" or "CONFIG", 15, 68, 0, 1, -1)
+        gc_print(page == 5 and "ZCEM SETTINGS" or page == 6 and "MOUSE MIX CONFIGURATION" or "CONFIG", 15, 68, 0, 1, -1)
     else
-        gc_print(page == 4 and "ZCEM SETTINGS" or page == 5 and "MOUSE MIX CONFIGURATION" or "CONFIG", 15, 0)
+        gc_print(page == 5 and "ZCEM SETTINGS" or page == 6 and "MOUSE MIX CONFIGURATION" or "CONFIG", 15, 0)
     end
 
     -- Bottom bar & text
     gc_replaceTransform(SCR.xOy_d)
-    gc_setColor(page == 4 and ZCEMclr.D or page==5 and FMixclr.D or clr.D)
+    gc_setColor(page == 5 and ZCEMclr.D or page==6 and FMixclr.D or clr.D)
     gc_setAlpha(GAME.einvisUI and 0.626 or 1)
     gc_rectangle('fill', -1300, 0, 2600, -50)
-    gc_setColor(page == 4 and ZCEMclr.L or page==5 and FMixclr.L or clr.L)
+    gc_setColor(page == 5 and ZCEMclr.L or page==6 and FMixclr.L or clr.L)
     gc_setAlpha(GAME.einvisUI and 0.262 or .626)
     gc_rectangle('fill', -1300, -50, 2600, -3)
     gc_replaceTransform(SCR.xOy_dl)
-    gc_setColor(page == 4 and ZCEMclr.L or page==5 and FMixclr.L or clr.L)
+    gc_setColor(page == 5 and ZCEMclr.L or page==6 and FMixclr.L or clr.L)
     gc_setAlpha(GAME.einvisUI and 0.626 or 1)
     FONT.set(30)
     gc_print("TWEAK YOUR SETTINGS FOR A BETTER " .. (page == 4 and "MODDED" or page == 5 and "MOUSE" or "CLICKING") .. " EXPERIENCE", 15, -45, 0, .85, 1)
@@ -935,7 +939,7 @@ function scene.overDraw()
         beatLen = 60 / BgmData[BgmPlaying].bpm
         dy = MATH.clamp(6 * math.sin(playTime / beatLen * 3.1416), -2.6, 2.6)
     end
-    if page == 4 then
+    if page == 5 then
         if bpmMode then
             local bpmString = "BPM: "..tostring(MATH.floor(bpm*100)/100)
             gc_setColor(BgmPlaying ~= 'f0' and bgmColors[BgmPlaying] or ZCEMclr.LT)
@@ -966,7 +970,7 @@ function scene.overDraw()
             GAME.refreshCurrentCombo()
         end
     end
-    if page == 5 then
+    if page == 6 then
         local text_code = "CONFIGURATION"
         gc_setColor(COLOR.lV)
         FONT.set(65)
@@ -1060,7 +1064,7 @@ local page1 = {
     WIDGET.new { -- card brightness
         type = 'slider',
         x = baseX + 240 + 85, y = videoY + 60, w = 400,
-        axis = { 80, 100, 5 },
+        axis = { 0, 100, 1 },
         frameColor = 'dD', fillColor = clr.D,
         disp = function() return CONF.cardBrightness end,
         code = function(value) CONF.cardBrightness = value end,
@@ -1069,7 +1073,7 @@ local page1 = {
     WIDGET.new { -- bg brightness
         type = 'slider',
         x = baseX + 240 + 85, y = videoY + 140, w = 400,
-        axis = { 30, 80, 10 },
+        axis = { 0, 100, 1 },
         frameColor = 'dD', fillColor = clr.D,
         disp = function() return CONF.bgBrightness end,
         code = function(value) CONF.bgBrightness = value end,
@@ -1795,8 +1799,54 @@ albumBtn {
  --   visibleFunc = function() return page == 3 and ACHV.programmer_gamer and ACHV.programmer_gamer >= 1650 end,
 --}
 
--- Page 4
 local page4 = {
+    -- Page 4
+    WIDGET.new { -- Cursor
+        type = 'text', alignX = 'left',
+        text = "CURSOR",
+        color = clr.T,
+        fontSize = 50,
+        x = baseX + 30, y = baseY + 110,
+    },
+    WIDGET.new { -- cursor size
+        name = 'cursorSize', type = 'slider',
+        x = baseX + 240 + 85, y = baseY + 180, w = 400,
+        axis = { 50, 500, 5 },
+        frameColor = 'dD', fillColor = clr.D,
+        disp = function() return CONF.cursorSize end,
+        code = function(value) CONF.cursorSize = value end,
+        sound_drag = 'rotate',
+    },
+    WIDGET.new { -- Card
+        type = 'text', alignX = 'left',
+        text = "CARD",
+        color = clr.T,
+        fontSize = 50,
+        x = baseX + 30, y = baseY + 500,
+    },
+    WIDGET.new { -- 3D rotation tilt
+        name = 'rot3D_tilt', type = 'slider',
+        x = baseX + 240 + 85, y = baseY + 580, w = 400,
+        axis = { 0, 100, 5 },
+        frameColor = 'dD', fillColor = clr.D,
+        disp = function() return CONF.rot3D_tilt end,
+        code = function(value) CONF.rot3D_tilt = value end,
+        sound_drag = 'rotate',
+    },
+    WIDGET.new { -- 3D rotation focal
+        name = 'rot3D_focal', type = 'slider',
+        x = baseX + 240 + 85, y = baseY + 660, w = 400,
+        axis = { 0, 100, 5 },
+        frameColor = 'dD', fillColor = clr.D,
+        disp = function() return CONF.rot3D_focal end,
+        code = function(value) CONF.rot3D_focal = value end,
+        sound_drag = 'rotate',
+        visibleFunc = function() return page == 4 and not CONF.classicMode end,
+    },
+}
+
+-- Page 5
+local page5 = {
     WIDGET.new { -- Game Play
         name = 'gameplay', type = 'button', 
         x = baseX + 220, y = baseY + 60, w = 410, h = 70,
@@ -2250,8 +2300,8 @@ local page4 = {
     },
 }
 
--- Page 5
-local page5 = {
+-- Page 6
+local page6 = {
     WIDGET.new { -- AP Bonus
         name = 'achbonus', type = 'checkBox',
         fillColor = COLOR.dV,
@@ -2577,6 +2627,7 @@ for _, W in next, page2 do W.visibleFunc = W.visibleFunc or pageVisFunc[2] end
 for _, W in next, page3 do W.visibleFunc = W.visibleFunc or pageVisFunc[3] end
 for _, W in next, page4 do W.visibleFunc = W.visibleFunc or pageVisFunc[4] end
 for _, W in next, page5 do W.visibleFunc = W.visibleFunc or pageVisFunc[5] end
+for _, W in next, page6 do W.visibleFunc = W.visibleFunc or pageVisFunc[6] end
 
 -- Tabs
 local tab = {
@@ -2609,27 +2660,37 @@ local tab = {
         onClick = function() love.keypressed('3') end,
     },
     WIDGET.new {
-        name = 'zcem', type = 'button',
+        name = 'disp', type = 'button',
         pos = { 1, 0 }, x = -60, y = 410, w = 160, h = 60,
-        color = 'DG',
+        color = { COLOR.HEX '383838' },
         sound_hover = 'menutap',
-        fontSize = 30, text = "ZCEM   ", textColor = { .15, .75, .15 },
+        fontSize = 30, text = "DISP   ", textColor = 'DL',
         onPress = function() love.keypressed('4') end,
         onClick = function() love.keyreleased('4') end,
     },
     WIDGET.new {
-        name = 'fmix', type = 'button',
+        name = 'zcem', type = 'button',
         pos = { 1, 0 }, x = -60, y = 500, w = 160, h = 60,
+        color = 'DG',
+        sound_hover = 'menutap',
+        fontSize = 30, text = "ZCEM   ", textColor = { .15, .75, .15 },
+        onPress = function() love.keypressed('5') end,
+        onClick = function() love.keyreleased('5') end,
+    },
+    WIDGET.new {
+        name = 'fmix', type = 'button',
+        pos = { 1, 0 }, x = -60, y = 590, w = 160, h = 60,
         color = 'DV',
         sound_hover = 'menutap',
         fontSize = 30, text = "MOUSE   ", textColor = { .45, .15, .75 },
-        onPress = function() love.keypressed('5') end,
-        onClick = function() love.keyreleased('5') end,
+        onPress = function() love.keypressed('6') end,
+        onClick = function() love.keyreleased('6') end,
     },
 }
 
 for _, W in next, page1 do if W.type == 'button' or W.type == 'checkBox' then W.sound_hover, W.sound_release = 'menutap', 'menuclick' end end
 for _, W in next, page2 do if W.type == 'button' or W.type == 'checkBox' then W.sound_hover, W.sound_release = 'menutap', 'menuclick' end end
+for _, W in next, page4 do if W.type == 'button' or W.type == 'checkBox' then W.sound_hover, W.sound_release = 'menutap', 'menuclick' end end
 for _, W in next, page3 do if W.type == 'button' or W.type == 'checkBox' then W.sound_hover = 'menutap' end end -- Album buttons should be quiet
 
 scene.widgetList = {}
@@ -2638,6 +2699,7 @@ TABLE.append(scene.widgetList, page2)
 TABLE.append(scene.widgetList, page3)
 TABLE.append(scene.widgetList, page4)
 TABLE.append(scene.widgetList, page5)
+TABLE.append(scene.widgetList, page6)
 TABLE.append(scene.widgetList, tab)
 
 return scene
