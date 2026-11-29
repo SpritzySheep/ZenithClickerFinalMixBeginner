@@ -4093,7 +4093,7 @@ function GAME.start()
     GAME.refreshLifeState()
 
         -- Bump floor from 0 to 1 & initialize some variables related to floor
-    GAME.upFloor()
+    --GAME.upFloor()
 
     -- Generate quests
     TABLE.clear(GAME.quests)
@@ -5017,14 +5017,14 @@ end
 end
 
 local questStyle = {
-    { k = 2.0, y = 170,  a = 1.0 },
-    { k = 1.0, y = 90, a = 0.8 },
-    { k = 0.5, y = 50, a = 0.5 },
+    { k = 1.4, y = 175, a = 1 },
+    { k = 1.1, y = 95,  a = .8 },
+    { k = 0.9, y = 30,  a = .5 },
 }
 local questStyleDP = {
-    { k = 2.0, y = 170,  a = 1.0 },
-    { k = 1.5, y = 70, a = 1.0 },
-    { k = 0.5, y = 20, a = 0.7 },
+    { k = 1.4,  y = 175, a = 1 },
+    { k = 1.3,  y = 95,  a = 1 },
+    { k = 0.85, y = 30,  a = .7 },
 }
 
 ---Submits timed achievements if its combo is active

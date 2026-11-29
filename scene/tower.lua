@@ -700,6 +700,7 @@ function scene.update(dt)
     GAME.lifeShow = expApproach(GAME.lifeShow, GAME.life, dt * 10)
     GAME.lifeShow2 = expApproach(GAME.lifeShow2, GAME.life2, dt * 10)
     GAME.bgH = expApproach(GAME.bgH, GAME.height, dt * 2.6)
+    GAME.bgH = GAME.height
     if DeckPress > 0 then
         DeckPress = DeckPress - dt
     end
@@ -1109,7 +1110,7 @@ end
         end
 end
     if not GAME.invisUI then
-        local panelH = 697 + GAME.uiHide * (420 + GAME.height / 6.2)
+        local panelH = 697 + GAME.uiHide
         -- Card Panel
         gc_replaceTransform(SCR.xOy)
         gc_translate(0, DeckPress)
@@ -1227,6 +1228,8 @@ function scene.overDraw()
     local eTAlpha = GAME.einvisUI and 5 or 1
     local xShift = 0
     if GAME.zenithTraveler then return end
+    --gc_setColor(0,0,0,0.5)
+        --gc_rectangle('fill', -200, 600, 2000, 4000)
 
     gc_translate(0, DeckPress)
 
@@ -1386,8 +1389,7 @@ function scene.overDraw()
         gc_mDraw(TEXTS.mod, 800, 396, 0, min(1, 760 / TEXTS.mod:getWidth()))
     end
 
-    gc_setColor(COLOR.D)
-        gc_rectangle('fill', -200, 600, 2000, 4000)
+    
 
     if GAME.playing then
         if not GAME.invisUI then

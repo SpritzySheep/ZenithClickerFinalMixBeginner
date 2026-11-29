@@ -1063,16 +1063,18 @@ function Card:draw()
             gc_setColor(1, 1, 1)
         end
 
-        FONT.set(50)
+        --FONT.set(50)
+        GC.translate(0, 74)
         if faceUp then
-            GC.scale(2.6)
+            GC.scale(5)
             GC.mStr(self.id, 0, -42)
-            GC.scale(1 / 2.6)
+            GC.scale(1 / 5)
         else
-            GC.scale(2)
-            GC.mStr("TETR.IO", 0, -42)
-            GC.scale(1 / 2)
+            GC.scale(-4, 4)
+            GC.mStr("MOUSE", 0, -42)
+            GC.scale(1 / 4)
         end
+        GC.translate(0, -74)
     end
 
     -- Rev Throb
