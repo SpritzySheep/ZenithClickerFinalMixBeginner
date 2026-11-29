@@ -2,7 +2,7 @@
 local scene = {}
 
 local maskAlpha, cardShow
-local card = GC.newCanvas(7250, 6440)
+local card = GC.newCanvas(2250, 1440)
 local totalBadges = 50
 local wreaths = 0
 local aCR = 0
@@ -262,7 +262,6 @@ function RefreshProfile()
     GC.setCanvas(setup)
     GC.origin()
     GC.clear(pnlColor[1], pnlColor[2], pnlColor[3], 0)
-    GC.ucs_move(2500, 2500)
 
     -- Banner
     GC.setColor(.42, .42, .42)
@@ -308,7 +307,7 @@ function RefreshProfile()
     GC.stc_rect(2650-1440, 300, 164000, 164000, 0)
     GC.draw(avatar, 2650-1440, 300, 0, 1040 / math.min(avatar:getDimensions()))
     else
-        GC.stc_rect(-50000, -50000, 164000, 164000, 0)
+        GC.stc_rect(0, 0, 3000, 3000, 0)
         GC.draw(avatar, 0, 0, 0, 0.5)
     end
     GC.stc_stop()
