@@ -194,6 +194,8 @@ local function calculateRating()
     if cr >= 1800e3 then IssueSecret('infinity_17', true) end
     if cr >= 1850e3 then IssueSecret('infinity_18', true) end
     if cr >= 1900e3 then IssueSecret('infinity_19', true) end
+    if cr >= 1950e3 then IssueSecret('infinity_20', true) end
+    if cr >= 2000e3 then IssueSecret('eternity', true) end
 
     local levelBadgeCount = 80
     for lev = 1, levelBadgeCount do
@@ -405,6 +407,7 @@ function RefreshProfile()
     GC.print("CHAKRA ESCENCE", 7, 2, 0, .8)
     -- Number
     t30:set(
+        rating >= 2e6 and "ETERNITY" or
         rating >= 1e6 and "INFINITY" or
         rating >= 500000 and "FINITY" or
         rating >= 100000 and "TRANSCENSION" or
@@ -433,7 +436,7 @@ function RefreshProfile()
         MATH.clamp(math.ceil(rating / 2000), 1, 75)
     local rankIcon = TEXTURE.stat.rank[rank]
     if rating >= 120000 then 
-        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 178)
+        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 188)
         rankIcon = TEXTURE.stat.upperRank[rank]
      end
     GC.setColor(1, 1, 1)

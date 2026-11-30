@@ -39,25 +39,26 @@ GravityTimer = {
 
 PieceData = {
      { id = 'nightcore', text = { COLOR.lR, "Z" }, piece = { COLOR.lR, CHAR.brik.Z },  popup = { COLOR.lR, "Z - Nightcore" } },
+     { id = 'fastLeak',  text = { COLOR.lO, "L" }, piece = { COLOR.lO, CHAR.brik.L },  popup = { COLOR.lO, "L - Fast Leak" } },
+     { id = 'invisCard', text = { COLOR.lY, "O" }, piece = { COLOR.lY, CHAR.brik.O },  popup = { COLOR.lY, "O - Invisible Card" } },
     { id = 'slowmo',    text = { COLOR.lG, "S" }, piece = { COLOR.lG, CHAR.brik.S },  popup = { COLOR.lG, "S - Sloooooow-mo" } },
-    { id = 'glassCard', text = { COLOR.lB, "J" }, piece = { COLOR.lB, CHAR.brik.J },  popup = { COLOR.lB, "J - Glass Card" } },
-    { id = 'fastLeak',  text = { COLOR.lO, "L" }, piece = { COLOR.lO, CHAR.brik.L },  popup = { COLOR.lO, "L - Fast Leak" } },
-    { id = 'invisUI',   text = { COLOR.lM, "T" }, piece = { COLOR.lM, CHAR.brik.T },  popup = { COLOR.lM, "T - Invisible UI" } },
-    { id = 'invisCard', text = { COLOR.lY, "O" }, piece = { COLOR.lY, CHAR.brik.O },  popup = { COLOR.lY, "O - Invisible Card" } },
     { id = 'closeCard', text = { COLOR.lC, "I" }, piece = { COLOR.lC, CHAR.brik.I },  popup = { COLOR.lC, "I - Close Card" } },
+    { id = 'glassCard', text = { COLOR.lB, "J" }, piece = { COLOR.lB, CHAR.brik.J },  popup = { COLOR.lB, "J - Glass Card" } },
+    { id = 'invisUI',   text = { COLOR.lM, "T" }, piece = { COLOR.lM, CHAR.brik.T },  popup = { COLOR.lM, "T - Invisible UI" } },
         -- Mouse Mix
     { id = 'big', text = { COLOR.A, "F", }, piece = { COLOR.A, CHAR.brik.F }, popup = { COLOR.A, "F - Big Card" } },
+    { id = 'small', text = { COLOR.G, "E", }, piece = { COLOR.G, CHAR.brik.E }, popup = { COLOR.G, "E - Small Card" } },
     { id = 'crit', text = { COLOR.R, "X", }, piece = { COLOR.R, CHAR.brik.X }, popup = { COLOR.R, "X - Critical" } },
     { id = 'rando', text = { COLOR.lO, "W", }, piece = { COLOR.lO, CHAR.brik.W }, popup = { COLOR.lO, "W - Random Spread" } },
     { id = 'noLeak', text = { COLOR.LC, "2", }, piece = { COLOR.LC, CHAR.brik.I2 }, popup = { COLOR.LC, "2 - No Leak" } },
         -- Trevor Smithy
     { id = 'enightcore', text = { COLOR.lR, "eZ", }, piece = { COLOR.lR, CHAR.brik.C }, popup = { COLOR.lR, "eZ - Nightcore+" } },
-    { id = 'eslowmo',    text = { COLOR.lG, "eS", }, piece = { COLOR.lG, CHAR.brik.C }, popup = { COLOR.lG, "eS - Slow-mo+" } },
-    { id = 'eglassCard', text = { COLOR.lB, "eJ", }, piece = { COLOR.lB, CHAR.brik.C }, popup = { COLOR.lB, "eJ - Glass Card+" } },
     { id = 'efastLeak',  text = { COLOR.lO, "eL", }, piece = { COLOR.lO, CHAR.brik.C }, popup = { COLOR.lO, "eL - Slow Leak" } },
-    { id = 'einvisUI',   text = { COLOR.lM, "eT", }, piece = { COLOR.lM, CHAR.brik.C }, popup = { COLOR.lM, "eT - Transparent UI" } },
     { id = 'einvisCard', text = { COLOR.lY, "eO", }, piece = { COLOR.lY, CHAR.brik.C }, popup = { COLOR.lY, "eO - Transparent Card" } },
+    { id = 'eslowmo',    text = { COLOR.lG, "eS", }, piece = { COLOR.lG, CHAR.brik.C }, popup = { COLOR.lG, "eS - Slow-mo+" } },
     { id = 'ecloseCard', text = { COLOR.lC, "eI", }, piece = { COLOR.lC, CHAR.brik.I3 }, popup = { COLOR.lC, "eI - Closer Card" } },
+    { id = 'eglassCard', text = { COLOR.lB, "eJ", }, piece = { COLOR.lB, CHAR.brik.C }, popup = { COLOR.lB, "eJ - Glass Card+" } },
+    { id = 'einvisUI',   text = { COLOR.lM, "eT", }, piece = { COLOR.lM, CHAR.brik.C }, popup = { COLOR.lM, "eT - Transparent UI" } },
     --
     { id = 'allclear',  text = { COLOR.LL, "-" }, piece = { COLOR.LL, CHAR.brik.O1 }, popup = { COLOR.LL, "All Clear" } },
 }

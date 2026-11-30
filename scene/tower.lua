@@ -64,7 +64,7 @@ local function MouseOnCard(x, y)
         if cid > 0 then return cid end
     else
         for i = 1, #Cards do
-            if Cards[i]:mouseOn(x, y) then
+            if Cards[i]:mouseOn(x*((GAME.big and 1.3 or 1)*(GAME.small and 0.75 or 1)), y*((GAME.big and 1.3 or 1)*(GAME.small and 0.75 or 1))) then
                 return i
             end
         end
@@ -1954,9 +1954,7 @@ function scene.overDraw()
         -- Cards
         gc_replaceTransform(SCR.xOy)
         gc_setColor(1, 1, 1)
-        if GAME.big then gc_scale(1.3)
-            gc_translate(-185,-170)
-        end
+        
         if FloatOnCard then
             for i = #Cards, 1, -1 do
                 if i ~= FloatOnCard then Cards[i]:draw() end

@@ -372,6 +372,8 @@ local d = {
     {id = 'infinity_17',name = "Infinity_17",desc = "Gathered 1,800k Chakra Escence",},
     {id = 'infinity_18',name = "Infinity_18",desc = "Gathered 1,850k Chakra Escence",},
     {id = 'infinity_19',name = "Infinity_19",desc = "Gathered 1,900k Chakra Escence",},
+    {id = 'infinity_20',name = "Infinity_20",desc = "Gathered 1,950k Chakra Escence",},
+    {id = 'eternity',name = "Eternity",desc = "Gathered 2,000k Chakra Escence",},
 }
 
 for i = 1, #d do

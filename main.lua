@@ -327,6 +327,8 @@ TEXTURE = {
             assets 'rank/nu_06.png', assets 'rank/nu_07.png', assets 'rank/nu_08.png', assets 'rank/nu_09.png', assets 'rank/nu_10.png',
             assets 'rank/xi_01.png', assets 'rank/xi_02.png', assets 'rank/xi_03.png', assets 'rank/xi_04.png', assets 'rank/xi_05.png',
             assets 'rank/xi_06.png', assets 'rank/xi_07.png', assets 'rank/xi_08.png', assets 'rank/xi_09.png', assets 'rank/xi_10.png',
+            assets 'rank/omicron_01.png', assets 'rank/omicron_02.png', assets 'rank/omicron_03.png', assets 'rank/omicron_04.png', assets 'rank/omicron_05.png',
+            assets 'rank/omicron_06.png', assets 'rank/omicron_07.png', assets 'rank/omicron_08.png', assets 'rank/omicron_09.png', assets 'rank/omicron_10.png',
         },
         badges = (function()
             local list = love.filesystem.getDirectoryItems('assets/badges')

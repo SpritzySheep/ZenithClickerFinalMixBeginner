@@ -233,6 +233,7 @@ local GAME = {
     crit = false,
     rando = false,
     noLeak = STAT.MouseGirl and true or false,
+    small = false,
     -- Trevor Smithy
     enightcore = false,
     eslowmo = false,
@@ -351,6 +352,12 @@ local CD = Cards
 
 function GAME.ultrafyComboName(n)
     return n:sub(1, 1) == '"' and '"ULTRA ' .. n:sub(n:sub(2, 4) == "THE" and 6 or 2) or "ULTRA " .. n
+end
+function GAME.criticalfyComboName(n)
+    return n:sub(1, 1) == '"' and '"CRITICAL ' .. n:sub(n:sub(2, 4) == "THE" and 6 or 2) or "CRITICAL " .. n
+end
+function GAME.finalfyComboName(n)
+    return n:sub(1, 1) == '"' and '"FINAL ' .. n:sub(n:sub(2, 4) == "THE" and 6 or 2) or "FINAL " .. n
 end
 
 if GAME.crit then
@@ -2342,8 +2349,14 @@ function GAME.refreshRPC()
         if #hand > 0 then
             local comboName = GAME.getComboName(hand, 'rpc')
            if not GAME.einvisUI then stateStr = stateStr .. " - " end
-            if GAME.anyUltra then
+            if GAME.anyUltra and not (GAME.crit) then
                 comboName = GAME.ultrafyComboName(comboName)
+            end
+            if GAME.crit and not (GAME.anyUltra) then
+                comboName = GAME.criticalfyComboName(comboName)
+            end
+            if GAME.crit and GAME.anyUltra then
+                comboName = GAME.finalfyComboName(comboName)
             end
             local secretComboName = GAME.secretComboName(table.concat(TABLE.sort(hand)))
             if secretComboName then comboName = secretComboName end
@@ -2558,16 +2571,22 @@ function GAME.refreshCurrentCombo()
     local hand = GAME.getHand(not GAME.playing)
     local comboName = GAME.getComboName(hand, 'button')
     local bathWater
-    if not GAME.playing and GAME.anyUltra and #hand > 0 then
+    if not GAME.playing and GAME.anyUltra and #hand > 0 and not (GAME.crit) then
         comboName = GAME.ultrafyComboName(comboName)
     end
+    if not GAME.playing and GAME.crit and not (GAME.anyUltra) then
+                comboName = GAME.criticalfyComboName(comboName)
+            end
+            if not GAME.playing and GAME.crit and GAME.anyUltra and #hand > 0 then
+                comboName = GAME.finalfyComboName(comboName)
+            end
     -- Trevor Smithy
     local secretComboName
     if not GAME.playing then 
         bathWater = GAME.getBathWater(hand)
         secretComboName = GAME.secretComboName(table.concat(TABLE.sort(hand)))
         if bathWater and comboName:count('"') ~= 2 then 
-            comboName = GAME.anyUltra and #hand > 0 and M.DP ~= 2 and M.EX ~= 2 and GAME.ultrafyComboName(bathWater) or bathWater 
+            comboName = GAME.crit and GAME.anyUltra and #hand > 0 and M.DP ~= 2 and M.EX ~= 2 and GAME.finalfyComboName(bathWater) or GAME.crit and not (GAME.anyUltra) and #hand > 0 and M.DP ~= 2 and M.EX ~= 2 and GAME.criticalfyComboName(bathWater) or GAME.anyUltra and not (GAME.crit) and #hand > 0 and M.DP ~= 2 and M.EX ~= 2 and GAME.ultrafyComboName(bathWater) or bathWater 
         end
         if secretComboName then comboName = secretComboName end
         GAME.smithyMode = (table.concat(TABLE.sort(hand)) == 'eASeEXeVL') 

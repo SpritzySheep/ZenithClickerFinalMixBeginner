@@ -669,7 +669,7 @@ function Card:draw()
     local rot3D = self.r_3d + self.r_3d_in
     local faceUp
     local finalRot = playing and self.r_2d_shake or self.r_2d_rev + self.r_2d_shake
-    local finalSize = self == CD[FloatOnCard] and M.EX > 0 and love.mouse.isDown(1, 2) and .9 * self.size or self.size
+    local finalSize = self == CD[FloatOnCard] and M.EX > 0 and love.mouse.isDown(1, 2) and .9 * self.size or self.size * ((GAME.big and 1.3 or 1)*(GAME.small and 0.75 or 1))
     local glass = (GAME.glassCard or GAME.eglassCard)
     local steadfast = GAME.glassCard
     local transparentCard = GAME.einvisCard

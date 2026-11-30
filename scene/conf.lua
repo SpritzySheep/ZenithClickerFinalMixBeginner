@@ -269,11 +269,11 @@ end
 
 -- ZCEM Trevor Smithy
 local function anyPieceActive()
-    return GAME.nightcore or GAME.enightcore or GAME.slowmo or GAME.eslowmo or GAME.glassCard or GAME.eglassCard or GAME.fastLeak or GAME.efastLeak or GAME.invisUI or GAME.einvisUI or GAME.invisCard or GAME.einvisCard or GAME.closeCard or GAME.ecloseCard or GAME.big or GAME.crit or GAME.rando or GAME.noLeak
+    return GAME.nightcore or GAME.enightcore or GAME.slowmo or GAME.eslowmo or GAME.glassCard or GAME.eglassCard or GAME.fastLeak or GAME.efastLeak or GAME.invisUI or GAME.einvisUI or GAME.invisCard or GAME.einvisCard or GAME.closeCard or GAME.ecloseCard or GAME.big or GAME.crit or GAME.rando or GAME.noLeak or GAME.small
 end
 
 local function countPiecesActive()
-    return (GAME.nightcore and 1 or 0) + (GAME.enightcore and 1 or 0) + (GAME.slowmo and 1 or 0) + (GAME.eslowmo and 1 or 0) + (GAME.glassCard and 1 or 0) + (GAME.eglassCard and 1 or 0) + (GAME.fastLeak and 1 or 0) + (GAME.efastLeak and 1 or 0) + (GAME.invisUI and 1 or 0) + (GAME.einvisUI and 1 or 0) + (GAME.invisCard and 1 or 0) + (GAME.einvisCard and 1 or 0) + (GAME.closeCard and 1 or 0) + (GAME.big and 1 or 0) + (GAME.crit and 1 or 0) + (GAME.rando and 1 or 0) + (GAME.noLeak and 1 or 0)
+    return (GAME.nightcore and 1 or 0) + (GAME.enightcore and 1 or 0) + (GAME.slowmo and 1 or 0) + (GAME.eslowmo and 1 or 0) + (GAME.glassCard and 1 or 0) + (GAME.eglassCard and 1 or 0) + (GAME.fastLeak and 1 or 0) + (GAME.efastLeak and 1 or 0) + (GAME.invisUI and 1 or 0) + (GAME.einvisUI and 1 or 0) + (GAME.invisCard and 1 or 0) + (GAME.einvisCard and 1 or 0) + (GAME.closeCard and 1 or 0) + (GAME.big and 1 or 0) + (GAME.crit and 1 or 0) + (GAME.rando and 1 or 0) + (GAME.noLeak and 1 or 0) + (GAME.small and 1 or 0)
 end
 
 function scene.load()
@@ -2553,12 +2553,34 @@ local page6 = {
             RefreshBGM(mode)
         end,
     },
+    WIDGET.new { -- E
+        name = 'piece_E', type = 'checkBox',
+        fillColor = COLOR.dG,
+        frameColor = COLOR.G,
+        textColor = COLOR.G, text = "E",
+        x = baseX + 130, y = baseY + 420,
+        disp = function() return GAME.small end,
+        code = function()
+            MSG.clear()
+            TASK.removeTask_code(Task_MusicEnd)
+            if not GAME.small and anyPieceActive() then 
+                SFX.play('damage_alert')
+                MSG('dark', "WARNING: MULTIPLE PIECES ENABLED DISABLES SCORING AND MAY CAUSE ISSUES. DO NOT REPORT!")
+                GAME.multiplePiecesActive = true
+            else
+                SFX.play('social_dm')
+            end
+            GAME.small = not GAME.small
+            MSG('dark', "E: " .. (GAME.small and "ON" or "OFF"))
+            RefreshBGM(mode)
+        end,
+    },
     WIDGET.new { -- X
         name = 'piece_x', type = 'checkBox',
         fillColor = COLOR.DR,
         frameColor = COLOR.dR,
         textColor = COLOR.dR, text = "X",
-        x = baseX + 130, y = baseY + 420,
+        x = baseX + 210, y = baseY + 420,
         disp = function() return GAME.crit end,
         code = function()
             MSG.clear()
@@ -2580,7 +2602,7 @@ local page6 = {
         fillColor = COLOR.LO,
         frameColor = COLOR.lO,
         textColor = COLOR.lO, text = "W",
-        x = baseX + 210, y = baseY + 420,
+        x = baseX + 290, y = baseY + 420,
         disp = function() return GAME.rando end,
         code = function()
             MSG.clear()
@@ -2602,7 +2624,7 @@ local page6 = {
         fillColor = COLOR.lC,
         frameColor = COLOR.LC,
         textColor = COLOR.LC, text = "2",
-        x = baseX + 290, y = baseY + 420,
+        x = baseX + 370, y = baseY + 420,
         disp = function() return GAME.noLeak end,
         code = function()
             MSG.clear()
