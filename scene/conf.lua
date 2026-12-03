@@ -269,11 +269,11 @@ end
 
 -- ZCEM Trevor Smithy
 local function anyPieceActive()
-    return GAME.nightcore or GAME.enightcore or GAME.slowmo or GAME.eslowmo or GAME.glassCard or GAME.eglassCard or GAME.fastLeak or GAME.efastLeak or GAME.invisUI or GAME.einvisUI or GAME.invisCard or GAME.einvisCard or GAME.closeCard or GAME.ecloseCard or GAME.big or GAME.crit or GAME.rando or GAME.noLeak or GAME.small
+    return GAME.nightcore or GAME.enightcore or GAME.slowmo or GAME.eslowmo or GAME.glassCard or GAME.eglassCard or GAME.fastLeak or GAME.efastLeak or GAME.invisUI or GAME.einvisUI or GAME.invisCard or GAME.einvisCard or GAME.closeCard or GAME.ecloseCard or GAME.big or GAME.crit or GAME.rando or GAME.noLeak or GAME.small or GAME.spin
 end
 
 local function countPiecesActive()
-    return (GAME.nightcore and 1 or 0) + (GAME.enightcore and 1 or 0) + (GAME.slowmo and 1 or 0) + (GAME.eslowmo and 1 or 0) + (GAME.glassCard and 1 or 0) + (GAME.eglassCard and 1 or 0) + (GAME.fastLeak and 1 or 0) + (GAME.efastLeak and 1 or 0) + (GAME.invisUI and 1 or 0) + (GAME.einvisUI and 1 or 0) + (GAME.invisCard and 1 or 0) + (GAME.einvisCard and 1 or 0) + (GAME.closeCard and 1 or 0) + (GAME.big and 1 or 0) + (GAME.crit and 1 or 0) + (GAME.rando and 1 or 0) + (GAME.noLeak and 1 or 0) + (GAME.small and 1 or 0)
+    return (GAME.nightcore and 1 or 0) + (GAME.enightcore and 1 or 0) + (GAME.slowmo and 1 or 0) + (GAME.eslowmo and 1 or 0) + (GAME.glassCard and 1 or 0) + (GAME.eglassCard and 1 or 0) + (GAME.fastLeak and 1 or 0) + (GAME.efastLeak and 1 or 0) + (GAME.invisUI and 1 or 0) + (GAME.einvisUI and 1 or 0) + (GAME.invisCard and 1 or 0) + (GAME.einvisCard and 1 or 0) + (GAME.closeCard and 1 or 0) + (GAME.big and 1 or 0) + (GAME.crit and 1 or 0) + (GAME.rando and 1 or 0) + (GAME.noLeak and 1 or 0) + (GAME.small and 1 or 0) + (GAME.spin and 1 or 0)
 end
 
 function scene.load()
@@ -2377,6 +2377,21 @@ local page6 = {
             SaveStat()
         end,
     },
+    WIDGET.new { -- Backrop easing
+        name = 'backEase', type = 'checkBox',
+        fillColor = COLOR.dV,
+        frameColor = COLOR.V,
+        textColor = COLOR.lV, text = "BG EASING",
+        x = baseX + 650, y = baseY + 180,
+        disp = function() return CONF.backEase end,
+        code = function()
+            MSG.clear()
+                CONF.backEase = not CONF.backEase
+                MSG('dark', (CONF.backEase and "BACKDROP EASING SET" or "BACKDROP EASING UNSET"))
+                SFX.play(CONF.backEase and 'social_online' or 'social_offline')
+            SaveStat()
+        end,
+    },
     WIDGET.new { -- Z
         name = 'piece_z', type = 'checkBox',
         fillColor = COLOR.dR,
@@ -2638,6 +2653,28 @@ local page6 = {
             end
             GAME.noLeak = not GAME.noLeak
             MSG('dark', "2: " .. (GAME.noLeak and "ON" or "OFF"))
+            RefreshBGM(mode)
+        end,
+    },
+    WIDGET.new { -- S5
+        name = 'piece_S5', type = 'checkBox',
+        fillColor = COLOR.DG,
+        frameColor = COLOR.dG,
+        textColor = COLOR.dG, text = "S5",
+        x = baseX + 450, y = baseY + 420,
+        disp = function() return GAME.spin end,
+        code = function()
+            MSG.clear()
+            TASK.removeTask_code(Task_MusicEnd)
+            if not GAME.spin and anyPieceActive() then 
+                SFX.play('damage_alert')
+                MSG('dark', "WARNING: MULTIPLE PIECES ENABLED DISABLES SCORING AND MAY CAUSE ISSUES. DO NOT REPORT!")
+                GAME.multiplePiecesActive = true
+            else
+                SFX.play('social_dm')
+            end
+            GAME.spin = not GAME.spin
+            MSG('dark', "S5: " .. (GAME.spin and "ON" or "OFF"))
             RefreshBGM(mode)
         end,
     },

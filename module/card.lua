@@ -400,11 +400,12 @@ function Card:flip()
 end
 
 function Card:spin()
-    local re = (GAME.playing or self.upright or self.easy) and 0 or 3.1416
+    local re = (GAME.spin) and (3.1416 * 2) or (GAME.playing or self.upright or self.easy) and 0 or 3.1416
+    if GAME.spin then re = (3.1416 * 2) end
     local ease = (M.IN == 1 or M.IN == -1) and 'OutInQuart' or 'OutQuart'
     local rot = ((math.abs(M.AS) + 1)) * (self.easy and -6.2832 or 6.2832)
     local duration = (GAME.slowmo and 2.6 or 1) * (M.IN == 2 and .62 or .42) * (1 + math.abs(M.AS) * .42)
-    if GAME.ultimateChallenge and self.id == 'EX' then
+    if (GAME.ultimateChallenge and self.id == 'EX') or GAME.spin or (GAME.spin and GAME.playing) then
         ease = 'Linear'
         duration = 240/ModifiedBPM()
         TWEEN.new(function(t)
@@ -668,7 +669,7 @@ function Card:draw()
     local img, img2
     local rot3D = self.r_3d + self.r_3d_in
     local faceUp
-    local finalRot = playing and self.r_2d_shake or self.r_2d_rev + self.r_2d_shake
+    local finalRot = self.r_2d_rev + self.r_2d_shake
     local finalSize = self == CD[FloatOnCard] and M.EX > 0 and love.mouse.isDown(1, 2) and .9 * self.size or self.size * ((GAME.big and 1.3 or 1)*(GAME.small and 0.75 or 1))
     local glass = (GAME.glassCard or GAME.eglassCard)
     local steadfast = GAME.glassCard
@@ -1064,17 +1065,17 @@ function Card:draw()
         end
 
         --FONT.set(50)
-        GC.translate(0, 74)
+        GC.translate(0, GAME.ultimateChallenge and -26 or 74)
         if faceUp then
             GC.scale(5)
             GC.mStr(self.id, 0, -42)
             GC.scale(1 / 5)
         else
-            GC.scale(-4, 4)
+            GC.scale(GAME.ultimateChallenge and -1.9 or -4,GAME.ultimateChallenge and 1.9 or  4)
             GC.mStr("MOUSE", 0, -42)
-            GC.scale(1 / 4)
+            GC.scale(GAME.ultimateChallenge and (1 / 1.9) or (1 / 4))
         end
-        GC.translate(0, -74)
+        GC.translate(0, GAME.ultimateChallenge and 26 or -74)
     end
 
     -- Rev Throb

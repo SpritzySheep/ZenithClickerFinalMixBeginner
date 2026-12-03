@@ -64,7 +64,7 @@ local function MouseOnCard(x, y)
         if cid > 0 then return cid end
     else
         for i = 1, #Cards do
-            if Cards[i]:mouseOn(x*((GAME.big and 1.3 or 1)*(GAME.small and 0.75 or 1)), y*((GAME.big and 1.3 or 1)*(GAME.small and 0.75 or 1))) then
+            if Cards[i]:mouseOn(x, y) then
                 return i
             end
         end
@@ -266,6 +266,7 @@ local function keyTrigger(key)
             end
             GAME.anyChange = false
             local ultimateChallenge = GAME.ultimateChallenge and M.DP == 0
+            --ultimateChallenge = false
             GAME.toggleEasy()
             if GAME.anyChange then
                 if not GAME.playing then
@@ -700,7 +701,7 @@ function scene.update(dt)
     GAME.lifeShow = expApproach(GAME.lifeShow, GAME.life, dt * 10)
     GAME.lifeShow2 = expApproach(GAME.lifeShow2, GAME.life2, dt * 10)
     GAME.bgH = expApproach(GAME.bgH, GAME.height, dt * 2.6)
-    GAME.bgH = GAME.height
+    if not CONF.backEase then GAME.bgH = GAME.height end
     if DeckPress > 0 then
         DeckPress = DeckPress - dt
     end
@@ -1896,7 +1897,19 @@ function scene.overDraw()
         gc_ucs_back()
     end
 
-    
+    -- Cards
+        gc_replaceTransform(SCR.xOy)
+        gc_setColor(1, 1, 1)
+        
+        if FloatOnCard then
+            for i = #Cards, 1, -1 do
+                if i ~= FloatOnCard then Cards[i]:draw() end
+            end
+           Cards[FloatOnCard]:draw()
+        else
+            for i = #Cards, 1, -1 do
+            Cards[i]:draw() end
+        end
 
     -- Rev trigger for touchscreen
     if usingTouch and not GAME.playing and RevUnlocked then
@@ -1951,19 +1964,7 @@ function scene.overDraw()
             gc_draw(TEXTS.floorTime, -10, -5 + 260 * (1 - GAME.uiHide), 0, .7, .7, ox, oy)
         end
 
-        -- Cards
-        gc_replaceTransform(SCR.xOy)
-        gc_setColor(1, 1, 1)
         
-        if FloatOnCard then
-            for i = #Cards, 1, -1 do
-                if i ~= FloatOnCard then Cards[i]:draw() end
-            end
-           Cards[FloatOnCard]:draw()
-        else
-            for i = #Cards, 1, -1 do
-            Cards[i]:draw() end
-        end
 
         -- UI
         if GAME.uiHide < 1 and not GAME.badTime then

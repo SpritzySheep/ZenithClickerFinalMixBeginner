@@ -3,6 +3,6 @@ return {
     ["apkCode"] = 011401,
     ["verCode"] = 011401,
 
-    ["appVer"] = "196k Netherite",
-    ["verStr"] = "196k Netherite",
+    ["appVer"] = "196k Netherite_01",
+    ["verStr"] = "196k Netherite_01",
 }

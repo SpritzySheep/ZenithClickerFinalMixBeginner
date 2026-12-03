@@ -700,9 +700,11 @@ TEXTURE = {
             piece_ej = aq(26, 1),
             piece_et = aq(26, 1),
             piece_f = aq(10, 12),
+            piece_e = aq(27, 8),
             piece_x = aq(28, 1),
             piece_w = aq(29, 1),
             piece_2 = aq(30, 1),
+            piece_s5 = aq(28, 8),
 
             powerleveling = aq(2, 1),
             powerleveling2 = aq(9, 10),
@@ -1239,6 +1241,7 @@ CONF = {
     shortScale = true,
     noAlert = false,
     masterIcon = true,
+    backEase = true,
 }
 -- Create BEST, STAT, ACHV tables,
 -- only called when launching and on resetall

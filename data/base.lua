@@ -51,6 +51,7 @@ PieceData = {
     { id = 'crit', text = { COLOR.R, "X", }, piece = { COLOR.R, CHAR.brik.X }, popup = { COLOR.R, "X - Critical" } },
     { id = 'rando', text = { COLOR.lO, "W", }, piece = { COLOR.lO, CHAR.brik.W }, popup = { COLOR.lO, "W - Random Spread" } },
     { id = 'noLeak', text = { COLOR.LC, "2", }, piece = { COLOR.LC, CHAR.brik.I2 }, popup = { COLOR.LC, "2 - No Leak" } },
+    { id = 'spin', text = { COLOR.DG, "S5", }, piece = { COLOR.DG, CHAR.brik.S5 }, popup = { COLOR.DG, "S5 - Spin Card" } },
         -- Trevor Smithy
     { id = 'enightcore', text = { COLOR.lR, "eZ", }, piece = { COLOR.lR, CHAR.brik.C }, popup = { COLOR.lR, "eZ - Nightcore+" } },
     { id = 'efastLeak',  text = { COLOR.lO, "eL", }, piece = { COLOR.lO, CHAR.brik.C }, popup = { COLOR.lO, "eL - Slow Leak" } },
