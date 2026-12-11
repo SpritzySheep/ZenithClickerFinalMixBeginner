@@ -979,12 +979,12 @@ function scene.overDraw()
         local text_vanilla = "VANILLA PIECE"
         gc_setColor(COLOR.lV)
         FONT.set(65)
-        gc_print(text_vanilla, 380, 290 + dy)
+        gc_print(text_vanilla, 380, 350 + dy)
 
         local text_final = "MOUSE MIX PIECE"
         gc_setColor(COLOR.lV)
         FONT.set(65)
-        gc_print(text_final, 380, 410 + dy)
+        gc_print(text_final, 380, 470 + dy)
 
         if countPiecesActive() > 1 then
             gc_setColor(COLOR.R)
@@ -2230,6 +2230,8 @@ local page5 = {
             GAME.crit = false
             GAME.rando = false
             GAME.noLeak = false
+            GAME.small = false
+            GAME.spin = false
             GAME.multiplePiecesActive = false
             PieceSFXID = #PieceData
             GAME.hardMode = GAME.mod.EX > 0 or GAME.anyRev and not URM
@@ -2392,12 +2394,57 @@ local page6 = {
             SaveStat()
         end,
     },
+    WIDGET.new { -- Extra BG
+        name = 'ExtraBG', type = 'checkBox',
+        fillColor = COLOR.dV,
+        frameColor = COLOR.V,
+        textColor = COLOR.lV, text = "EXTRA FLOOR BG",
+        x = baseX + 50, y = baseY + 240,
+        disp = function() return CONF.ExBG end,
+        code = function()
+            MSG.clear()
+                CONF.ExBG = not CONF.ExBG
+                MSG('dark', (CONF.ExBG and "GRAPHICS FOR EXTRA FLOORS DISPLAYING" or "GRAPHICS FOR EXTRA FLOORS NOT DISPLAYING"))
+                SFX.play(CONF.ExBG and 'social_online' or 'social_offline')
+            SaveStat()
+        end,
+    },
+    WIDGET.new { -- Announce Floor
+        name = 'AnnounceFloor', type = 'checkBox',
+        fillColor = COLOR.dV,
+        frameColor = COLOR.V,
+        textColor = COLOR.lV, text = "ANNOUNCE FLR",
+        x = baseX + 350, y = baseY + 240,
+        disp = function() return CONF.announcement end,
+        code = function()
+            MSG.clear()
+                CONF.announcement = not CONF.announcement
+                MSG('dark', (CONF.announcement and "NOW ANNOUNCING FLOOR CHANGE" or "NO LONGER ANNOUNCING FLOOR CHANGE"))
+                SFX.play(CONF.announcement and 'social_online' or 'social_offline')
+            SaveStat()
+        end,
+    },
+    WIDGET.new { -- Wind-up
+        name = 'WindUp', type = 'checkBox',
+        fillColor = COLOR.dV,
+        frameColor = COLOR.V,
+        textColor = COLOR.lV, text = "WIND-UP ANIM",
+        x = baseX + 650, y = baseY + 240,
+        disp = function() return CONF.windUp end,
+        code = function()
+            MSG.clear()
+                CONF.windUp = not CONF.windUp
+                MSG('dark', (CONF.windUp and "WIND-UP ENABLE" or "WIND-UP DISABLE"))
+                SFX.play(CONF.windUp and 'social_online' or 'social_offline')
+            SaveStat()
+        end,
+    },
     WIDGET.new { -- Z
         name = 'piece_z', type = 'checkBox',
         fillColor = COLOR.dR,
         frameColor = COLOR.R,
         textColor = COLOR.R, text = "Z",
-        x = baseX + 50, y = baseY + 300,
+        x = baseX + 50, y = baseY + 360,
         disp = function() return GAME.nightcore end,
         code = function()
             MSG.clear()
@@ -2419,7 +2466,7 @@ local page6 = {
         fillColor = COLOR.dO,
         frameColor = COLOR.O,
         textColor = COLOR.O, text = "L",
-        x = baseX + 130, y = baseY + 300,
+        x = baseX + 130, y = baseY + 360,
         disp = function() return GAME.fastLeak end,
         code = function()
             MSG.clear()
@@ -2441,7 +2488,7 @@ local page6 = {
         fillColor = COLOR.dY,
         frameColor = COLOR.Y,
         textColor = COLOR.Y, text = "O",
-        x = baseX + 210, y = baseY + 300,
+        x = baseX + 210, y = baseY + 360,
         disp = function() return GAME.invisCard end,
         code = function()
             MSG.clear()
@@ -2463,7 +2510,7 @@ local page6 = {
         fillColor = COLOR.dG,
         frameColor = COLOR.G,
         textColor = COLOR.G, text = "S",
-        x = baseX + 290, y = baseY + 300,
+        x = baseX + 290, y = baseY + 360,
         disp = function() return GAME.slowmo end,
         code = function()
             MSG.clear()
@@ -2485,7 +2532,7 @@ local page6 = {
         fillColor = COLOR.dI,
         frameColor = COLOR.I,
         textColor = COLOR.I, text = "I",
-        x = baseX + 370, y = baseY + 300,
+        x = baseX + 370, y = baseY + 360,
         disp = function() return GAME.closeCard end,
         code = function()
             MSG.clear()
@@ -2507,7 +2554,7 @@ local page6 = {
         fillColor = COLOR.dB,
         frameColor = COLOR.B,
         textColor = COLOR.B, text = "J",
-        x = baseX + 450, y = baseY + 300,
+        x = baseX + 450, y = baseY + 360,
         disp = function() return GAME.glassCard end,
         code = function()
             MSG.clear()
@@ -2529,7 +2576,7 @@ local page6 = {
         fillColor = COLOR.dP,
         frameColor = COLOR.P,
         textColor = COLOR.P, text = "T",
-        x = baseX + 530, y = baseY + 300,
+        x = baseX + 530, y = baseY + 360,
         disp = function() return GAME.invisUI end,
         code = function()
             MSG.clear()
@@ -2551,7 +2598,7 @@ local page6 = {
         fillColor = COLOR.dA,
         frameColor = COLOR.A,
         textColor = COLOR.A, text = "F",
-        x = baseX + 50, y = baseY + 420,
+        x = baseX + 50, y = baseY + 480,
         disp = function() return GAME.big end,
         code = function()
             MSG.clear()
@@ -2573,7 +2620,7 @@ local page6 = {
         fillColor = COLOR.dG,
         frameColor = COLOR.G,
         textColor = COLOR.G, text = "E",
-        x = baseX + 130, y = baseY + 420,
+        x = baseX + 130, y = baseY + 480,
         disp = function() return GAME.small end,
         code = function()
             MSG.clear()
@@ -2595,7 +2642,7 @@ local page6 = {
         fillColor = COLOR.DR,
         frameColor = COLOR.dR,
         textColor = COLOR.dR, text = "X",
-        x = baseX + 210, y = baseY + 420,
+        x = baseX + 210, y = baseY + 480,
         disp = function() return GAME.crit end,
         code = function()
             MSG.clear()
@@ -2617,7 +2664,7 @@ local page6 = {
         fillColor = COLOR.LO,
         frameColor = COLOR.lO,
         textColor = COLOR.lO, text = "W",
-        x = baseX + 290, y = baseY + 420,
+        x = baseX + 290, y = baseY + 480,
         disp = function() return GAME.rando end,
         code = function()
             MSG.clear()
@@ -2639,7 +2686,7 @@ local page6 = {
         fillColor = COLOR.lC,
         frameColor = COLOR.LC,
         textColor = COLOR.LC, text = "2",
-        x = baseX + 370, y = baseY + 420,
+        x = baseX + 370, y = baseY + 480,
         disp = function() return GAME.noLeak end,
         code = function()
             MSG.clear()
@@ -2661,7 +2708,7 @@ local page6 = {
         fillColor = COLOR.DG,
         frameColor = COLOR.dG,
         textColor = COLOR.dG, text = "S5",
-        x = baseX + 450, y = baseY + 420,
+        x = baseX + 450, y = baseY + 480,
         disp = function() return GAME.spin end,
         code = function()
             MSG.clear()
@@ -2699,28 +2746,28 @@ local tab = {
     },
     WIDGET.new {
         name = 'conf', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 140, w = 160, h = 60,
+        pos = { 1, 0 }, x = -60, y = 140, w = 160, h = 90,
         color = { COLOR.HEX '383838' },
         fontSize = 30, text = "CONF   ", textColor = 'DL',
         onClick = function() love.keypressed('1') end,
     },
     WIDGET.new {
         name = 'utils', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 230, w = 160, h = 60,
+        pos = { 1, 0 }, x = -60, y = 230, w = 160, h = 90,
         color = { COLOR.HEX '383838' },
         fontSize = 30, text = "UTILS  ", textColor = 'DL',
         onClick = function() love.keypressed('2') end,
     },
     WIDGET.new {
         name = 'album', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 320, w = 160, h = 60,
+        pos = { 1, 0 }, x = -60, y = 320, w = 160, h = 90,
         color = { COLOR.HEX '383838' },
         fontSize = 30, text = "ALBUM  ", textColor = 'DL',
         onClick = function() love.keypressed('3') end,
     },
     WIDGET.new {
         name = 'disp', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 410, w = 160, h = 60,
+        pos = { 1, 0 }, x = -60, y = 410, w = 160, h = 90,
         color = { COLOR.HEX '383838' },
         sound_hover = 'menutap',
         fontSize = 30, text = "DISP   ", textColor = 'DL',
@@ -2729,7 +2776,7 @@ local tab = {
     },
     WIDGET.new {
         name = 'zcem', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 500, w = 160, h = 60,
+        pos = { 1, 0 }, x = -60, y = 500, w = 160, h = 90,
         color = 'DG',
         sound_hover = 'menutap',
         fontSize = 30, text = "ZCEM   ", textColor = { .15, .75, .15 },
@@ -2738,7 +2785,7 @@ local tab = {
     },
     WIDGET.new {
         name = 'fmix', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 590, w = 160, h = 60,
+        pos = { 1, 0 }, x = -60, y = 590, w = 160, h = 90,
         color = 'DV',
         sound_hover = 'menutap',
         fontSize = 30, text = "MOUSE   ", textColor = { .45, .15, .75 },

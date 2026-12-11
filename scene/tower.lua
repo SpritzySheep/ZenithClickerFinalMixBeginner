@@ -125,7 +125,7 @@ local function applyCombo(set)
         local tar = TABLE.find(set, C.id) and 1 or TABLE.find(set, 'r' .. C.id) and 2 or TABLE.find(set, 'e' .. C.id) and -1 or 0
         if cur ~= tar then
             if cur ~= 0 then C:setActive(true) end
-            if tar ~= 0 then C:setActive(true, tar == -1 and 3 or tar == 2 and 2 or 1) end
+            if tar ~= 0 then C:setActive(true, tar == -1 and 6 or tar == 2 and 5 or 4) end
             changed = true
         end
     end
@@ -515,15 +515,14 @@ function scene.mouseDown(x, y, k)
         switchVisitor(false)
         return true
     end
-    if k == 3 then return true end
+    if k == 3 and GAME.playing then return true end
     HoldingButtons['mouse' .. k] = true
     GAME.nixPrompt('keep_no_mouse')
     GAME.inputStat[1] = GAME.inputStat[1] + 1
-GAME.noMouseOrSpin = false
+    GAME.noMouseOrSpin = false
     -- Trevor Smithy
     if getBtnPressed() > 1 + (URM and M.VL == 2 and 0 or M.VL == -1 and 0 or floor(M.VL / 2)) then return true end
     if M.EX <= 0 then
-        GAME.inputStat[3] = GAME.inputStat[3] + 1
         SFX.play('move')
         mouseTrigger(x, y, k)
     else
@@ -538,12 +537,10 @@ function scene.mouseUp(x, y, k)
     if GAME.zenithTraveler then return end
     GAME.nixPrompt('keep_no_mouse')
     GAME.noMouseOrSpin = false
-    if k == 3 then return end
+    if k == 3 and GAME.playing then return end
 
-    --if getBtnPressed() > 1 + (URM and M.VL == 2 and 0 or floor(M.VL / 2)) then return end
     if getBtnPressed() > (URM and M.VL == 2 and 0 or M.VL == -1 and 0 or floor(M.VL / 2)) then return end
     if M.EX > 0 then
-        GAME.inputStat[3] = GAME.inputStat[3] + 1
         mouseTrigger(x, y, k)
     end
 end
@@ -904,6 +901,7 @@ function DrawBG(brightness, showRuler)
 
                 -- Tower
                 if GAME.bgH < 1700 then
+                    gc_setBlendMode('alpha')
                     gc_setColor(1, 1, 1)
                     local bg = GAME.crit and TEXTURE.towerBGrev[10] or TEXTURE.towerBG[10]
                     local w, h = bg:getDimensions()
@@ -936,9 +934,12 @@ function DrawBG(brightness, showRuler)
     gc_rectangle('fill', 0, 0, SCR.w, SCR.h)
 
     -- Bodies
+    if (not GAME.invisUI) then
+        if CONF.bg then
                 gc_setBlendMode('add')
                 gc_setColor(1, 1, 1, .8)
                 gc_mDraw(TEXTURE.moon, SCR.w / 2, SCR.h / 2 + (GAME.bgH - 2202.84) * 2 * BgScale, 0, .2 * BgScale)
+                if CONF.ExBG then
                 gc_mDraw(TEXTURE.mars, SCR.w / 2, SCR.h / 2 + (GAME.bgH - 3200) * 2 * BgScale, 0, .2 * BgScale)
                 gc_mDraw(TEXTURE.jupiter, SCR.w / 2, SCR.h / 2 + (GAME.bgH - 4100) * 2 * BgScale, 0, .2 * BgScale)
                 gc_mDraw(TEXTURE.saturn, SCR.w / 2, SCR.h / 2 + (GAME.bgH - 5000) * 2 * BgScale, 0, .2 * BgScale)
@@ -952,7 +953,10 @@ function DrawBG(brightness, showRuler)
                 gc_mDraw(TEXTURE.oort2, SCR.w / 2, SCR.h / 2 + (GAME.bgH - 8000) * 2.1 * BgScale, 0, .3 * BgScale)
                 gc_mDraw(TEXTURE.heaven, SCR.w / 2, SCR.h / 2 + (GAME.bgH - 10000) * 1 * BgScale, 0, .5 * BgScale)
                 gc_mDraw(TEXTURE.nothing, SCR.w / 2, SCR.h / 2 + (GAME.bgH - 2000) * 0.01 * BgScale, 0, 1 * BgScale)
+                end
                 gc_setBlendMode('alpha')
+        end
+    end
 
     -- Ruler
     if showRuler and not (GAME.invisUI or GAME.einvisUI) and GAME.height < 1e30 then

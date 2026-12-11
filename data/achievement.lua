@@ -3281,6 +3281,31 @@ local d = {
         rank = numberRank(380e3, 384e3, 388e3, 392e3, 396e3, 400e3, 420e3), hide = function() return STAT.level < 380e3 end
         , realHide = function() return STAT.level < 380e3 end, mod = "LEVEL",
     },
+    {id = 'powerleveling48',name = "Level Leveling", desc = [[Zenith Level (400k-420k)]],
+        quote = [[I heard you like leveling, so I put leveling in your leveling.]], scoreSimp = function(n) return "Lv" .. n end,
+        rank = numberRank(400e3, 404e3, 408e3, 412e3, 416e3, 420e3, 440e3), hide = function() return STAT.level < 400e3 end
+        , realHide = function() return STAT.level < 400e3 end, mod = "LEVEL",
+    },
+    {id = 'powerleveling49',name = "Expert Leveling", desc = [[Zenith Level (420k-440k)]],
+        quote = [[You are a mod now.]], scoreSimp = function(n) return "Lv" .. n end,
+        rank = numberRank(420e3, 424e3, 428e3, 432e3, 436e3, 440e3, 460e3), hide = function() return STAT.level < 420e3 end
+        , realHide = function() return STAT.level < 420e3 end, mod = "LEVEL",
+    },
+    {id = 'powerleveling50',name = "Master Leveling", desc = [[Zenith Level (440k-460k)]],
+        quote = [[girl]], scoreSimp = function(n) return "Lv" .. n end,
+        rank = numberRank(440e3, 444e3, 448e3, 452e3, 456e3, 460e3, 480e3), hide = function() return STAT.level < 440e3 end
+        , realHide = function() return STAT.level < 440e3 end, mod = "LEVEL",
+    },
+    {id = 'powerleveling51',name = "Grand Master Leveling", desc = [[Zenith Level (460k-480k)]],
+        quote = [[GIRL]], scoreSimp = function(n) return "Lv" .. n end,
+        rank = numberRank(460e3, 464e3, 468e3, 472e3, 476e3, 480e3, 500e3), hide = function() return STAT.level < 460e3 end
+        , realHide = function() return STAT.level < 460e3 end, mod = "LEVEL",
+    },
+    {id = 'powerleveling52',name = "TGM Leveling", desc = [[Zenith Level (480k-500k)]],
+        quote = [[GIRL!!!]], scoreSimp = function(n) return "Lv" .. n end,
+        rank = numberRank(480e3, 484e3, 488e3, 492e3, 496e3, 500e3, 550e3), hide = function() return STAT.level < 480e3 end
+        , realHide = function() return STAT.level < 480e3 end, mod = "LEVEL",
+    },
 
     { title = "2 Upright Mod Combos", desc = "Single Mods make things a little harder, yes, but what about TWO of them at once? Max wreath obtained at 6,200m.", mod = "2MP" },
 
@@ -3953,6 +3978,34 @@ local d = {
     AchieveFromCombo('ASINrGV', "Deathspin", [[HFD with rGV IN AS]], [[New challenge: do an O-Spin Double in Fall Level 11+]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.GV == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('DPINrGV', "Brass Anniversary", [[HFD with rGV IN DP]], [[30 MONEYO]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.GV == 0 end, "4MP", 'ZCMM Name'),
     AchieveFromCombo('ASDPrGV', "The Fallen Circus", [[HFD with rGV AS DP]], [[How did this happen?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.GV == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('EXNHrVL', "Ace of Swords", [[HFD with EX NH rVL]], [[Your fortune today is...]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('EXMSrVL', "Maven in Mayhem", [[HFD with EX MS rVL]], [[Normality is boring.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('EXGVrVL', "Paid Vacation", [[HFD with EX GV rVL]], [[Sweet, free tickets!]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('DHEXrVL', "Experienced Inamorati", [[HFD with EX rVL DH]], [[Narcicism ahoy!]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('EXINrVL', "Overlooked Ingenuity", [[HFD with EX rVL IN]], [[Don't forget the guy that invented the stop sign.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('ASEXrVL', "Thor", [[HFD with EX rVL AS]], [[*Glass shattering* ANOTHER!!]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('DPEXrVL', "Fair Fight", [[HFD with EX rVL DP]], [[It looks like something straight out of the day of he dead.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('MSNHrVL', "Glassfire", [[HFD with NH MS rVL]], [[If I'm going down, it's going down with me.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('GVNHrVL', "Waining Culture", [[HFD with NH GV rVL]], [[We're some of the last of our culture. Will you help keep it alive?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHNHrVL', "Artificial Intell igence", [[HFD with NH rVL DH]], [[I considered AI generating an icon to go with the name, but ultimately decided not to.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('INNHrVL', "Ace Attorney", [[HFD with NH rVL IN]], [[OBJECTION!]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('ASNHrVL', "Zero-to-Thirty-Seven", [[HFD with NH rVL AS]], [[We don't need to go too fast, now.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('DPNHrVL', "Intense Dependence", [[HFD with NH rVL DP]], [[What would I even do without you?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('GVMSrVL', "Bloody Persistance", [[HFD with MS GV rVL]], [[How... you're still fighting after all that?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('DHMSrVL', "Rubish Plea", [[HFD with MS rVL DH]], [[No use...]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('INMSrVL', "Novastruck ", [[HFD with MS rVL IN]], [[Don't turn yourself into a nebula.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('ASMSrVL', "Second Chance Hero", [[HFD with MS rVL AS]], [[It's okay. You're free from the lab now.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DPMSrVL', "Divorcee Therapy", [[HFD with MS rVL DP]], [[You're telling me you two want to get back together?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHGVrVL', "Irresistable", [[HFD with GV rVL DH]], [[Nyah~]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('GVINrVL', "Mental Breakdown", [[HFD with GV rVL IN]], [[Stay calm... I've got fidgets.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('ASGVrVL', "Battle of the Century", [[HFD with GV rVL AS]], [["What a spectacular display! I've never seen anything like it!" -Zenith Arena Announcer]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DPGVrVL', "Last Chance", [[HFD with GV rVL DP]], [[Screw this up and you'll have to find someone else.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHINrVL', "Phantom Memories", [[HFD with rVL DH IN]], [[You see? YOU SEE?]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('ASDHrVL', "Lustward Spiral", [[HFD with rVL DH AS]], [[Nope. Not giving that idiot a platform.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DHDPrVL', "The Succubus", [[HFD with rVL DH DP]], [[Oh, no... not this guy again...]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('ASINrVL', "Top Secret", [[HFD with rVL IN AS]], [[If only it did not self destruct.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", 'ZCMM Name'),
+    AchieveFromCombo('DPINrVL', "High Hopes", [[HFD with rVL IN DP]], [[Look, we've got this. I know we got this.]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
+    AchieveFromCombo('ASDPrVL', "Avarice Entwined", [[HFD with rVL AS DP]], [[Honey, let's get that money!]], floorRank(1, 3, 5, 7, 9, 10, 4200), function() return GAME.completion.VL == 0 end, "4MP", ''),
 }
 
 local compFunc = {

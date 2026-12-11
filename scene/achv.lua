@@ -750,7 +750,7 @@ scene.widgetList = {
     },
     WIDGET.new {
         name = 'zc', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 90, w = 160, h = 40,
+        pos = { 1, 0 }, x = -60, y = 95, w = 160, h = 50,
         color = { COLOR.HEX '383838' },
         fontSize = 30, text = " ZC    ", textColor = 'DL',
         onClick = function() 
@@ -761,7 +761,7 @@ scene.widgetList = {
     },
     WIDGET.new {
         name = 'zcem', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 130, w = 160, h = 40,
+        pos = { 1, 0 }, x = -60, y = 145, w = 160, h = 50,
         color = 'DG',
         sound_hover = 'menutap',
         fontSize = 30, text = "ZCEM   ", textColor = { .15, .75, .15 },
@@ -773,7 +773,7 @@ scene.widgetList = {
     },
     WIDGET.new {
         name = 'misc', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 170, w = 160, h = 40,
+        pos = { 1, 0 }, x = -60, y = 195, w = 160, h = 50,
         color = 'D',
         sound_hover = 'menutap',
         fontSize = 30, text = "MISC   ", textColor = { 1, 1, 1 },
@@ -785,7 +785,7 @@ scene.widgetList = {
     },
     WIDGET.new {
         name = 'level', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 210, w = 160, h = 40,
+        pos = { 1, 0 }, x = -60, y = 245, w = 160, h = 50,
         color = 'D',
         sound_hover = 'menutap',
         fontSize = 30, text = "LEVEL  ", textColor = { .5, .5, .5 },
@@ -797,7 +797,7 @@ scene.widgetList = {
     },
     WIDGET.new {
         name = 'mp2', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 250, w = 160, h = 40,
+        pos = { 1, 0 }, x = -60, y = 295, w = 160, h = 50,
         color = 'A',
         sound_hover = 'menutap',
         fontSize = 30, text = "02MP   ", textColor = { 0, 0, 0 },
@@ -809,7 +809,7 @@ scene.widgetList = {
     },
     WIDGET.new {
         name = 'mp3', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 290, w = 160, h = 40,
+        pos = { 1, 0 }, x = -60, y = 345, w = 160, h = 50,
         color = 'Y',
         sound_hover = 'menutap',
         fontSize = 30, text = "03MP   ", textColor = { 0, 0, 0 },
@@ -821,7 +821,7 @@ scene.widgetList = {
     },
     WIDGET.new {
         name = 'mp4', type = 'button',
-        pos = { 1, 0 }, x = -60, y = 330, w = 160, h = 40,
+        pos = { 1, 0 }, x = -60, y = 395, w = 160, h = 50,
         color = 'O',
         sound_hover = 'menutap',
         fontSize = 30, text = "04MP   ", textColor = { 0, 0, 0 },

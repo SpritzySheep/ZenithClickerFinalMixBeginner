@@ -586,7 +586,7 @@ local burnColor = {
     AS1 = COLOR.R,
     AS2 = COLOR.lY,
 }
-local canvasW, canvasH = 600, 800
+local canvasW, canvasH = 900, 1200
 
 local meshVertices = {}
 for y = 0, 1, .125 do
@@ -1024,6 +1024,7 @@ function Card:draw()
     end
 
     -- Card
+    if (not faceUp) and (not glass) then gc_scale(-1,1) end
     if not GAME.invisCard and not glass then
         if self.burn then
             if URM and M.AS == 2 then
@@ -1099,9 +1100,9 @@ function Card:draw()
                 TEXTURE.master9,
                 TEXTURE.master10,
                 TEXTURE.master11, TEXTURE.master12, TEXTURE.master13, TEXTURE.master14, TEXTURE.master15,
-                TEXTURE.master16,
+                TEXTURE.master16, TEXTURE.master17,
             }
-            local maxMaster = 16
+            local maxMaster = 17
     -- Star
     if not playing and completion[self.id] > 0 then
         img = TEXTURE[self.active and (self.id == 'DP' and STAT.clicker and 'star2' or 'star1') or 'star0']

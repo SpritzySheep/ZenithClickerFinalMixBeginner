@@ -21,7 +21,7 @@ local level = 0
 local refreshed = false
 local y = 0
 local bpage = 1
-local mLvMax = 16
+local mLvMax = 17
 local crProgress = {
     f10 = 0,
     sr = 0,
@@ -125,7 +125,7 @@ local function calculateRating()
     local Mid = {[0]="","EX","NH","MS","GV","VL","DH","IN","AS","DP"}
     local crBoost = {
         [0]=0,10000,9000,8190,7534,7081,6726,6456,6262,6136,6074,
-        6019,5970,5928,5892,5862,5838,
+        6019,5970,5928,5892,5862,5838,5814,
     }
     for i = 1, 9 do
         for j = 1, mLvMax do
@@ -196,8 +196,15 @@ local function calculateRating()
     if cr >= 1900e3 then IssueSecret('infinity_19', true) end
     if cr >= 1950e3 then IssueSecret('infinity_20', true) end
     if cr >= 2000e3 then IssueSecret('eternity', true) end
+    if cr >= 2050e3 then IssueSecret('eternity_02', true) end
+    if cr >= 2100e3 then IssueSecret('eternity_03', true) end
 
-    local levelBadgeCount = 80
+    local eternityBadgeCount = 5
+    for eter = 2, eternityBadgeCount do
+        if cr >= ((eter*50000)+1950e3) then IssueSecret(eter<10 and ('eternity_0'..(eter)) or ('eternity_'..(eter)), true) end
+    end
+
+    local levelBadgeCount = 100
     for lev = 1, levelBadgeCount do
         if level >= (lev*5000) then IssueSecret('Lv'..(lev*5000), true) end
     end
@@ -207,6 +214,7 @@ local function calculateRating()
     if crProgress.achvGet >= 2e3 then IssueSecret('achv400', true) end
     if crProgress.achvGet >= 2.5e3 then IssueSecret('achv500', true) end
     if crProgress.achvGet >= 3e3 then IssueSecret('achv600', true) end
+    if crProgress.achvGet >= 3.5e3 then IssueSecret('achv700', true) end
     wreaths = maxi
 
     return MATH.round(cr), cap
@@ -306,11 +314,11 @@ function RefreshProfile()
     GC.setColor(1, 1, 1)
     GC.stc_setComp()
     if not STAT.MouseGirl then
-    GC.stc_rect(2650-1440, 300, 164000, 164000, 0)
+    GC.stc_rect(2650-1440, 300, 4000, 4000, 0)
     GC.draw(avatar, 2650-1440, 300, 0, 1040 / math.min(avatar:getDimensions()))
     else
         GC.stc_rect(0, 0, 3000, 3000, 0)
-        GC.draw(avatar, 0, 0, 0, 0.5)
+        GC.draw(avatar, -150, 0, 0, 0.5)
     end
     GC.stc_stop()
 
@@ -436,7 +444,7 @@ function RefreshProfile()
         MATH.clamp(math.ceil(rating / 2000), 1, 75)
     local rankIcon = TEXTURE.stat.rank[rank]
     if rating >= 120000 then 
-        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 188)
+        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 208)
         rankIcon = TEXTURE.stat.upperRank[rank]
      end
     GC.setColor(1, 1, 1)

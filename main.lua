@@ -76,6 +76,7 @@ TEXTURE = {
     master14 = assets 'mastery/master_14.png',
     master15 = assets 'mastery/master_15.png',
     master16 = assets 'mastery/master_16.png',
+    master17 = assets 'mastery/master_17.png',
     panel = {
         glass_a = assets 'panel/glass-a.png',
         glass_b = assets 'panel/glass-b.png',
@@ -329,6 +330,10 @@ TEXTURE = {
             assets 'rank/xi_06.png', assets 'rank/xi_07.png', assets 'rank/xi_08.png', assets 'rank/xi_09.png', assets 'rank/xi_10.png',
             assets 'rank/omicron_01.png', assets 'rank/omicron_02.png', assets 'rank/omicron_03.png', assets 'rank/omicron_04.png', assets 'rank/omicron_05.png',
             assets 'rank/omicron_06.png', assets 'rank/omicron_07.png', assets 'rank/omicron_08.png', assets 'rank/omicron_09.png', assets 'rank/omicron_10.png',
+            assets 'rank/pi_01.png', assets 'rank/pi_02.png', assets 'rank/pi_03.png', assets 'rank/pi_04.png', assets 'rank/pi_05.png',
+            assets 'rank/pi_06.png', assets 'rank/pi_07.png', assets 'rank/pi_08.png', assets 'rank/pi_09.png', assets 'rank/pi_10.png',
+            assets 'rank/rho_01.png', assets 'rank/rho_02.png', assets 'rank/rho_03.png', assets 'rank/rho_04.png', assets 'rank/rho_05.png',
+            assets 'rank/rho_06.png', assets 'rank/rho_07.png', assets 'rank/rho_08.png', assets 'rank/rho_09.png', assets 'rank/rho_10.png',
         },
         badges = (function()
             local list = love.filesystem.getDirectoryItems('assets/badges')
@@ -747,7 +752,8 @@ TEXTURE = {
             powerleveling39 = aq(20, 6),
             powerleveling40 = aq(24, 6),
             powerleveling41 = aq(17, 7), powerleveling42 = aq(26, 7), powerleveling43 = aq(29, 7), powerleveling44 = aq(30, 7), powerleveling45 = aq(31, 7),
-            powerleveling46 = aq(32, 7), powerleveling47 = aq(17, 8),
+            powerleveling46 = aq(32, 7), powerleveling47 = aq(17, 8), powerleveling48 = aq(29, 8), powerleveling49 = aq(30, 8), powerleveling50 = aq(31, 8),
+            powerleveling51 = aq(32, 8), powerleveling52 = aq(17, 9),
             EXMSNH = aq(15, 8),
             EXGVNH = aq(3, 10),
             EXNHVL = aq(3, 6),
@@ -847,7 +853,12 @@ TEXTURE = {
             DPNHrGV = aq(26, 5), MSVLrGV = aq(4, 13), DHMSrGV = aq(21, 8), INMSrGV = aq(32, 5), ASMSrGV = aq(3, 14),
             DPMSrGV = aq(22, 8), DHVLrGV = aq(25, 7), INVLrGV = aq(23, 8), ASVLrGV = aq(24, 8), DPVLrGV = aq(9, 6),
             DHINrGV = aq(25, 8), ASDHrGV = aq(25, 8), DHDPrGV = aq(31, 5), ASINrGV = aq(7, 15), DPINrGV = aq(26, 8),
-            ASDPrGV = aq(29, 5),
+            ASDPrGV = aq(29, 5), EXNHrVL = aq(7, 16), EXMSrVL = aq(1, 16), EXGVrVL = aq(18, 9), DHEXrVL = aq(14, 16),
+            EXINrVL = aq(2, 15), ASEXrVL = aq(19, 9), DPEXrVL = aq(7, 14), MSNHrVL = aq(20, 9), GVNHrVL = aq(16, 2),
+            DHNHrVL = aq(26, 5), INNHrVL = aq(21, 9), ASNHrVL = aq(22, 9), DPNHrVL = aq(14, 16), GVMSrVL = aq(1, 16),
+            DHMSrVL = aq(27, 7), INMSrVL = aq(12, 14), ASMSrVL = aq(23, 9), DPMSrVL = aq(11, 6), DHGVrVL = aq(32, 1),
+            GVINrVL = aq(23, 8), ASGVrVL = aq(18, 9), DPGVrVL = aq(14, 16), DHINrVL = aq(15, 14), ASDHrVL = aq(4, 14),
+            DHDPrVL = aq(16, 1), ASINrVL = aq(23, 7), DPINrVL = aq(14, 14), ASDPrVL = aq(15, 1),
         },
         frame = {
             [0] = assets 'achievements/frames/none.png',
@@ -1242,6 +1253,9 @@ CONF = {
     noAlert = false,
     masterIcon = true,
     backEase = true,
+    ExBG = true,
+    announcement = true,
+    windUp = true,
 }
 -- Create BEST, STAT, ACHV tables,
 -- only called when launching and on resetall
