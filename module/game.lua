@@ -1362,8 +1362,8 @@ function GAME.addXP(xp, falseCommit)
         -- Look, it's a mouse crime
         if GAME.gspeedlv < 3 and GAME.rank >= TeraMusicReq and GAME.rank < PetaMusicReq then
             if GAME.comboStr == 'eASeEXeVL' then GAME.smithyMode = true
-                if GAME.height < 1650 then
-                    PlayBGM('tera',true)
+                if GAME.height < 6200 then
+                    --PlayBGM('tera',true)
                 end
             end
             GAME.teraLostHeight = 0
@@ -1758,7 +1758,7 @@ function GAME.showFloorText(f, name, duration)
     TEXTS.gameFloor:set("Floor "..f.." - "..name)
     if GAME.invisUI then return end
     -- Trevor Smithy
-    if CONF.annnounce then
+    if CONF.announcement then
     if GAME.einvisUI then
         TEXT:add {
             text = "Floor",
@@ -1999,15 +1999,10 @@ function GAME.upFloor()
 
     -- Text & SFX
     GAME.showFloorText(GAME.floor, Floors[GAME.floor].name, GAME.floor >= 10 and 8.72 or 4.2)
-    if CONF.announce then
-    if GAME.gigaspeed then
+    if CONF.announcement then
         SFX.play('zenith_levelup_' .. ({ 'c', 'b', 'a', 'fsharp', 'e', GAME.anyRev and 'g' or 'a', 'ahalfsharp', 'e', 'e', 'a' })[GAME.floor])
-        PlayBGM('f' .. max(GAME.floor, GAME.negFloor), true)
-    elseif GAME.floor > 1 then
-        SFX.play('zenith_levelup_' .. ({ 'c', 'b', 'a', 'fsharp', 'e', GAME.anyRev and 'g' or 'a', 'ahalfsharp', 'e', 'e', 'a' })[GAME.floor])
-        PlayBGM('f' .. max(GAME.floor, GAME.negFloor), true)
     end
-    end
+    PlayBGM('f' .. max(GAME.floor, GAME.negFloor), true)
 
     -- End game
     
@@ -5512,7 +5507,7 @@ function GAME.update(dt)
         if not GAME.omega and GAME.height >= 2000 then
             GAME.omega = true
             GAME.showFloorText("EXTRA", Floors[11].name, 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
             ins(GAME.secTime, GAME.floorTime)
             GAME.refreshSectionTime()
             GAME.floorTime = 0
@@ -5520,47 +5515,47 @@ function GAME.update(dt)
         if not GAME.mars and GAME.height >= 3200 then
             GAME.mars = true
             GAME.showFloorText("α", "Mars", 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
         end
         if not GAME.jupiter and GAME.height >= 4100 then
             GAME.jupiter = true
             GAME.showFloorText("β", "Jupiter", 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
         end
         if not GAME.saturn and GAME.height >= 5000 then
             GAME.saturn = true
             GAME.showFloorText("γ", "Saturn", 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
         end
         if not GAME.uranus and GAME.height >= 5800 then
             GAME.uranus = true
             GAME.showFloorText("δ", "Uranus", 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
         end
         if not GAME.neptune and GAME.height >= 6500 then
             GAME.neptune = true
             GAME.showFloorText("ε", "Neptune", 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
         end
         if not GAME.pluto and GAME.height >= 7000 then
             GAME.pluto = true
             GAME.showFloorText("ζ", "Pluto", 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
         end
         if not GAME.keiper and GAME.height >= 7500 then
             GAME.keiper = true
             GAME.showFloorText("η", "Kuiper Belt", 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
         end
         if not GAME.oort and GAME.height >= 8000 then
             GAME.oort = true
             GAME.showFloorText("θ", "Oort Cloud", 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
         end
         if not GAME.heaven and GAME.height >= 10000 then
             GAME.heaven = true
             GAME.showFloorText("ι", "Heaven", 6.2)
-            if CONF.announce then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
+            if CONF.announcement then SFX.play('zenith_levelup_a', 1, 0, Tone(1)) end
         end
         if GAME.achv_postF1CommittedQuests <= 1 and GAME.achv_postF1StackedQuests == 0 and GAME.achv_postF5ActivatedCards == 0 and GAME.pieceCount() == 0 then IssueAchv('modifier_stacking') end
         -- KM line text
