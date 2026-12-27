@@ -21,7 +21,7 @@ local level = 0
 local refreshed = false
 local y = 0
 local bpage = 1
-local mLvMax = 17
+local mLvMax = 18
 local crProgress = {
     f10 = 0,
     sr = 0,
@@ -125,7 +125,7 @@ local function calculateRating()
     local Mid = {[0]="","EX","NH","MS","GV","VL","DH","IN","AS","DP"}
     local crBoost = {
         [0]=0,10000,9000,8190,7534,7081,6726,6456,6262,6136,6074,
-        6019,5970,5928,5892,5862,5838,5814,
+        6019,5970,5928,5892,5862,5838,5814,5802,
     }
     for i = 1, 9 do
         for j = 1, mLvMax do
@@ -199,14 +199,16 @@ local function calculateRating()
     if cr >= 2050e3 then IssueSecret('eternity_02', true) end
     if cr >= 2100e3 then IssueSecret('eternity_03', true) end
 
-    local eternityBadgeCount = 5
-    for eter = 2, eternityBadgeCount do
+    for eter = 2, 7 do
         if cr >= ((eter*50000)+1950e3) then IssueSecret(eter<10 and ('eternity_0'..(eter)) or ('eternity_'..(eter)), true) end
     end
 
-    local levelBadgeCount = 100
-    for lev = 1, levelBadgeCount do
+    for lev = 1, 100 do
         if level >= (lev*5000) then IssueSecret('Lv'..(lev*5000), true) end
+    end
+
+    for lev2 = 1, 6 do
+        if level >= ((lev2*20000)+500e3) then IssueSecret('Lv'..((lev2*20)+500)..'k', true) end
     end
 
     if crProgress.achvGet >= 1e3 then IssueSecret('achv', true) end
@@ -444,7 +446,7 @@ function RefreshProfile()
         MATH.clamp(math.ceil(rating / 2000), 1, 75)
     local rankIcon = TEXTURE.stat.rank[rank]
     if rating >= 120000 then 
-        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 208)
+        rank=MATH.clamp((math.ceil(rating / 10000)-12), 1, 218)
         rankIcon = TEXTURE.stat.upperRank[rank]
      end
     GC.setColor(1, 1, 1)

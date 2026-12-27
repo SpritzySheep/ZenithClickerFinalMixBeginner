@@ -349,7 +349,7 @@ function Card:setActive(auto, key, friendActivation)
     -- Sound and animation
     if self.active then
         local postfix = revOn and '_reverse' or 
-        (((easyOn or (GAME.playing and CONF.easyName)) and GAME.smithyMode) or (GAME.playing and GAME.forceSmithyNoises)) and '_easy_voice' 
+        (((easyOn or (GAME.playing and CONF.easyName)) and GAME.smithyMode) or (GAME.playing and GAME.forceSmithyNoises)) and '_easy' 
         or (easyOn or (GAME.playing and CONF.easyName)) and '_easy' or ''
         SFX.play(
             ((GAME.glassCard or GAME.eglassCard))  and 'harddrop' or 'card_select' .. postfix, 1, 0,
@@ -367,7 +367,7 @@ function Card:setActive(auto, key, friendActivation)
                     SFX.play(toneName, toneVol * .6, 0, Tone(7))
                 end)
             end
-        elseif easyOn or (GAME.playing and (CONF.easyName or GAME.forceSmithyNoises)) then
+        elseif easyOn or (GAME.playing and ((CONF.easyName or GAME.easyName) or GAME.forceSmithyNoises)) then
             if GAME.uneasyMode and easyOn and not GAME.playing then
                 TASK.new(function()
                     SFX.play(toneName .. postfix, toneVol, 0, Tone(-3))
@@ -388,6 +388,9 @@ function Card:setActive(auto, key, friendActivation)
         SFX.play('card_slide_' .. rnd(4))
         SFX.play('floor')
         SFX.play('hold')
+    end
+    if not (GAME.glassCard or GAME.eglassCard) then
+        if easyOn and ModData.name[self.id] == "expert" then SFX.play('card_select_expert_easy', toneVol, 0, Tone(0)) end
     end
 end
 
@@ -698,7 +701,7 @@ function Card:draw()
                 if self.required or self.required2 then
                     if self.required then
                         r1, g1, b1 = 1, .26, 0
-                        if CONF.easyName then
+                        if (CONF.easyName or GAME.easyName) then
                             if not (self.id == 'EX' and GAME.uneasyMode) then
                                 r1, g1, b1 = 0, 1, 0          -- Green
                             else
@@ -1100,9 +1103,9 @@ function Card:draw()
                 TEXTURE.master9,
                 TEXTURE.master10,
                 TEXTURE.master11, TEXTURE.master12, TEXTURE.master13, TEXTURE.master14, TEXTURE.master15,
-                TEXTURE.master16, TEXTURE.master17,
+                TEXTURE.master16, TEXTURE.master17, TEXTURE.master18,
             }
-            local maxMaster = 17
+            local maxMaster = 18
     -- Star
     if not playing and completion[self.id] > 0 then
         img = TEXTURE[self.active and (self.id == 'DP' and STAT.clicker and 'star2' or 'star1') or 'star0']

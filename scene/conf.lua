@@ -1943,15 +1943,15 @@ local page5 = {
         name = 'easyName', type = 'checkBox',
         fillColor = ZCEMclr.cbFill,
         frameColor = ZCEMclr.cbFrame,
-        textColor = ZCEMclr.T, text = "USE EASY NAMES",
+        textColor = COLOR.lK, text = "eP - EASY NAMES",
         x = baseX + 40, y = baseY + 60 + 240,
-        disp = function() return CONF.easyName end,
+        disp = function() return GAME.easyName end,
         code = function()
             local multiple = GAME.multiplePiecesActive
             MSG.clear()
-            CONF.easyName = not CONF.easyName
+            GAME.easyName = not GAME.easyName
             SFX.play('social_dm')
-            MSG('dark', "Easy Names In-Game: " .. (CONF.easyName and "ON" or "OFF"))
+            MSG('dark', "Easy Names In-Game: " .. (GAME.easyName and "ON" or "OFF"))
             GAME.multiplePiecesActive = false
             SaveConf()
             if multiple then GAME.multiplePiecesActive = true end
@@ -2219,6 +2219,7 @@ local page5 = {
             GAME.invisUI = false
             GAME.invisCard = false
             GAME.closeCard = false
+            GAME.altName = false
             GAME.enightcore = false
             GAME.eslowmo = false
             GAME.eglassCard = false
@@ -2226,6 +2227,7 @@ local page5 = {
             GAME.einvisUI = false
             GAME.einvisCard = false
             GAME.ecloseCard = false
+            GAME.easyName = false
             GAME.big = false
             GAME.crit = false
             GAME.rando = false
@@ -2321,16 +2323,16 @@ local page6 = {
     },
     WIDGET.new { -- Mod Codes
         name = 'codenames', type = 'checkBox',
-        fillColor = COLOR.dV,
-        frameColor = COLOR.V,
-        textColor = COLOR.lV, text = "CODE NAMES",
+        fillColor = COLOR.dK,
+        frameColor = COLOR.K,
+        textColor = COLOR.lK, text = "P - ALT NAMES",
         x = baseX + 350, y = baseY + 120,
-        disp = function() return CONF.codeName end,
+        disp = function() return GAME.altName end,
         code = function()
             MSG.clear()
-                CONF.codeName = not CONF.codeName
-                MSG('dark', (CONF.codeName and "MOD CODE NAMES ENABLED" or "MOD CODE NAMES DISABLED"))
-                SFX.play(CONF.codeName and 'social_online' or 'social_offline')
+                GAME.altName = not GAME.altName
+                MSG('dark', (GAME.altName and "MOD CODE NAMES ENABLED" or "MOD CODE NAMES DISABLED"))
+                SFX.play(GAME.altName and 'social_online' or 'social_offline')
             SaveStat()
         end,
     },

@@ -76,7 +76,7 @@ TEXTURE = {
     master14 = assets 'mastery/master_14.png',
     master15 = assets 'mastery/master_15.png',
     master16 = assets 'mastery/master_16.png',
-    master17 = assets 'mastery/master_17.png',
+    master17 = assets 'mastery/master_17.png', master18 = assets 'mastery/master_18.png',
     panel = {
         glass_a = assets 'panel/glass-a.png',
         glass_b = assets 'panel/glass-b.png',
@@ -334,6 +334,8 @@ TEXTURE = {
             assets 'rank/pi_06.png', assets 'rank/pi_07.png', assets 'rank/pi_08.png', assets 'rank/pi_09.png', assets 'rank/pi_10.png',
             assets 'rank/rho_01.png', assets 'rank/rho_02.png', assets 'rank/rho_03.png', assets 'rank/rho_04.png', assets 'rank/rho_05.png',
             assets 'rank/rho_06.png', assets 'rank/rho_07.png', assets 'rank/rho_08.png', assets 'rank/rho_09.png', assets 'rank/rho_10.png',
+            assets 'rank/sigma_01.png', assets 'rank/sigma_02.png', assets 'rank/sigma_03.png', assets 'rank/sigma_04.png', assets 'rank/sigma_05.png',
+            assets 'rank/sigma_06.png', assets 'rank/sigma_07.png', assets 'rank/sigma_08.png', assets 'rank/sigma_09.png', assets 'rank/sigma_10.png',
         },
         badges = (function()
             local list = love.filesystem.getDirectoryItems('assets/badges')
@@ -697,6 +699,7 @@ TEXTURE = {
             piece_i = aq(23, 1),
             piece_j = aq(24, 1),
             piece_t = aq(25, 1),
+            piece_p = aq(25, 9),
             piece_ez = aq(26, 1),
             piece_el = aq(26, 1),
             piece_eo = aq(26, 1),
@@ -704,6 +707,7 @@ TEXTURE = {
             piece_ei = aq(27, 1),
             piece_ej = aq(26, 1),
             piece_et = aq(26, 1),
+            piece_ep = aq(26, 1),
             piece_f = aq(10, 12),
             piece_e = aq(27, 8),
             piece_x = aq(28, 1),
@@ -753,7 +757,7 @@ TEXTURE = {
             powerleveling40 = aq(24, 6),
             powerleveling41 = aq(17, 7), powerleveling42 = aq(26, 7), powerleveling43 = aq(29, 7), powerleveling44 = aq(30, 7), powerleveling45 = aq(31, 7),
             powerleveling46 = aq(32, 7), powerleveling47 = aq(17, 8), powerleveling48 = aq(29, 8), powerleveling49 = aq(30, 8), powerleveling50 = aq(31, 8),
-            powerleveling51 = aq(32, 8), powerleveling52 = aq(17, 9),
+            powerleveling51 = aq(32, 8), powerleveling52 = aq(17, 9), powerleveling53 = aq(29, 9), powerleveling54 = aq(30, 9),
             EXMSNH = aq(15, 8),
             EXGVNH = aq(3, 10),
             EXNHVL = aq(3, 6),
@@ -858,7 +862,13 @@ TEXTURE = {
             DHNHrVL = aq(26, 5), INNHrVL = aq(21, 9), ASNHrVL = aq(22, 9), DPNHrVL = aq(14, 16), GVMSrVL = aq(1, 16),
             DHMSrVL = aq(27, 7), INMSrVL = aq(12, 14), ASMSrVL = aq(23, 9), DPMSrVL = aq(11, 6), DHGVrVL = aq(32, 1),
             GVINrVL = aq(23, 8), ASGVrVL = aq(18, 9), DPGVrVL = aq(14, 16), DHINrVL = aq(15, 14), ASDHrVL = aq(4, 14),
-            DHDPrVL = aq(16, 1), ASINrVL = aq(23, 7), DPINrVL = aq(14, 14), ASDPrVL = aq(15, 1),
+            DHDPrVL = aq(16, 1), ASINrVL = aq(23, 7), DPINrVL = aq(14, 14), ASDPrVL = aq(15, 1), EXNHrDH = aq(24, 9),
+            EXMSrDH = aq(9, 14), EXGVrDH = aq(21, 9), EXVLrDH = aq(8, 16), EXINrDH = aq(9, 6), ASEXrDH = aq(26, 9),
+            DPEXrDH = aq(4, 13), MSNHrDH = aq(18, 6), GVNHrDH = aq(27, 9), NHVLrDH = aq(9, 14), INNHrDH = aq(28, 9),
+            ASNHrDH = aq(23, 8), DPNHrDH = aq(19, 8), GVMSrDH = aq(31, 9), MSVLrDH = aq(20, 8), INMSrDH = aq(18, 8),
+            ASMSrDH = aq(1, 16), DPMSrDH = aq(15, 15), GVVLrDH = aq(11, 14), GVINrDH = aq(25, 8), ASGVrDH = aq(25, 8),
+            DPGVrDH = aq(10, 7), INVLrDH = aq(20, 9), ASVLrDH = aq(7, 16), DPVLrDH = aq(5, 15), ASINrDH = aq(15, 14),
+            DPINrDH = aq(14, 14), ASDPrDH = aq(10, 15),
         },
         frame = {
             [0] = assets 'achievements/frames/none.png',
@@ -2646,4 +2656,4 @@ TASK.new(function()
     end
 end)
 -- If Easy Names active, set START button to BEGIN
-if CONF.easyName then SCN.scenes.tower.widgetList.start.text = 'BEGIN' end
+if (CONF.easyName or GAME.easyName) then SCN.scenes.tower.widgetList.start.text = 'BEGIN' end

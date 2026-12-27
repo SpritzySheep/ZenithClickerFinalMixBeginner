@@ -265,7 +265,13 @@ local d = {
     {id = 'Lv485000',name = "Prestige XCVII",desc = "Reached Lv485k",},
     {id = 'Lv490000',name = "Prestige XCVIII",desc = "Reached Lv490k",},
     {id = 'Lv495000',name = "Prestige XCIX",desc = "Reached Lv495k",},
-    {id = 'Lv500000',name = "Prestige XCX",desc = "Reached Lv500k",},
+    {id = 'Lv500000',name = "Prestige C",desc = "Reached Lv500k",},
+    {id = 'Lv520k',name = "Bronze Craftsman",desc = "Reached Lv520k",},
+    {id = 'Lv540k',name = "Silver Craftsman",desc = "Reached Lv540k",},
+    {id = 'Lv560k',name = "Gold Craftsman",desc = "Reached Lv560k",},
+    {id = 'Lv580k',name = "Platinum Craftsman",desc = "Reached Lv580k",},
+    {id = 'Lv600k',name = "Diamond Craftsman",desc = "Reached Lv600k",},
+    {id = 'Lv620k',name = "Luxury Craftsman",desc = "Reached Lv620k",},
     {
         id = 'achv',
         name = "Overachiever",
@@ -399,6 +405,8 @@ local d = {
     {id = 'eternity_03',name = "Eternity_03",desc = "Gathered 2,100k Chakra Escence",},
     {id = 'eternity_04',name = "Eternity_04",desc = "Gathered 2,150k Chakra Escence",},
     {id = 'eternity_05',name = "Eternity_05",desc = "Gathered 2,200k Chakra Escence",},
+    {id = 'eternity_06',name = "Eternity_06",desc = "Gathered 2,250k Chakra Escence",},
+    {id = 'eternity_07',name = "Eternity_07",desc = "Gathered 2,300k Chakra Escence",},
 }
 
 for i = 1, #d do

@@ -645,11 +645,21 @@ local KBIsDown, MSIsDown = love.keyboard.isDown, love.mouse.isDown
 local expApproach = MATH.expApproach
 local qp_timer, qp_delta = 0, 2 ^ -5
 local y, level, achvTime = 0, 0, 0
+local badger = TABLE.sort(TABLE.getKeys(STAT.badge), function(a, b) return (BadgeData[a] or BadgeData[0]).prio < (BadgeData[b] or BadgeData[0]).prio end)
+local bid  = 0
 function scene.update(dt)
     if dt > .26 then dt = .26 end
     if not GAME.playing then randomizeRNG() end
     achvTime = achvTime + 1
     if achvTime >=30 then
+        for i = 1, #badger do
+        bid = badger[i]
+        MSG('dark',badger[i])
+        GC.mDraw(TEXTURE.stat.badges[bid], 800, 500, 0, 1.6, 2)
+        MSG('dark',BadgeData[bid].name)
+        end
+        if STAT.MouseGirl then GAME.noLeak = true end
+        if CONF.easyName then CONF.easyName = false end
         -- MSG('dark',"EX"..STAT.heaven["EX"].."NH"..STAT.heaven["NH"].."MS"..STAT.heaven["MS"].."GV"..STAT.heaven["GV"].."VL"..STAT.heaven["VL"].."DH"..STAT.heaven["DH"].."IN"..STAT.heaven["IN"].."AS"..STAT.heaven["AS"].."DP"..STAT.heaven["DP"])
         SubmitAchv('powerleveling', STAT.level,true,true)
         local powerCount = 199
@@ -929,9 +939,7 @@ function DrawBG(brightness, showRuler)
         end
     end
 
-    -- Brightness cover
-    gc_setColor(0, 0, 0, 1 - (GAME.gigaspeed and (.7 + GigaSpeed.bgAlpha * .6) or 1) * brightness / 100)
-    gc_rectangle('fill', 0, 0, SCR.w, SCR.h)
+    
 
     -- Bodies
     if (not GAME.invisUI) then
@@ -957,6 +965,10 @@ function DrawBG(brightness, showRuler)
                 gc_setBlendMode('alpha')
         end
     end
+
+    -- Brightness cover
+    gc_setColor(0, 0, 0, 1 - (GAME.gigaspeed and (.7 + GigaSpeed.bgAlpha * .6) or 1) * brightness / 100)
+    gc_rectangle('fill', 0, 0, SCR.w, SCR.h)
 
     -- Ruler
     if showRuler and not (GAME.invisUI or GAME.einvisUI) and GAME.height < 1e30 then
@@ -1157,35 +1169,36 @@ if not GAME.playing and STAT.maxFloor >= 10 and not GAME.badTime then
 
     -- Result
     if GAME.uiHide < 1 and not GAME.badTime then
-        local xOffset = -100
+        local screenWidth, screenHeight = love.graphics.getDimensions()
+        local ratio = screenWidth/screenHeight
+        local xOffset = ratio > 1.6 and ((ratio-1.6)*-500) or 0
         gc_replaceTransform(SCR.xOy_u)
         gc_translate(0, -224 * GAME.uiHide)
         gc_setColor(1, 1, 1)
-        gc_draw(GAME.resIB, 400, 150, 0, .9)
+        gc_draw(GAME.resIB, 400, 160, 0, .9)
         gc_setColor(COLOR.D)
-        gc_mDraw(TEXTS.endHeight, 0, 135, 0, 1.8)
-        --gc_mDraw(TEXTS.zpChange, 220, 95, 0, .626)
+        gc_mDraw(TEXTS.endHeight, 0, 145, 0, 1.8)
+        --gc_mDraw(TEXTS.zpChange, 220, 100, 0, .626)
         gc_draw(TEXTS.endResult, -617+xOffset, 80, 0, .626)
         gc_draw(TEXTS.floorTime, -617+xOffset, 226 - GAME.uiHide * 150, 0, .38)
         gc_draw(TEXTS.rankTime, -527+xOffset, 226 - GAME.uiHide * 150, 0, .38)
         gc_setColor(COLOR.L)
-        gc_mDraw(TEXTS.endHeight, 0, 130, 0, 1.8)
+        gc_mDraw(TEXTS.endHeight, 0, 140, 0, 1.8)
         gc_draw(TEXTS.endResult, -616+xOffset, 78, 0, .626)
         if GAME.gigaspeedEntered and GAME.gigaTime then
             gc_setColor(1, 1, 1, .1)
-            GC.strokeDraw('full', 2.5, TEXTS.endFloor, -TEXTS.endFloor:getWidth() / 2, 93 - TEXTS.endFloor:getHeight() / 2)
-            gc_setColor(1, 1, 1, .2)
-            GC.strokeDraw('full', 1, TEXTS.endFloor, -TEXTS.endFloor:getWidth() / 2, 93 - TEXTS.endFloor:getHeight() / 2)
+            GC.strokeDraw('full', 2.5, TEXTS.endFloor, -TEXTS.endFloor:getWidth() / 2, 216 - TEXTS.endFloor:getHeight() / 2)
+            GC.strokeDraw('full', 1, TEXTS.endFloor, -TEXTS.endFloor:getWidth() / 2, 216 - TEXTS.endFloor:getHeight() / 2)
         else
             gc_setColor(COLOR.D)
-            gc_mDraw(TEXTS.endFloor, 0, 96)
+            gc_mDraw(TEXTS.endFloor, 0, 219)
         end
         gc_setColor(COLOR.rainbow_dark(3 * t))
         GC.strokeDraw('full', 5, TEXTS.zpChange, -TEXTS.zpChange:getWidth() / 2, 193 - TEXTS.zpChange:getHeight() / 2)
         gc_setColor(COLOR.rainbow_light(3 * t))
         GC.strokeDraw('full', 2, TEXTS.zpChange, -TEXTS.zpChange:getWidth() / 2, 193 - TEXTS.zpChange:getHeight() / 2)
         gc_setColor(COLOR.L)
-        gc_mDraw(TEXTS.endFloor, 0, 96)
+        gc_mDraw(TEXTS.endFloor, 0, 216)
         gc_setColor(COLOR.DL)
         gc_draw(TEXTS.floorTime, -616+xOffset, 224 - GAME.uiHide * 150, 0, .38)
         gc_draw(TEXTS.rankTime, -526+xOffset, 224 - GAME.uiHide * 150, 0, .38)
@@ -1229,6 +1242,7 @@ local hyperText = {
     TEXTS.chromaspeed,
 }
 function scene.overDraw()
+    GAME.refreshPieceFstr()
     local t = love.timer.getTime()
     local eTAlpha = GAME.einvisUI and 5 or 1
     local xShift = 0
@@ -2077,7 +2091,7 @@ function scene.overDraw()
                 end
             else
                 setFont(70)
-                gc_strokePrint('full', 3, ShadeColor, TextColor, MD.fullName[infoID], 130, -150, 2600, 'center', 0, .9, 1)
+                gc_strokePrint('full', 3, ShadeColor, TextColor, GAME.altName and MD.altName[infoID] or MD.fullName[infoID], 130, -150, 2600, 'center', 0, .9, 1)
                 setFont(30)
                 gc_strokePrint('full', 2, ShadeColor, TextColor, MD.desc[infoID], 260, -73, 2600, 'center', 0, .8, 1)
             end
@@ -2152,7 +2166,7 @@ function scene.overDraw()
     -- Piece effect
     do
         gc_replaceTransform(SCR.xOy_m)
-        GC.setColor(1, 1, 1, .26 * GAME.uiHide)
+        GC.setColor(1, 1, 1, .4)
         local w, h = GAME.pieceFstrObj:getDimensions()
         GC.draw(GAME.pieceFstrObj, 0, -170, 0, min(4.2, 740 / w), nil, w / 2, h * .57)
     end
@@ -2570,7 +2584,16 @@ scene.widgetList = {
                     cat = 'dark',
                     str = PieceData[GAME.pieceEffectID].popup,
                     time = 1.2
+                    
                 })
+                if (CONF.easyName or GAME.easyName) then
+                    SCN.scenes.tower.widgetList.start.text = 'BEGIN'
+                elseif GAME.mod.DH == 0 then
+                    SCN.scenes.tower.widgetList.start.text = 'START'
+                else
+                    SCN.scenes.tower.widgetList.start.text = 'COMMENCE'
+                end
+                SCN.scenes.tower.widgetList.start:reset()
             end
         end,
         visibleFunc = function() return not GAME.playing and TABLE.countAll(GAME.completion, 0) < 9 and not GAME.badTime end,

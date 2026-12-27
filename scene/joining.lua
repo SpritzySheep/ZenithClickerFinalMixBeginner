@@ -74,6 +74,19 @@ function scene.update(dt)
                 for i = 1, 9 do
                 SFX.load('garbagewindup_'..i, 'assets/windup_'..i..'.ogg')
             end
+            SFX.load('assets/card_tone_easy.ogg', 
+                    {
+                        card_tone_expert_easy = { 0, 1.12 },
+                        card_tone_nohold_easy = { 1.12, 1.13 },
+                        card_tone_messy_easy = { 2.24, 1.13 },
+                        card_tone_gravity_easy = { 3.37, 1.12 },
+                        card_tone_volatile_easy = { 4.49, 1.13 },
+                        card_tone_doublehole_easy = { 5.62, 1.12 },
+                        card_tone_invisible_easy = { 6.74, 1.13 },
+                        card_tone_allspin_easy = { 7.87, 1.13 },
+                        card_tone_duo_easy = { 9, 1 },
+                    }
+                )
                 TASK.new(Daemon_Slow)
                 TASK.new(Daemon_Fast)
                 TEXTS.load:set("LOAD OK")
@@ -89,6 +102,10 @@ function scene.update(dt)
                 TEXTURE.towerBGrev[1]:setWrap('mirroredrepeat', 'clampzero')
                 TEXTURE.towerBGrev[10]:setWrap('mirroredrepeat', 'clampzero')
                 _, _ = TEXTURE.moon, TEXTURE.stars
+                for i = 1, #STAT.badge do
+                TEXTURE.load(TEXTURE.stat.badges[STAT.badge[i]])
+                GC.mDraw(TEXTURE.stat.badges[STAT.badge[i]], 800, 500, 0, 1.6, 2)
+                end
                 initialized = true
             end
         end

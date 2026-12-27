@@ -45,6 +45,7 @@ PieceData = {
     { id = 'closeCard', text = { COLOR.lC, "I" }, piece = { COLOR.lC, CHAR.brik.I },  popup = { COLOR.lC, "I - Close Card" } },
     { id = 'glassCard', text = { COLOR.lB, "J" }, piece = { COLOR.lB, CHAR.brik.J },  popup = { COLOR.lB, "J - Glass Card" } },
     { id = 'invisUI',   text = { COLOR.lM, "T" }, piece = { COLOR.lM, CHAR.brik.T },  popup = { COLOR.lM, "T - Invisible UI" } },
+    { id = 'altName',    text = { COLOR.lK, "P" },   piece = { COLOR.lK, CHAR.brik.P }, popup = { COLOR.lK, "P - Alt Names" } },
         -- Mouse Mix
     { id = 'big', text = { COLOR.A, "F", }, piece = { COLOR.A, CHAR.brik.F }, popup = { COLOR.A, "F - Big Card" } },
     { id = 'small', text = { COLOR.G, "E", }, piece = { COLOR.G, CHAR.brik.E }, popup = { COLOR.G, "E - Small Card" } },
@@ -60,6 +61,7 @@ PieceData = {
     { id = 'ecloseCard', text = { COLOR.lC, "eI", }, piece = { COLOR.lC, CHAR.brik.I3 }, popup = { COLOR.lC, "eI - Closer Card" } },
     { id = 'eglassCard', text = { COLOR.lB, "eJ", }, piece = { COLOR.lB, CHAR.brik.C }, popup = { COLOR.lB, "eJ - Glass Card+" } },
     { id = 'einvisUI',   text = { COLOR.lM, "eT", }, piece = { COLOR.lM, CHAR.brik.C }, popup = { COLOR.lM, "eT - Transparent UI" } },
+    { id = 'easyName',   text = { COLOR.lK, "eP" },   piece = { COLOR.lK, CHAR.brik.C },  popup = { COLOR.lK, "eP - Easy Names" } },
     --
     { id = 'allclear',  text = { COLOR.LL, "-" }, piece = { COLOR.LL, CHAR.brik.O1 }, popup = { COLOR.LL, "All Clear" } },
 }

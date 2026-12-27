@@ -284,6 +284,7 @@ addRank(0, 3650, { COLOR.HEX '9F9F9F' }, "XI", "1,800,000 CE")
 addRank(400, 3650, { COLOR.HEX '606060' }, "OMICRON", "1,900,000 CE")
 addRank(-400, 3750, { COLOR.HEX 'FF0000' }, "PI", "2,000,000 CE")
 addRank(0, 3750, { COLOR.HEX 'FF8000' }, "RHO", "2,100,000 CE")
+addRank(400, 3750, { COLOR.HEX 'FFFF00' }, "SIGMA", "2,200,000 CE")
 local timer
 function scene.load()
     MSG.clear()

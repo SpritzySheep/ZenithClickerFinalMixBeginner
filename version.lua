@@ -3,6 +3,6 @@ return {
     ["apkCode"] = 011401,
     ["verCode"] = 011401,
 
-    ["appVer"] = "317k Matrix",
-    ["verStr"] = "317k Matrix",
+    ["appVer"] = "514k Trefoil",
+    ["verStr"] = "514k Trefoil",
 }
